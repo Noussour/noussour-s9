@@ -1,8 +1,8 @@
 # Évolution d'un réseau de Petri : de la première modélisation à la version actuelle
 
-<p class="subtitle">Réservation de la dernière place — chaque modification et le problème qui l'a rendue nécessaire</p>
+<p class="subtitle">Réservation de la dernière place : chaque modification et le problème qui l'a rendue nécessaire</p>
 
-<p class="meta"><b>Étudiant :</b> Mohamed BENALIA &nbsp;·&nbsp; <b>Réseau de départ :</b> Walid BECHAR &nbsp;·&nbsp; <b>Module :</b> Méthodes formelles &nbsp;·&nbsp; <b>Enseignant :</b> M. Mekahlia &nbsp;·&nbsp; Novembre 2026</p>
+<p class="meta"><b>Étudiant :</b> Mohamed BENALIA &nbsp;·&nbsp; <b>Module :</b> Méthodes formelles &nbsp;·&nbsp; <b>Enseignant :</b> M. Mekahlia &nbsp;·&nbsp; Novembre 2026</p>
 
 ## 1. Objet du rapport
 
@@ -12,13 +12,13 @@ modélisé par un réseau de Petri sous **PIPE 5**, puis nous avons modifié ce 
 Chaque version a été écrite pour corriger un défaut que l'analyse de la version précédente avait révélé.
 
 Le rapport suit cette évolution dans l'ordre. Pour chaque étape, il présente le réseau, ses propriétés, puis
-**le problème qui a imposé l'étape suivante**. Le point de départ est le réseau de Walid BECHAR
-(`solution-bechar-walid/3-petri/reservation.pnml`). Toutes les versions suivantes reprennent sa mise en page et
-ses noms. Elles sont précédées d'un modèle naïf (étape 0) qui justifie sa construction.
+**le problème qui a imposé l'étape suivante**. Le point de départ (étape 1) est un réseau à ressource partagée.
+Toutes les versions suivantes reprennent sa mise en page et ses noms. Elles sont précédées d'un modèle naïf
+(étape 0) qui justifie sa construction.
 
-**Méthode.** Chaque version est un fichier PIPE (`modeles/*.pnml`). Le programme `construire.py` lit ces fichiers,
-construit le **graphe des marquages accessibles** avec la règle de franchissement de PIPE, puis calcule toutes les
-propriétés et tous les chiffres du rapport. Les figures reprennent les positions enregistrées dans les fichiers.
+**Méthode.** Chaque version est un réseau modélisé sous PIPE. Pour chacune, le **graphe des marquages
+accessibles** est construit avec la règle de franchissement de PIPE, et toutes les propriétés et tous les chiffres
+du rapport sont établis sur ce graphe. Les figures reprennent la disposition des réseaux dans PIPE.
 
 <p class="legend"><b>Lecture des figures de réseaux :</b> cercle = place (● = jeton) ; rectangle noir = transition ;
 flèche = arc ordinaire ; <span style="color:#c0392b"><b>trait rouge terminé par un petit cercle</b></span> = arc
@@ -30,7 +30,7 @@ inhibiteur. <span style="color:#059669"><b>En vert épais</b></span> : élément
 | Notion | Définition retenue | Comment elle est vérifiée |
 |---|---|---|
 | Marquage, franchissement | État du réseau = nombre de jetons par place. Une transition est **franchissable** si chaque place d'entrée contient assez de jetons et si chaque place reliée par un **arc inhibiteur** est vide. | Règle de PIPE |
-| Arc inhibiteur | Test à zéro : `p ⊸ t` autorise `t` seulement si `p` est vide. Il ne consomme aucun jeton. | — |
+| Arc inhibiteur | Test à zéro : `p ⊸ t` autorise `t` seulement si `p` est vide. Il ne consomme aucun jeton. | Par définition |
 | Graphe des marquages | Ensemble des marquages accessibles depuis M0, reliés par les franchissements. | Exploration en largeur |
 | Réseau **borné**, **sauf** | Borné : le nombre de jetons de chaque place reste fini (k-borné : au plus k jetons). Sauf : 1-borné. | Maximum sur le graphe |
 | **Blocage** (marquage mort) | Marquage où aucune transition n'est franchissable. | Nœud sans successeur |
@@ -47,23 +47,23 @@ inhibiteur. <span style="color:#059669"><b>En vert épais</b></span> : élément
 | Étape | Marquages | Borne | Sauf | Blocages | Quasi-vivant | Vivant | Réversible | Exclusion | Problème qui mène à l'étape suivante |
 |---|---|---|---|---|---|---|---|---|---|
 | E0 modèle naïf | 15 | 3 | **non** | 3 | **non** | **non** | **non** | **non** | deux utilisateurs confirmés à la fois |
-| E1 réseau de Walid | 12 | 1 | oui | 3 | oui | **non** | **non** | oui | états puits : refus et annulation définitifs |
+| E1 ressource partagée | 12 | 1 | oui | 3 | oui | **non** | **non** | oui | états puits : refus et annulation définitifs |
 | E2 retour | 14 | 1 | oui | 0 | oui | oui | oui | oui | à 3 utilisateurs, conflit non arbitré, famine |
 | E3 priorité U1>U2>U3 | 53 | 1 | oui | 0 | oui | oui | oui | oui | nouveau scénario : U3 confirmé, U2 avant U1 |
 | E4 U3 confirmé, U2>U1>U3 | 53 | 1 | oui | 0 | oui | oui | oui | oui | l'utilisateur qui revient regagne sa priorité |
-| E5 état Demande | 111 | 1 | oui | 0 | oui | oui | oui | oui | — (version actuelle) |
+| E5 état Demande | 111 | 1 | oui | 0 | oui | oui | oui | oui | aucun (version actuelle) |
 
 Taille des réseaux : E0 et E1 ont 10 places et 8 transitions, E2 en a 10 et
 12, E3 et E4 en ont 14 et 18, et E5 en a 17 et
 21.
 
-## 4. Étape 0 — Modèle naïf : tester la place sans la prendre
+## 4. Étape 0 : modèle naïf : tester la place sans la prendre
 
 **Modélisation.** Une première idée consiste à vérifier qu'une place est libre, puis à confirmer. Dans le réseau,
 `reserver_Ui` lit le jeton de `Libres` et **le remet aussitôt** (arc retour, en rouge). La vérification et la prise
 de la place ne sont donc pas atomiques.
 
-<figure><img src="figures/E0.png"><figcaption>Figure 1 — E0 : réseau de Walid dont la réservation rend le jeton à
+<figure><img src="figures/E0.png"><figcaption>Figure 1. E0 : réseau dont la réservation rend le jeton à
 Libres (arcs rouges). Le test de disponibilité ne réserve rien.</figcaption></figure>
 
 **Analyse.** Le graphe compte 15 marquages. Le réseau **n'est pas sauf** : `Libres` monte jusqu'à
@@ -72,11 +72,11 @@ et l'**exclusion mutuelle est violée**. La séquence la plus courte qui la viol
 
 | Marquage | Transition franchie | U1 | U2 | Libres |
 |---|---|---|---|---|
-| M0 | `—` | attente | attente | 1 |
+| M0 | état initial | attente | attente | 1 |
 | M1 | `reserver_U1` | **confirmé** | attente | 1 |
 | M2 | `reserver_U2` | **confirmé** | **confirmé** | 1 |
 
-<figure><img src="figures/graphe-E0.png" style="width:88%"><figcaption>Figure 2 — Graphe des marquages de E0. Un état
+<figure><img src="figures/graphe-E0.png" style="width:88%"><figcaption>Figure 2. Graphe des marquages de E0. Un état
 s'écrit « U1 U2 / jetons de Libres et Occupees », avec A = attente, C = confirmé, R = refusé, X = annulé. Le
 marquage « C C » sur fond rouge viole l'exclusion mutuelle. Les cadres rouges sont des blocages.</figcaption></figure>
 
@@ -86,13 +86,13 @@ n'est donc même pas quasi-vivant, et le refus prévu par le cahier des charges 
 > **Problème → étape 1.** La place doit être **consommée au moment même où elle est attribuée**. Il faut une
 > ressource partagée dont le jeton disparaît à la réservation.
 
-## 5. Étape 1 — Le réseau de Walid : une ressource partagée
+## 5. Étape 1 : une ressource partagée
 
 **Modélisation.** Le jeton de `Libres` représente la place. `reserver_Ui` le **consomme** et dépose un jeton dans
 `Occupees`. `annuler_Ui` le rend. Le refus est gardé par un **arc inhibiteur** `Libres ⊸ refuser_Ui` : on ne refuse
 que lorsqu'il ne reste aucune place. Chaque utilisateur suit le cycle `Attente → Confirmee / Refusee / Annulee`.
 
-<figure><img src="figures/E1.png"><figcaption>Figure 3 — E1 : réseau de Walid BECHAR. Les places en rouge
+<figure><img src="figures/E1.png"><figcaption>Figure 3. E1 : réseau à ressource partagée. Les places en rouge
 (Refusee, Annulee) n'ont aucune transition de sortie.</figcaption></figure>
 
 **Propriétés obtenues.**
@@ -107,7 +107,7 @@ que lorsqu'il ne reste aucune place. Chaque utilisateur suit le cycle `Attente �
   conflit voulu : un seul obtient le jeton, et l'autre ne peut plus que refuser ou abandonner.
 - **Quasi-vivant** : toutes les transitions peuvent être franchies au moins une fois.
 
-<figure><img src="figures/graphe-E1.png" style="width:82%"><figcaption>Figure 4 — Graphe des marquages de E1 :
+<figure><img src="figures/graphe-E1.png" style="width:82%"><figcaption>Figure 4. Graphe des marquages de E1 :
 12 marquages, dont 3 blocages (cadres rouges).</figcaption></figure>
 
 **Problème constaté.** Le graphe se termine par **3 marquages morts**, où les deux utilisateurs sont
@@ -116,22 +116,22 @@ peut plus jamais être franchie. Depuis ces marquages, M0 n'est plus accessible 
 `Refusee_Ui` et `Annulee_Ui` sont des **puits**. Un utilisateur refusé ou qui a annulé ne peut jamais
 redemander la place, même si elle se libère, ce qui ne correspond pas à un vrai système de réservation.
 
-> **Remarque — deux interprétations du refus.** Notre version d'origine garde `refuser_Ui` par un **arc de lecture**
+> **Remarque : deux interprétations du refus.** Une variante garde `refuser_Ui` par un **arc de lecture**
 > sur `Occupees` (boucle `Occupees → refuser_Ui → Occupees`) au lieu de l'arc inhibiteur sur `Libres`. Comme
 > `Libres + Occupees = 1`, « Libres vide » équivaut à « Occupees marquée » : les deux réseaux ont le même graphe de
-> marquages. La version à arc de lecture reste un réseau P/T ordinaire. Le dossier `../2/mimobn/` contient cette
-> variante pour chaque étape, avec les mêmes résultats.
+> marquages. La version à arc de lecture reste un réseau P/T ordinaire. Cette variante a été construite pour
+> chaque étape et donne les mêmes résultats.
 
 > **Problème → étape 2.** Il faut permettre de **revenir en attente** après un refus ou une annulation, afin de
 > supprimer les blocages et de rendre le réseau vivant et réversible.
 
-## 6. Étape 2 — Retour après refus ou annulation
+## 6. Étape 2 : retour après refus ou annulation
 
 **Modélisation.** Deux transitions sont ajoutées par utilisateur (en vert) : `retour_refus_Ui`
 (`Refusee_Ui → Attente_Ui`) et `reessayer_Ui` (`Annulee_Ui → Attente_Ui`). L'abandon d'une attente mène aussi à
 `Annulee_Ui`, ce qui permet de réessayer après un abandon.
 
-<figure><img src="figures/E2.png"><figcaption>Figure 5 — E2 : les transitions de retour (en vert) referment le cycle
+<figure><img src="figures/E2.png"><figcaption>Figure 5. E2 : les transitions de retour (en vert) referment le cycle
 de chaque utilisateur.</figcaption></figure>
 
 **Propriétés obtenues.** 14 marquages et **aucun blocage**. Le réseau est **vivant** : depuis
@@ -140,7 +140,7 @@ n'importe quel marquage, chacune des 12 transitions peut encore être franchie. 
 déplacent le jeton de l'utilisateur sans toucher à la ressource. Le réseau reste donc **sauf**, avec exclusion
 mutuelle.
 
-<figure><img src="figures/graphe-E2.png" style="width:92%"><figcaption>Figure 6 — Graphe des marquages de E2 : plus
+<figure><img src="figures/graphe-E2.png" style="width:92%"><figcaption>Figure 6. Graphe des marquages de E2 : plus
 aucun cadre rouge. Les arcs gris remontent vers des marquages antérieurs (b = abandonner, e = réessayer,
 t = retour après refus, f = refuser, x = annuler, r = réserver).</figcaption></figure>
 
@@ -150,7 +150,7 @@ l'annulation de U1 rend la place alors que deux utilisateurs attendent :
 
 | Marquage | Transition franchie | U1 | U2 | U3 | Libres |
 |---|---|---|---|---|---|
-| M0 | `—` | **confirmé** | attente | attente | 0 |
+| M0 | état initial | **confirmé** | attente | attente | 0 |
 | M1 | `annuler_U1` | annulé | attente | attente | 1 |
 
 Les transitions `reserver_U2` et `reserver_U3` sont alors **en conflit** sur l'unique jeton de `Libres`.
@@ -161,14 +161,14 @@ pour U1, U2 et U3.
 
 > **Problème → étape 3.** Il faut une **règle d'arbitrage** qui résout le conflit : une priorité entre utilisateurs.
 
-## 7. Étape 3 — Trois utilisateurs et priorité U1 > U2 > U3
+## 7. Étape 3 : trois utilisateurs et priorité U1 > U2 > U3
 
 **Scénario.** U1 a déjà confirmé, U2 attend et U3 arrive. **Modélisation.** Trois **arcs inhibiteurs** (en vert)
 expriment la priorité : `Attente_U1 ⊸ reserver_U2`, `Attente_U1 ⊸ reserver_U3` et `Attente_U2 ⊸ reserver_U3`.
 Un utilisateur ne peut réserver que si aucun utilisateur plus prioritaire n'attend. Seul le test à zéro de l'arc
 inhibiteur permet d'exprimer « personne n'attend » sans consommer de jeton.
 
-<figure><img src="figures/E3.png"><figcaption>Figure 7 — E3 : arcs de priorité en vert. Ils partent des places
+<figure><img src="figures/E3.png"><figcaption>Figure 7. E3 : arcs de priorité en vert. Ils partent des places
 d'attente des utilisateurs prioritaires.</figcaption></figure>
 
 **Propriétés obtenues.** 53 marquages, aucun blocage, vivant, réversible, sauf, exclusion mutuelle.
@@ -182,24 +182,24 @@ attendent, et **U1 doit passer après U2**. L'ordre U1 > U2 > U3 ne convient plu
 
 > **Problème → étape 4.** Il faut adapter les arcs de priorité au nouvel ordre U2 > U1 > U3.
 
-## 8. Étape 4 — U3 confirmé, priorité U2 > U1 > U3
+## 8. Étape 4 : U3 confirmé, priorité U2 > U1 > U3
 
 **Modélisation.** Le marquage initial devient `Confirmee_U3 = Occupees = 1`, avec U1 et U2 en attente. L'arc
 `Attente_U1 ⊸ reserver_U2` est remplacé par `Attente_U2 ⊸ reserver_U1` (en vert). Les deux arcs vers `reserver_U3`
 sont conservés.
 
-<figure><img src="figures/E4.png"><figcaption>Figure 8 — E4 : le nouvel arc de priorité (en vert) fait passer U2
+<figure><img src="figures/E4.png"><figcaption>Figure 8. E4 : le nouvel arc de priorité (en vert) fait passer U2
 avant U1.</figcaption></figure>
 
 **Propriétés obtenues.** 53 marquages, aucun blocage, vivant, réversible, sauf, exclusion mutuelle,
 et la priorité U2 > U1 > U3 est respectée (0 violation).
 
-**Problème constaté — perte d'équité.** En simulant le réseau, nous avons rejoué le scénario suivant : U2 abandonne,
+**Problème constaté : perte d'équité.** En simulant le réseau, nous avons rejoué le scénario suivant : U2 abandonne,
 puis réessaie, puis U3 libère la place.
 
 | Marquage | Transition franchie | U1 | U2 | U3 | Libres |
 |---|---|---|---|---|---|
-| M0 | `—` | attente | attente | **confirmé** | 0 |
+| M0 | état initial | attente | attente | **confirmé** | 0 |
 | M1 | `abandonner_U2` | attente | annulé | **confirmé** | 0 |
 | M2 | `reessayer_U2` | attente | attente | **confirmé** | 0 |
 | M3 | `annuler_U3` | attente | attente | annulé | 1 |
@@ -213,7 +213,7 @@ répéter indéfiniment pendant qu'ils attendent.
 > **Problème → étape 5.** Un utilisateur qui revient ne doit pas retrouver sa place devant ceux qui attendent déjà.
 > Il faut distinguer « revenir » de « attendre ».
 
-## 9. Étape 5 — Un état Demande avant l'attente (version actuelle)
+## 9. Étape 5 : un état Demande avant l'attente (version actuelle)
 
 **Modélisation.** Une place `Demande_Ui` (en vert) est ajoutée **avant** `Attente_Ui`. Les retours (`retour_refus_Ui`,
 `reessayer_Ui`) mènent désormais à `Demande_Ui`. La nouvelle transition `rejoindre_Ui` fait passer de
@@ -224,16 +224,16 @@ s'il ne dépasse personne qui attend déjà.
 |---|---|---|
 | `rejoindre_U2` | `Attente_U1`, `Attente_U3` | U2, le plus prioritaire, dépasserait tous ceux qui attendent |
 | `rejoindre_U1` | `Attente_U3` | U1 ne dépasse que U3 (U2 passe déjà avant U1) |
-| `rejoindre_U3` | — | U3, le moins prioritaire, ne dépasse personne |
+| `rejoindre_U3` | aucun | U3, le moins prioritaire, ne dépasse personne |
 
-<figure><img src="figures/E5.png"><figcaption>Figure 9 — E5 : états Demande, transitions rejoindre et arcs qui
+<figure><img src="figures/E5.png"><figcaption>Figure 9. E5 : états Demande, transitions rejoindre et arcs qui
 empêchent de doubler (en vert).</figcaption></figure>
 
 **Vérification du correctif.** Même scénario que dans E4 :
 
 | Marquage | Transition franchie | U1 | U2 | U3 | Libres |
 |---|---|---|---|---|---|
-| M0 | `—` | attente | attente | **confirmé** | 0 |
+| M0 | état initial | attente | attente | **confirmé** | 0 |
 | M1 | `abandonner_U2` | attente | annulé | **confirmé** | 0 |
 | M2 | `reessayer_U2` | attente | demande | **confirmé** | 0 |
 | M3 | `annuler_U3` | attente | demande | annulé | 1 |
@@ -271,8 +271,8 @@ attendaient déjà). Personne ne peut l'être indéfiniment : l'attente est **bo
 | Quasi-vivant | **non** | oui | oui | oui | oui | oui |
 | Vivant | **non** | **non** | oui | oui | oui | oui |
 | Réversible | **non** | **non** | oui | oui | oui | oui |
-| Arbitrage du conflit | — | — | **non** | oui | oui | oui |
-| Sans famine par dépassement | — | — | **non** | **non** | **non** | oui |
+| Arbitrage du conflit | sans objet | sans objet | **non** | oui | oui | oui |
+| Sans famine par dépassement | sans objet | sans objet | **non** | **non** | **non** | oui |
 
 Chaque étape conserve les acquis de la précédente et corrige un défaut précis :
 
@@ -290,10 +290,6 @@ file FIFO, qui sert les utilisateurs dans l'ordre d'arrivée, demanderait de mé
 passe par un réseau **coloré** (jetons portant un numéro) ou par un compteur d'ancienneté. Le temps d'attente
 réel pourrait ensuite être étudié avec un réseau **temporisé** ou **stochastique**.
 
-<div class="annex"><b>Annexe — reproduire les résultats.</b> Dans <code>pipe/rapport-evolution/</code> :
-<code>python construire.py</code> reconstruit <code>modeles/</code>, les figures, <code>rapport.md</code>,
-<code>rapport.pdf</code> et <code>resultats.json</code>. Les fichiers <code>modeles/E*.pnml</code> s'ouvrent dans
-PIPE 5 (Fichier &gt; Ouvrir). Les variantes à arc de lecture se trouvent dans <code>../2/mimobn/</code>. Pour
-ouvrir directement un fichier, utiliser <code>PIPE-ouvrir.bat fichier.pnml</code>. Les fichiers d'origine ne
-s'ouvraient pas dans PIPE 5, qui refusait les balises <code>&lt;graphics/&gt;</code> et <code>&lt;tagged&gt;</code>
-dans les arcs ainsi que le format ISO PNML avec espace de noms. Ils ont été corrigés avant cette étude.</div>
+<div class="annex"><b>Annexe : les réseaux sous PIPE.</b> Chaque étape correspond à un réseau PIPE 5 qui
+s'ouvre par Fichier &gt; Ouvrir. Les réseaux d'origine ne s'ouvraient pas dans PIPE 5, qui refusait certaines
+balises graphiques placées dans les arcs ainsi que le format PNML ISO. Ils ont été corrigés avant cette étude.</div>

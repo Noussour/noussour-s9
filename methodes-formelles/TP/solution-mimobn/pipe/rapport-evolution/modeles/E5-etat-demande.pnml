@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Reseau de Petri : 3 utilisateurs, 1 place. U3 confirme, U1 et U2 en attente, priorite U2 > U1 > U3. Un utilisateur qui revient passe par Demande et ne regagne pas sa priorite sur ceux qui attendent deja. Style walid. -->
+<!-- Reseau de Petri : 3 utilisateurs, 1 place. U3 confirme, U1 et U2 en attente, priorite U2 > U1 > U3. Un utilisateur qui revient passe par Demande et ne regagne pas sa priorite sur ceux qui attendent deja. -->
 <pnml>
 <net>
 <token id="Default" red="0" green="0" blue="0"/>

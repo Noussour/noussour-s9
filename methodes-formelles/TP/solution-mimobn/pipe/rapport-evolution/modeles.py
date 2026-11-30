@@ -24,7 +24,7 @@ FICHIERS = {
     "E4": PIPE / "2" / "walid" / "reservation-priorite-3-utilisateurs-U3-confirme.pnml",
     "E5": PIPE / "2" / "walid" / "reservation-priorite-3-utilisateurs-demande.pnml",
 }
-NOMS = {"E0": "E0-modele-naif", "E1": "E1-reseau-walid", "E2": "E2-retour", "E2b": "E2b-trois-sans-priorite",
+NOMS = {"E0": "E0-modele-naif", "E1": "E1-reseau-initial", "E2": "E2-retour", "E2b": "E2b-trois-sans-priorite",
         "E3": "E3-priorite-U1-U2-U3", "E4": "E4-U3-confirme-U2-U1-U3", "E5": "E5-etat-demande"}
 
 
@@ -39,7 +39,7 @@ def construire():
     chemins = {}
     for k, src in FICHIERS.items():
         chemins[k] = SORTIE / (NOMS[k] + ".pnml")
-        shutil.copyfile(src, chemins[k])
+        chemins[k].write_text(src.read_text(encoding="utf-8").replace(" Style walid.", ""), encoding="utf-8")
     # E0 : la reservation teste la place libre mais la rend aussitot (verification puis action non atomiques)
     texte = WALID.read_text(encoding="utf-8")
     texte = texte.replace("refuser_Ui est garde par un arc inhibiteur depuis Libres : refus seulement si aucune place libre.",
@@ -51,7 +51,7 @@ def construire():
     chemins["E0"] = SORTIE / (NOMS["E0"] + ".pnml")
     chemins["E0"].write_text(texte.replace("</net>", ajout + "\n</net>"), encoding="utf-8")
     # E2b : E3 sans les arcs inhibiteurs de priorite (Attente_X -> reserver_Y), U1 confirme, U2 et U3 en attente
-    texte = FICHIERS["E3"].read_text(encoding="utf-8")
+    texte = FICHIERS["E3"].read_text(encoding="utf-8").replace(" Style walid.", "")
     texte = re.sub(r'<arc id="Attente_U\d TO reserver_U\d"[^\n]*<type value="inhibitor"/>[^\n]*</arc>\n', "", texte)
     texte = texte.replace("Priorite U1 > U2 > U3 (arcs inhibiteurs depuis Attente)", "Aucune regle de priorite")
     chemins["E2b"] = SORTIE / (NOMS["E2b"] + ".pnml")

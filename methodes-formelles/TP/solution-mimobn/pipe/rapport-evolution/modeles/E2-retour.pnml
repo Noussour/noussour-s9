@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Reseau de Petri : 2 utilisateurs, 1 place, retour apres refus ou annulation (retour_refus, reessayer). Style walid. Invariant : Libres + Occupees = 1. -->
+<!-- Reseau de Petri : 2 utilisateurs, 1 place, retour apres refus ou annulation (retour_refus, reessayer). Invariant : Libres + Occupees = 1. -->
 <pnml>
 <net>
 <token id="Default" red="0" green="0" blue="0"/>
