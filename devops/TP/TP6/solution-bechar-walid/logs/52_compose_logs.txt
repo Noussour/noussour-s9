@@ -1,0 +1,22 @@
+$ docker compose -p walid-bechar logs
+web-1    |  * Serving Flask app 'app'
+web-1    |  * Debug mode: off
+redis-1  | 1:C 01 Dec 2026 11:14:26.247 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1  | 1:C 01 Dec 2026 11:14:26.247 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1  | 1:C 01 Dec 2026 11:14:26.247 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis-1  | 1:M 01 Dec 2026 11:14:26.248 * monotonic clock: POSIX clock_gettime
+redis-1  | 1:M 01 Dec 2026 11:14:26.248 * Running mode=standalone, port=6379.
+redis-1  | 1:M 01 Dec 2026 11:14:26.249 * Server initialized
+redis-1  | 1:M 01 Dec 2026 11:14:26.249 * Ready to accept connections tcp
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://192.168.156.3:5000
+web-1    | Press CTRL+C to quit
+web-1    | 192.168.156.1 - - [01/Dec/2026 11:14:29] "GET / HTTP/1.1" 200 -
+web-1    | 192.168.156.1 - - [01/Dec/2026 11:14:29] "GET / HTTP/1.1" 200 -
+web-1    | 192.168.156.1 - - [01/Dec/2026 11:14:29] "GET / HTTP/1.1" 200 -
+web-1    | 192.168.156.1 - - [01/Dec/2026 11:14:29] "GET / HTTP/1.1" 200 -
+web-1    | 192.168.156.1 - - [01/Dec/2026 11:14:29] "GET / HTTP/1.1" 200 -
+web-1    | 192.168.156.1 - - [01/Dec/2026 11:14:30] "GET / HTTP/1.1" 200 -
+web-1    | 192.168.156.1 - - [01/Dec/2026 11:14:30] "GET /favicon.ico HTTP/1.1" 404 -

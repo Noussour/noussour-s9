@@ -1,0 +1,22 @@
+$ docker image inspect walid-bechar-flask-demo:1.0   (excerpt)
+{
+  "Id": "sha256:456cfb3978ab3bc723d23a5c1405c5db7a3d583565aaf062395af5a9efcd2123",
+  "RepoTags": [
+    "walid-bechar-flask-demo:1.0"
+  ],
+  "Created": "2026-12-01T12:07:20.817530544+01:00",
+  "Architecture": "arm64",
+  "Os": "linux",
+  "Size": 234265833,
+  "Config": {
+    "ExposedPorts": {
+      "5000/tcp": {}
+    },
+    "WorkingDir": "/app",
+    "Cmd": [
+      "python",
+      "app.py"
+    ]
+  },
+  "Layers": 8
+}

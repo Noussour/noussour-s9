@@ -1,0 +1,11 @@
+$ docker compose -p walid-bechar down
+ Container walid-bechar-web-1 Stopping 
+ Container walid-bechar-web-1 Stopped 
+ Container walid-bechar-web-1 Removing 
+ Container walid-bechar-web-1 Removed 
+ Container walid-bechar-redis-1 Stopping 
+ Container walid-bechar-redis-1 Stopped 
+ Container walid-bechar-redis-1 Removing 
+ Container walid-bechar-redis-1 Removed 
+ Network walid-bechar_default Removing 
+ Network walid-bechar_default Removed 

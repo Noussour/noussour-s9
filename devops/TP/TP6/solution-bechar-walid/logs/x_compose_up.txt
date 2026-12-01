@@ -1,0 +1,13 @@
+$ docker compose -p walid-bechar up --build -d
+#9 8.726 Successfully installed Flask-3.0.3 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0 redis-5.0.8
+#11 naming to docker.io/library/walid-bechar-web:latest done
+ Network walid-bechar_default Creating 
+ Network walid-bechar_default Created 
+ Container walid-bechar-redis-1 Creating 
+ Container walid-bechar-redis-1 Created 
+ Container walid-bechar-web-1 Creating 
+ Container walid-bechar-web-1 Created 
+ Container walid-bechar-redis-1 Starting 
+ Container walid-bechar-redis-1 Started 
+ Container walid-bechar-web-1 Starting 
+ Container walid-bechar-web-1 Started 

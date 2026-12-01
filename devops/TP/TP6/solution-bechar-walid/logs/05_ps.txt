@@ -1,0 +1,2 @@
+$ docker ps --filter name=walid-bechar
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

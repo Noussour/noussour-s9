@@ -1,0 +1,2 @@
+$ docker rm -f walid-bechar-flask-env
+walid-bechar-flask-env

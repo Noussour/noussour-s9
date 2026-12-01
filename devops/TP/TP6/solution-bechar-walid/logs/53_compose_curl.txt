@@ -1,0 +1,6 @@
+$ for i in 1 2 3 4 5; do curl http://localhost:5050/; echo; done
+Hello Walid Bechar! This page has been visited 1 times.
+Hello Walid Bechar! This page has been visited 2 times.
+Hello Walid Bechar! This page has been visited 3 times.
+Hello Walid Bechar! This page has been visited 4 times.
+Hello Walid Bechar! This page has been visited 5 times.

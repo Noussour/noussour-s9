@@ -1,0 +1,4 @@
+$ docker compose -p walid-bechar ps
+NAME                   IMAGE              COMMAND                  SERVICE   CREATED         STATUS         PORTS
+walid-bechar-redis-1   redis:7-alpine     "docker-entrypoint.s…"   redis     4 seconds ago   Up 3 seconds   6379/tcp
+walid-bechar-web-1     walid-bechar-web   "python app.py"          web       3 seconds ago   Up 3 seconds   0.0.0.0:5050->5000/tcp, [::]:5050->5000/tcp

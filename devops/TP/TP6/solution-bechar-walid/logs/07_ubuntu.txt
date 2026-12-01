@@ -1,0 +1,31 @@
+$ docker run -it --name walid-bechar-ubuntu ubuntu bash
+root@container:/# cat /etc/os-release
+Unable to find image 'ubuntu:latest' locally
+latest: Pulling from library/ubuntu
+cedc468d06b2: Pulling fs layer
+7f2c2ca81066: Pulling fs layer
+cedc468d06b2: Download complete
+9d297c90b98f: Download complete
+7f2c2ca81066: Download complete
+cedc468d06b2: Pull complete
+7f2c2ca81066: Pull complete
+Digest: sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
+Status: Downloaded newer image for ubuntu:latest
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+root@container:/# exit
+
+$ docker ps -a --filter name=walid-bechar-ubuntu
+CONTAINER ID   IMAGE     COMMAND                  CREATED        STATUS                              PORTS     NAMES
+007de8d83827   ubuntu    "bash -c 'cat /etc/o…"   1 second ago   Exited (0) Less than a second ago             walid-bechar-ubuntu

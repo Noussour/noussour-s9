@@ -1,0 +1,7 @@
+$ docker run -d --name walid-bechar-flask-env -p 5001:5000 -e STUDENT_NAME="Walid Bechar" -e APP_ENV=development walid-bechar-flask-demo:1.0
+51c57becc129b9ee9b6c4447fa1f29a5967cda4874e13abaab4b3a3cf57cf7c8
+
+$ curl http://localhost:5001/
+Hello from Walid Bechar's Dockerized Flask application!
+$ curl http://localhost:5001/info
+Application running in container: development

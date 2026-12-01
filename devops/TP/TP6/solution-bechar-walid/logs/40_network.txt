@@ -1,0 +1,79 @@
+$ docker network create walid-bechar-app-net
+fa503d4fbee20f90d0038cc963607fb69160c789c07f27b25724222215271483
+
+$ docker run -d --name walid-bechar-web-nginx --network walid-bechar-app-net nginx:alpine
+828ef8ba2396b162a35741f08f2d2a6f5533050cc1362a3754bd65b4be08fc91
+
+$ docker run --rm --network walid-bechar-app-net busybox ping -c 4 walid-bechar-web-nginx
+Unable to find image 'busybox:latest' locally
+latest: Pulling from library/busybox
+55d2dadd4bbc: Pulling fs layer
+622159812b01: Download complete
+55d2dadd4bbc: Download complete
+55d2dadd4bbc: Pull complete
+Digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+Status: Downloaded newer image for busybox:latest
+PING walid-bechar-web-nginx (192.168.156.2): 56 data bytes
+64 bytes from 192.168.156.2: seq=0 ttl=64 time=0.884 ms
+64 bytes from 192.168.156.2: seq=1 ttl=64 time=0.117 ms
+64 bytes from 192.168.156.2: seq=2 ttl=64 time=0.142 ms
+64 bytes from 192.168.156.2: seq=3 ttl=64 time=0.439 ms
+
+--- walid-bechar-web-nginx ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.117/0.395/0.884 ms
+
+$ docker network ls --filter name=walid-bechar
+NETWORK ID     NAME                   DRIVER    SCOPE
+fa503d4fbee2   walid-bechar-app-net   bridge    local
+
+$ docker network inspect walid-bechar-app-net
+[
+    {
+        "Name": "walid-bechar-app-net",
+        "Id": "fa503d4fbee20f90d0038cc963607fb69160c789c07f27b25724222215271483",
+        "Created": "2026-12-01T12:07:38.860435487+01:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "192.168.156.0/24",
+                    "Gateway": "192.168.156.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "828ef8ba2396b162a35741f08f2d2a6f5533050cc1362a3754bd65b4be08fc91": {
+                "Name": "walid-bechar-web-nginx",
+                "EndpointID": "beef4829892995380908553781c0ba8bd32f10263d106070d24fe48cb36ce22c",
+                "MacAddress": "42:2a:5b:f7:8c:3c",
+                "IPv4Address": "192.168.156.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "192.168.156.0/24": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 252
+                    }
+                }
+            }
+        }
+    }
+]

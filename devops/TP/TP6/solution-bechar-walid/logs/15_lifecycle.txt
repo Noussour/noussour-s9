@@ -1,0 +1,20 @@
+$ docker stop walid-bechar-flask-web
+walid-bechar-flask-web
+
+$ docker ps -a --filter name=walid-bechar
+CONTAINER ID   IMAGE                         COMMAND                  CREATED          STATUS                                PORTS                                         NAMES
+c5823d6ddbb4   walid-bechar-flask-demo:1.0   "python app.py"          40 seconds ago   Exited (137) Less than a second ago                                                 walid-bechar-flask-web
+355daedd1fd9   ubuntu                        "bash -c 'cat /data/…"   5 minutes ago    Exited (0) 5 minutes ago                                                            walid-bechar-volume-test2
+51c57becc129   walid-bechar-flask-demo:1.0   "python app.py"          5 minutes ago    Up 5 minutes                          0.0.0.0:5001->5000/tcp, [::]:5001->5000/tcp   walid-bechar-flask-env
+007de8d83827   ubuntu                        "bash -c 'cat /etc/o…"   7 minutes ago    Exited (0) 7 minutes ago                                                            walid-bechar-ubuntu
+d6b811e2a23f   hello-world                   "/hello"                 10 minutes ago   Exited (0) 10 minutes ago                                                           walid-bechar-hello
+
+$ docker start walid-bechar-flask-web
+walid-bechar-flask-web
+
+$ docker ps --filter name=walid-bechar-flask-web
+CONTAINER ID   IMAGE                         COMMAND           CREATED          STATUS                  PORTS                                         NAMES
+c5823d6ddbb4   walid-bechar-flask-demo:1.0   "python app.py"   41 seconds ago   Up Less than a second   0.0.0.0:5050->5000/tcp, [::]:5050->5000/tcp   walid-bechar-flask-web
+
+$ docker rm -f walid-bechar-flask-web
+walid-bechar-flask-web

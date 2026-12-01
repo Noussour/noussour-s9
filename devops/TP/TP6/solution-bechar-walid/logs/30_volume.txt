@@ -1,0 +1,33 @@
+$ docker volume create walid-bechar-lab-data
+walid-bechar-lab-data
+
+$ docker volume ls --filter name=walid-bechar
+DRIVER    VOLUME NAME
+local     walid-bechar-lab-data
+
+$ docker volume inspect walid-bechar-lab-data
+[
+    {
+        "CreatedAt": "2026-12-01T12:07:38+01:00",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/walid-bechar-lab-data/_data",
+        "Name": "walid-bechar-lab-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+
+$ docker run -it --name walid-bechar-volume-test -v walid-bechar-lab-data:/data ubuntu bash
+root@container:/# echo "Docker volume test" > /data/message.txt
+root@container:/# cat /data/message.txt
+Docker volume test
+root@container:/# exit
+
+$ docker rm walid-bechar-volume-test
+walid-bechar-volume-test
+
+$ docker run -it --name walid-bechar-volume-test2 -v walid-bechar-lab-data:/data ubuntu bash
+root@container:/# cat /data/message.txt
+Docker volume test
+root@container:/# exit

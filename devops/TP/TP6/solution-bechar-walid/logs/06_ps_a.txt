@@ -1,0 +1,4 @@
+$ docker ps -a --filter name=walid-bechar
+CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS                      PORTS     NAMES
+007de8d83827   ubuntu        "bash -c 'cat /etc/o…"   12 seconds ago   Exited (0) 10 seconds ago             walid-bechar-ubuntu
+d6b811e2a23f   hello-world   "/hello"                 3 minutes ago    Exited (0) 3 minutes ago              walid-bechar-hello

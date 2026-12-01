@@ -1,0 +1,3 @@
+$ docker images walid-bechar-flask-demo
+IMAGE                         ID             DISK USAGE   CONTENT SIZE   EXTRA
+walid-bechar-flask-demo:1.0   456cfb3978ab        234MB         51.6MB        

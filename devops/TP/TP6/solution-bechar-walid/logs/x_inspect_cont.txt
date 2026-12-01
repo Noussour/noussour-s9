@@ -1,0 +1,25 @@
+$ docker inspect walid-bechar-flask-web   (excerpt)
+{
+  "Name": "/walid-bechar-flask-web",
+  "Image": "walid-bechar-flask-demo:1.0",
+  "State": {
+    "Status": "running",
+    "StartedAt": "2026-12-01T11:12:29.917914042Z"
+  },
+  "Env": [
+    "STUDENT_NAME=Walid Bechar"
+  ],
+  "IPAddress": "192.168.215.4",
+  "Ports": {
+    "5000/tcp": [
+      {
+        "HostIp": "0.0.0.0",
+        "HostPort": "5050"
+      },
+      {
+        "HostIp": "::",
+        "HostPort": "5050"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+$ docker rm -f walid-bechar-web-nginx
+walid-bechar-web-nginx
+$ docker network rm walid-bechar-app-net
+walid-bechar-app-net

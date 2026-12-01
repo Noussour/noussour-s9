@@ -1,0 +1,12 @@
+$ docker rm -f walid-bechar-volume-test2
+walid-bechar-volume-test2
+$ docker volume rm walid-bechar-lab-data
+walid-bechar-lab-data
+$ docker rm walid-bechar-hello walid-bechar-ubuntu
+walid-bechar-hello
+walid-bechar-ubuntu
+
+$ docker ps -a --filter name=walid-bechar
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker volume ls --filter name=walid-bechar
+DRIVER    VOLUME NAME
