@@ -1,0 +1,25 @@
+$ docker inspect mohamed-benalia-flask-web   (excerpt)
+{
+  "Name": "/mohamed-benalia-flask-web",
+  "Image": "mohamed-benalia-flask-demo:1.0",
+  "State": {
+    "Status": "running",
+    "StartedAt": "2026-12-01T11:38:45.081563396Z"
+  },
+  "Env": [
+    "STUDENT_NAME=Mohamed Benalia"
+  ],
+  "IPAddress": "192.168.215.3",
+  "Ports": {
+    "5000/tcp": [
+      {
+        "HostIp": "0.0.0.0",
+        "HostPort": "5050"
+      },
+      {
+        "HostIp": "::",
+        "HostPort": "5050"
+      }
+    ]
+  }
+}

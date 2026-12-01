@@ -1,0 +1,7 @@
+$ docker run -d --name mohamed-benalia-flask-web -p 5050:5000 -e STUDENT_NAME="Mohamed Benalia" mohamed-benalia-flask-demo:1.0
+2b7deea795e836541baf7daa1298a3ee0fda11f7deba45c5c3cf243e3fdf0c69
+
+$ curl http://localhost:5050/
+Hello from Mohamed Benalia's Dockerized Flask application!
+$ curl http://localhost:5050/info
+Application running in container: not specified

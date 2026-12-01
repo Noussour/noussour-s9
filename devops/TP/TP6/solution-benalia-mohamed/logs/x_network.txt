@@ -1,0 +1,31 @@
+$ docker network create mohamed-benalia-app-net
+de67345d3383d90ded4b76119d196188f71f25b0796bb62d82ec76daef2fc3cd
+
+$ docker run -d --name mohamed-benalia-web-nginx --network mohamed-benalia-app-net nginx:alpine
+c59ece88023a9a7b96dccd31af756a00739efa1236486d32f54c7bf7accd5a29
+
+$ docker run --rm --network mohamed-benalia-app-net busybox ping -c 4 mohamed-benalia-web-nginx
+PING mohamed-benalia-web-nginx (192.168.156.2): 56 data bytes
+64 bytes from 192.168.156.2: seq=0 ttl=64 time=0.130 ms
+64 bytes from 192.168.156.2: seq=1 ttl=64 time=0.236 ms
+64 bytes from 192.168.156.2: seq=2 ttl=64 time=0.133 ms
+64 bytes from 192.168.156.2: seq=3 ttl=64 time=0.822 ms
+
+--- mohamed-benalia-web-nginx ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.130/0.330/0.822 ms
+
+$ docker network ls --filter name=mohamed-benalia
+NETWORK ID     NAME                      DRIVER    SCOPE
+de67345d3383   mohamed-benalia-app-net   bridge    local
+
+$ docker network inspect mohamed-benalia-app-net   (excerpt)
+{
+  "Name": "mohamed-benalia-app-net",
+  "Driver": "bridge",
+  "Subnet": "192.168.156.0/24",
+  "Gateway": "192.168.156.1",
+  "Containers": {
+    "mohamed-benalia-web-nginx": "192.168.156.2/24"
+  }
+}

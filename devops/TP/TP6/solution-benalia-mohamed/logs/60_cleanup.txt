@@ -1,0 +1,12 @@
+$ docker rm -f mohamed-benalia-volume-test2
+mohamed-benalia-volume-test2
+$ docker volume rm mohamed-benalia-lab-data
+mohamed-benalia-lab-data
+$ docker rm mohamed-benalia-hello mohamed-benalia-ubuntu
+mohamed-benalia-hello
+mohamed-benalia-ubuntu
+
+$ docker ps -a --filter name=mohamed-benalia
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker volume ls --filter name=mohamed-benalia
+DRIVER    VOLUME NAME

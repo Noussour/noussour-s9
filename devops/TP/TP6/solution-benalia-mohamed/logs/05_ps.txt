@@ -1,0 +1,2 @@
+$ docker ps --filter name=mohamed-benalia
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

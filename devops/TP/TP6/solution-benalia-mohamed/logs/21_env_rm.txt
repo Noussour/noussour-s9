@@ -1,0 +1,2 @@
+$ docker rm -f mohamed-benalia-flask-env
+mohamed-benalia-flask-env

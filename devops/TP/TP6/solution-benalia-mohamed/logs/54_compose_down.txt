@@ -1,0 +1,11 @@
+$ docker compose -p mohamed-benalia down
+ Container mohamed-benalia-web-1 Stopping 
+ Container mohamed-benalia-web-1 Stopped 
+ Container mohamed-benalia-web-1 Removing 
+ Container mohamed-benalia-web-1 Removed 
+ Container mohamed-benalia-redis-1 Stopping 
+ Container mohamed-benalia-redis-1 Stopped 
+ Container mohamed-benalia-redis-1 Removing 
+ Container mohamed-benalia-redis-1 Removed 
+ Network mohamed-benalia_default Removing 
+ Network mohamed-benalia_default Removed 

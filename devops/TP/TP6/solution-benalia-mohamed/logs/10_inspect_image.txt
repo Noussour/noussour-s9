@@ -1,0 +1,64 @@
+$ docker image inspect mohamed-benalia-flask-demo:1.0
+[
+    {
+        "Id": "sha256:a8b38d270577f9bd682a76896b27566c30899bd6729139fb4f3a5e54bc12eb2b",
+        "RepoTags": [
+            "mohamed-benalia-flask-demo:1.0"
+        ],
+        "RepoDigests": [
+            "mohamed-benalia-flask-demo@sha256:a8b38d270577f9bd682a76896b27566c30899bd6729139fb4f3a5e54bc12eb2b"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-01T12:38:43.217214819+01:00",
+        "Config": {
+            "ExposedPorts": {
+                "5000/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D",
+                "PYTHON_VERSION=3.11.18",
+                "PYTHON_SHA256=9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290"
+            ],
+            "Cmd": [
+                "python",
+                "app.py"
+            ],
+            "WorkingDir": "/app",
+            "ArgsEscaped": true
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 234265869,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+                "sha256:30e24370bf4c5fd76b71f017774caebeb6ee43d12e588bd62325feb4686ff75f",
+                "sha256:6a5fbbeadeda9d5e6e5238e8778ad65ea97b1388bae94969d2b7a6000d62ab98",
+                "sha256:8e36782ef9f175e957e1df5e3efc99b0d82bdf73109e5b0181e1fa5b1b9bd0b1",
+                "sha256:d2607c76c61625f8b36c1d360a692cf38aae7e8c3f26f4151c63a60fbf82a7a7",
+                "sha256:4e9048d5ac5f645c73e13491d507ed15dcb642930f2ed49143c94b05e89f325f",
+                "sha256:4abd2b92f75ee7ec89d2544ce37ceba4bdf82554614758c6a827689a8165f9b3",
+                "sha256:17f53b6e3c02fed301e023816a6fd92536554d063747d1a3dfbc6e6b2175e227"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-01T11:38:44.063739043Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:a8b38d270577f9bd682a76896b27566c30899bd6729139fb4f3a5e54bc12eb2b",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "69ec8b87fvsk6qcqji2hdcvy0",
+                    "CreatedAt": "2026-12-01T12:38:44.285844996+01:00"
+                }
+            ]
+        }
+    }
+]

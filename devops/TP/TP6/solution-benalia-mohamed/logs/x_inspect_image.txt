@@ -1,0 +1,22 @@
+$ docker image inspect mohamed-benalia-flask-demo:1.0   (excerpt)
+{
+  "Id": "sha256:a8b38d270577f9bd682a76896b27566c30899bd6729139fb4f3a5e54bc12eb2b",
+  "RepoTags": [
+    "mohamed-benalia-flask-demo:1.0"
+  ],
+  "Created": "2026-12-01T12:38:43.217214819+01:00",
+  "Architecture": "arm64",
+  "Os": "linux",
+  "Size": 234265869,
+  "Config": {
+    "ExposedPorts": {
+      "5000/tcp": {}
+    },
+    "WorkingDir": "/app",
+    "Cmd": [
+      "python",
+      "app.py"
+    ]
+  },
+  "Layers": 8
+}

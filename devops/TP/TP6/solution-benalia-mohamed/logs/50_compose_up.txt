@@ -1,0 +1,63 @@
+$ docker compose -p mohamed-benalia up --build -d
+ Image mohamed-benalia-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 614B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 193B done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 10.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 503B done
+#5 DONE 0.1s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.1s done
+#6 DONE 0.1s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/5] COPY app.py .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:b97116d3addab278296c2e0b4495eea1dc4be4ff132e5d20877f42a5cddc12f1 0.0s done
+#11 exporting config sha256:cabb3a85e73525c559a70b67f5fccb12ba6b7462c3894a2984db9234de839907 0.0s done
+#11 exporting attestation manifest sha256:a2237b9fdc5060c918994262e4bc8c02ba79802f7544905a00a7c02b719f8490 0.0s done
+#11 exporting manifest list sha256:306fa537ca5ae2f625a86e5332784f1e0a7ccaf001c971e88dc18484f7109523
+#11 exporting manifest list sha256:306fa537ca5ae2f625a86e5332784f1e0a7ccaf001c971e88dc18484f7109523 0.0s done
+#11 naming to docker.io/library/mohamed-benalia-web:latest done
+#11 unpacking to docker.io/library/mohamed-benalia-web:latest done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image mohamed-benalia-web Built 
+ Network mohamed-benalia_default Creating 
+ Network mohamed-benalia_default Creating 
+ Network mohamed-benalia_default Created 
+ Network mohamed-benalia_default Created 
+ Container mohamed-benalia-redis-1 Creating 
+ Container mohamed-benalia-redis-1 Created 
+ Container mohamed-benalia-web-1 Creating 
+ Container mohamed-benalia-web-1 Created 
+ Container mohamed-benalia-redis-1 Starting 
+ Container mohamed-benalia-redis-1 Started 
+ Container mohamed-benalia-web-1 Starting 
+ Container mohamed-benalia-web-1 Started 

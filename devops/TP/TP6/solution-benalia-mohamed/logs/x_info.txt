@@ -1,0 +1,22 @@
+$ docker info
+Client:
+ Version:    29.8.2
+ Context:    orbstack
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.37.2
+    Path:     /Users/user/.docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.5.0
+    Path:     /Users/user/.docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 19
+  Running: 8
+  Paused: 0
+  Stopped: 11
+ Images: 55
+ Server Version: 29.8.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1

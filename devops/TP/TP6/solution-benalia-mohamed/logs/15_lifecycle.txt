@@ -1,0 +1,18 @@
+$ docker stop mohamed-benalia-flask-web
+mohamed-benalia-flask-web
+
+$ docker ps -a --filter name=mohamed-benalia
+CONTAINER ID   IMAGE                            COMMAND                  CREATED          STATUS                                PORTS     NAMES
+2b7deea795e8   mohamed-benalia-flask-demo:1.0   "python app.py"          15 seconds ago   Exited (137) Less than a second ago             mohamed-benalia-flask-web
+ec4970727626   ubuntu                           "bash -c 'cat /etc/o…"   31 seconds ago   Exited (0) 30 seconds ago                       mohamed-benalia-ubuntu
+060bdc3d290d   hello-world                      "/hello"                 31 seconds ago   Exited (0) 31 seconds ago                       mohamed-benalia-hello
+
+$ docker start mohamed-benalia-flask-web
+mohamed-benalia-flask-web
+
+$ docker ps --filter name=mohamed-benalia-flask-web
+CONTAINER ID   IMAGE                            COMMAND           CREATED          STATUS                  PORTS                                         NAMES
+2b7deea795e8   mohamed-benalia-flask-demo:1.0   "python app.py"   16 seconds ago   Up Less than a second   0.0.0.0:5050->5000/tcp, [::]:5050->5000/tcp   mohamed-benalia-flask-web
+
+$ docker rm -f mohamed-benalia-flask-web
+mohamed-benalia-flask-web

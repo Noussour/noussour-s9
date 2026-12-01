@@ -1,0 +1,33 @@
+$ docker volume create mohamed-benalia-lab-data
+mohamed-benalia-lab-data
+
+$ docker volume ls --filter name=mohamed-benalia
+DRIVER    VOLUME NAME
+local     mohamed-benalia-lab-data
+
+$ docker volume inspect mohamed-benalia-lab-data
+[
+    {
+        "CreatedAt": "2026-12-01T12:39:04+01:00",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/mohamed-benalia-lab-data/_data",
+        "Name": "mohamed-benalia-lab-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+
+$ docker run -it --name mohamed-benalia-volume-test -v mohamed-benalia-lab-data:/data ubuntu bash
+root@container:/# echo "Docker volume test" > /data/message.txt
+root@container:/# cat /data/message.txt
+Docker volume test
+root@container:/# exit
+
+$ docker rm mohamed-benalia-volume-test
+mohamed-benalia-volume-test
+
+$ docker run -it --name mohamed-benalia-volume-test2 -v mohamed-benalia-lab-data:/data ubuntu bash
+root@container:/# cat /data/message.txt
+Docker volume test
+root@container:/# exit

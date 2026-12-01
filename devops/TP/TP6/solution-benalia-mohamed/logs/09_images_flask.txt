@@ -1,0 +1,3 @@
+$ docker images mohamed-benalia-flask-demo
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+mohamed-benalia-flask-demo:1.0   a8b38d270577        234MB         51.6MB        
