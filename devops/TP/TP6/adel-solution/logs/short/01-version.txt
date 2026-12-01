@@ -1,0 +1,16 @@
+$ docker --version
+Docker version 29.8.2, build 7fc2dff
+
+$ docker info --format 'Server Version: {{.ServerVersion}}
+Operating System: {{.OperatingSystem}}
+Architecture: {{.Architecture}}
+CPUs: {{.NCPU}}  Memory: {{.MemTotal}}
+Containers: {{.Containers}}  Images: {{.Images}}
+Storage Driver: {{.Driver}}'
+Server Version: 29.8.2
+Operating System: OrbStack
+Architecture: aarch64
+CPUs: 14  Memory: 16818343936
+Containers: 23  Images: 82
+Storage Driver: overlayfs
+

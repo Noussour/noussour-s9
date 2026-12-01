@@ -1,0 +1,40 @@
+$ docker ps --filter name=adel-hb
+CONTAINER ID   IMAGE                    COMMAND           CREATED         STATUS         PORTS                                         NAMES
+68b93903c95d   adel-hb-flask-demo:1.0   "python app.py"   4 seconds ago   Up 3 seconds   0.0.0.0:5050->5000/tcp, [::]:5050->5000/tcp   adel-hb-flask-web
+
+$ docker logs adel-hb-flask-web
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.215.2:5000
+Press CTRL+C to quit
+192.168.215.1 - - [01/Dec/2026 11:39:40] "GET / HTTP/1.1" 200 -
+192.168.215.1 - - [01/Dec/2026 11:39:40] "GET /info HTTP/1.1" 200 -
+
+$ docker inspect adel-hb-flask-web --format 'State: {{.State.Status}}  StartedAt: {{.State.StartedAt}}
+Image: {{.Config.Image}}
+Ports: {{json .NetworkSettings.Ports}}
+Env: {{json .Config.Env}}
+Cmd: {{json .Config.Cmd}}  WorkingDir: {{.Config.WorkingDir}}'
+State: running  StartedAt: 2026-12-01T11:39:37.044013162Z
+Image: adel-hb-flask-demo:1.0
+Ports: {"5000/tcp":[{"HostIp":"0.0.0.0","HostPort":"5050"},{"HostIp":"::","HostPort":"5050"}]}
+Env: ["STUDENT_NAME=Adel HB","PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","LANG=C.UTF-8","GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D","PYTHON_VERSION=3.11.18","PYTHON_SHA256=9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290"]
+Cmd: ["python","app.py"]  WorkingDir: /app
+
+$ docker stop adel-hb-flask-web
+adel-hb-flask-web
+
+$ docker ps -a --filter name=adel-hb
+CONTAINER ID   IMAGE                    COMMAND           CREATED          STATUS                                PORTS     NAMES
+68b93903c95d   adel-hb-flask-demo:1.0   "python app.py"   14 seconds ago   Exited (137) Less than a second ago             adel-hb-flask-web
+2a64e2f6375b   hello-world              "/hello"          14 seconds ago   Exited (0) 14 seconds ago                       adel-hb-hello
+
+$ docker start adel-hb-flask-web
+adel-hb-flask-web
+
+$ docker rm -f adel-hb-flask-web
+adel-hb-flask-web
+

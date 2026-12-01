@@ -1,0 +1,9 @@
+$ docker run -d --name adel-hb-flask-web -p 5050:5000 -e STUDENT_NAME="Adel HB" adel-hb-flask-demo:1.0
+68b93903c95dec37a2be5d805f3ce4520ed70337df8a94bcae5841fe1ca78123
+
+$ sleep 3; curl -s http://localhost:5050; echo
+Hello from Adel HB's Dockerized Flask application!
+
+$ curl -s http://localhost:5050/info; echo
+Application running in container: not specified
+

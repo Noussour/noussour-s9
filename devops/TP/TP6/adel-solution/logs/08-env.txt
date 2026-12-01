@@ -1,0 +1,9 @@
+$ docker run -d --name adel-hb-flask-env -p 5001:5000 -e STUDENT_NAME="Adel HB" -e APP_ENV=development adel-hb-flask-demo:1.0
+d23bbab5abd37797971d0c1334f1b83797928703344417c98a38f57a776cd73f
+
+$ sleep 3; curl -s http://localhost:5001/info; echo
+Application running in container: development
+
+$ docker rm -f adel-hb-flask-env
+adel-hb-flask-env
+

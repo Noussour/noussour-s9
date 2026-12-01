@@ -1,0 +1,40 @@
+$ docker ps --filter name=adel-hb
+CONTAINER ID   IMAGE                    COMMAND           CREATED         STATUS         PORTS                        
+68b93903c95d   adel-hb-flask-demo:1.0   "python app.py"   4 seconds ago   Up 3 seconds   0.0.0.0:5050->5000/tcp, [::]:
+
+$ docker logs adel-hb-flask-web
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.215.2:5000
+Press CTRL+C to quit
+192.168.215.1 - - [01/Dec/2026 11:39:40] "GET / HTTP/1.1" 200 -
+192.168.215.1 - - [01/Dec/2026 11:39:40] "GET /info HTTP/1.1" 200 -
+
+$ docker inspect adel-hb-flask-web --format 'State: {{.State.Status}}  StartedAt: {{.State.StartedAt}}
+Image: {{.Config.Image}}
+Ports: {{json .NetworkSettings.Ports}}
+Env: {{json .Config.Env}}
+Cmd: {{json .Config.Cmd}}  WorkingDir: {{.Config.WorkingDir}}'
+State: running  StartedAt: 2026-12-01T11:39:37.044013162Z
+Image: adel-hb-flask-demo:1.0
+Ports: {"5000/tcp":[{"HostIp":"0.0.0.0","HostPort":"5050"},{"HostIp":"::","HostPort":"5050"}]}
+Env: ["STUDENT_NAME=Adel HB","PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","LANG=
+Cmd: ["python","app.py"]  WorkingDir: /app
+
+$ docker stop adel-hb-flask-web
+adel-hb-flask-web
+
+$ docker ps -a --filter name=adel-hb
+CONTAINER ID   IMAGE                    COMMAND           CREATED          STATUS                                PORTS
+68b93903c95d   adel-hb-flask-demo:1.0   "python app.py"   14 seconds ago   Exited (137) Less than a second ago        
+2a64e2f6375b   hello-world              "/hello"          14 seconds ago   Exited (0) 14 seconds ago                  
+
+$ docker start adel-hb-flask-web
+adel-hb-flask-web
+
+$ docker rm -f adel-hb-flask-web
+adel-hb-flask-web
+

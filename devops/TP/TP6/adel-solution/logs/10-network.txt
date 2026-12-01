@@ -1,0 +1,37 @@
+$ docker network create adel-hb-app-net
+45ec9748a3bd7ac10db16ddd7a187f0ff6dd543e8c6c34ca77ece5d34fa403ca
+
+$ docker run -d --name adel-hb-web-nginx --network adel-hb-app-net nginx:alpine
+3c7fc9da31d408ed985a56c6f88132e02dc5ef427d9c242682d2e6618be56870
+
+$ docker run --rm --network adel-hb-app-net busybox ping -c 4 adel-hb-web-nginx
+PING adel-hb-web-nginx (192.168.158.2): 56 data bytes
+64 bytes from 192.168.158.2: seq=0 ttl=64 time=3.835 ms
+64 bytes from 192.168.158.2: seq=1 ttl=64 time=0.052 ms
+64 bytes from 192.168.158.2: seq=2 ttl=64 time=1.227 ms
+64 bytes from 192.168.158.2: seq=3 ttl=64 time=0.197 ms
+
+--- adel-hb-web-nginx ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.052/1.327/3.835 ms
+
+$ docker network ls --filter name=adel-hb --filter name=bridge --filter name=host --filter name=none
+NETWORK ID     NAME              DRIVER    SCOPE
+45ec9748a3bd   adel-hb-app-net   bridge    local
+e4cc5b5782ff   bridge            bridge    local
+31ca76c688da   host              host      local
+311266617ae0   none              null      local
+
+$ docker network inspect adel-hb-app-net --format 'Name: {{.Name}}  Driver: {{.Driver}}
+Subnet: {{range .IPAM.Config}}{{.Subnet}} Gateway: {{.Gateway}}{{end}}
+Containers: {{range .Containers}}{{.Name}} {{.IPv4Address}}{{end}}'
+Name: adel-hb-app-net  Driver: bridge
+Subnet: 192.168.158.0/24 Gateway: 192.168.158.1
+Containers: adel-hb-web-nginx 192.168.158.2/24
+
+$ docker rm -f adel-hb-web-nginx
+adel-hb-web-nginx
+
+$ docker network rm adel-hb-app-net
+adel-hb-app-net
+

@@ -1,0 +1,83 @@
+$ docker build -t adel-hb-flask-demo:1.0 .
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 206B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 4.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 493B done
+#5 DONE 0.1s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a
+#6 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 
+#6 DONE 0.1s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a
+#6 DONE 105.3s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a
+#6 DONE 105.6s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a
+#6 DONE 105.6s
+
+#7 [2/5] WORKDIR /app
+#7 DONE 0.2s
+
+#8 [3/5] COPY requirements.txt .
+#8 DONE 0.1s
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 DONE 77.2s
+
+#10 [5/5] COPY app.py .
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.5s done
+#11 exporting manifest sha256:14082b2921dff43e758bc34286c2a29613c44b903bf1bbd6e19e1ee4799b2c2e
+#11 exporting manifest sha256:14082b2921dff43e758bc34286c2a29613c44b903bf1bbd6e19e1ee4799b2c2e 0.0s done
+#11 exporting config sha256:fcbc16d0bbbb69cebaa346ed5b2a04e5afbb47b0776256c0d5eee6c53c6f9250 0.0s done
+#11 exporting attestation manifest sha256:04b64b2952086114ebb0c019ed9cdd8989870de16cd30d790a8b0b691a812391 0.0s done
+#11 exporting manifest list sha256:beeb0a37e7df3f5000b524b921132ce96863d43b1c44a7800ad99b609393b85b 0.0s done
+#11 naming to docker.io/library/adel-hb-flask-demo:1.0 done
+#11 unpacking to docker.io/library/adel-hb-flask-demo:1.0
+#11 unpacking to docker.io/library/adel-hb-flask-demo:1.0 0.7s done
+#11 DONE 1.3s
+
+$ docker images adel-hb-flask-demo
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+adel-hb-flask-demo:1.0   beeb0a37e7df        234MB         51.6MB
+
+$ docker image inspect adel-hb-flask-demo:1.0 --format 'Id: {{.Id}}
+Created: {{.Created}}
+Architecture: {{.Architecture}}/{{.Os}}
+Size: {{.Size}}
+WorkingDir: {{.Config.WorkingDir}}
+ExposedPorts: {{json .Config.ExposedPorts}}
+Cmd: {{json .Config.Cmd}}
+Layers: {{len .RootFS.Layers}}'
+Id: sha256:beeb0a37e7df3f5000b524b921132ce96863d43b1c44a7800ad99b609393b85b
+Created: 2026-12-01T12:36:36.356677189+01:00
+Architecture: arm64/linux
+Size: 234265753
+WorkingDir: /app
+ExposedPorts: {"5000/tcp":{}}
+Cmd: ["python","app.py"]
+Layers: 8
+

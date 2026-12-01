@@ -1,0 +1,180 @@
+$ docker build -t adel-hb-flask-demo:1.0 .
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 206B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 4.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 493B done
+#5 DONE 0.1s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#6 DONE 0.1s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 sha256:72aeb3316d278fdc1495ac65494a3403da4893a72555bfb0a45972c341114420 0B / 249B 0.2s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 0B / 14.42MB 0.2s
+#6 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 0B / 1.27MB 0.2s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 0.2s
+#6 sha256:72aeb3316d278fdc1495ac65494a3403da4893a72555bfb0a45972c341114420 249B / 249B 0.9s done
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 0B / 14.42MB 5.3s
+#6 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 0B / 1.27MB 5.3s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 5.3s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 0B / 14.42MB 10.4s
+#6 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 0B / 1.27MB 10.4s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 10.4s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 0B / 14.42MB 15.5s
+#6 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 0B / 1.27MB 15.5s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 15.5s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 1.05MB / 14.42MB 19.7s
+#6 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 0B / 1.27MB 20.6s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 20.6s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 1.05MB / 14.42MB 24.8s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 2.10MB / 14.42MB 25.1s
+#6 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 0B / 1.27MB 25.7s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 1.05MB / 30.20MB 25.7s
+#6 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 1.05MB / 1.27MB 27.2s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 3.15MB / 14.42MB 28.7s
+#6 sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 1.27MB / 1.27MB 28.9s done
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 2.10MB / 30.20MB 30.8s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 4.19MB / 14.42MB 32.0s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 5.24MB / 14.42MB 34.4s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 3.15MB / 30.20MB 35.9s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 6.29MB / 14.42MB 37.4s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 4.19MB / 30.20MB 41.0s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 7.34MB / 14.42MB 41.4s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 8.39MB / 14.42MB 44.1s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 5.24MB / 30.20MB 46.1s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 8.39MB / 14.42MB 49.2s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 9.44MB / 14.42MB 50.1s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 6.29MB / 30.20MB 51.2s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 9.44MB / 14.42MB 55.2s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 10.49MB / 14.42MB 55.5s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 7.34MB / 30.20MB 56.3s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 11.53MB / 14.42MB 59.6s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 8.39MB / 30.20MB 61.4s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 12.58MB / 14.42MB 62.4s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 10.49MB / 30.20MB 64.2s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 13.63MB / 14.42MB 66.0s
+#6 sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 14.42MB / 14.42MB 68.1s done
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 12.58MB / 30.20MB 69.3s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 14.68MB / 30.20MB 74.4s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 15.73MB / 30.20MB 79.5s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 17.83MB / 30.20MB 83.7s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 19.92MB / 30.20MB 86.1s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 22.02MB / 30.20MB 88.8s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 24.12MB / 30.20MB 91.2s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 25.17MB / 30.20MB 96.3s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 27.26MB / 30.20MB 100.5s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 29.36MB / 30.20MB 103.8s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB 104.8s done
+#6 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6
+#6 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.4s done
+#6 DONE 105.3s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 extracting sha256:7a80a2441b042ba00dc50be51fb9f7a3a7bd4a7033bfdcc5f1a797659a2d7a00 0.0s done
+#6 extracting sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4
+#6 extracting sha256:b20826707910bd410b0e6cd6b231e1cd6e0975f7961b3a6256ec9746779fc4c4 0.2s done
+#6 DONE 105.6s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 extracting sha256:72aeb3316d278fdc1495ac65494a3403da4893a72555bfb0a45972c341114420 0.0s done
+#6 DONE 105.6s
+
+#7 [2/5] WORKDIR /app
+#7 DONE 0.2s
+
+#8 [3/5] COPY requirements.txt .
+#8 DONE 0.1s
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 2.403 Collecting Flask==3.0.3 (from -r requirements.txt (line 1))
+#9 5.586   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#9 6.467 Collecting Werkzeug>=3.0.0 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 6.919   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#9 8.428 Collecting Jinja2>=3.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 8.614   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 8.851 Collecting itsdangerous>=2.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 23.87   WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Read timed out. (read timeout=15)")': /packages/04/96/92447566d16df59b2a776c0fb82dbc4d9e07cd95062562af01e408583fc4/itsdangerous-2.2.0-py3-none-any.whl.metadata
+#9 28.34   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 43.37 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='pypi.org', port=443): Read timed out. (read timeout=15)")': /simple/click/
+#9 62.99 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xffff9b02b550>: Failed to establish a new connection: [Errno 101] Network is unreachable')': /simple/click/
+#9 63.83 Collecting click>=8.1.3 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 63.93   WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', BrokenPipeError(32, 'Broken pipe'))': /packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl.metadata
+#9 64.76   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 64.92 Collecting blinker>=1.6.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 65.15   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 65.96 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1))
+#9 66.08   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#9 66.26 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#9 67.26    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.7/101.7 kB 103.6 kB/s eta 0:00:00
+#9 67.50 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 67.93 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 70.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 42.3 kB/s eta 0:00:00
+#9 71.90 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 72.44 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 73.42    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 136.0 kB/s eta 0:00:00
+#9 73.59 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#9 75.82    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 101.5 kB/s eta 0:00:00
+#9 75.98 Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
+#9 76.20 Installing collected packages: MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, Flask
+#9 76.38 Successfully installed Flask-3.0.3 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0
+#9 76.38 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 77.11 
+#9 77.11 [notice] A new release of pip is available: 24.0 -> 26.3
+#9 77.11 [notice] To update, run: pip install --upgrade pip
+#9 DONE 77.2s
+
+#10 [5/5] COPY app.py .
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.5s done
+#11 exporting manifest sha256:14082b2921dff43e758bc34286c2a29613c44b903bf1bbd6e19e1ee4799b2c2e
+#11 exporting manifest sha256:14082b2921dff43e758bc34286c2a29613c44b903bf1bbd6e19e1ee4799b2c2e 0.0s done
+#11 exporting config sha256:fcbc16d0bbbb69cebaa346ed5b2a04e5afbb47b0776256c0d5eee6c53c6f9250 0.0s done
+#11 exporting attestation manifest sha256:04b64b2952086114ebb0c019ed9cdd8989870de16cd30d790a8b0b691a812391 0.0s done
+#11 exporting manifest list sha256:beeb0a37e7df3f5000b524b921132ce96863d43b1c44a7800ad99b609393b85b 0.0s done
+#11 naming to docker.io/library/adel-hb-flask-demo:1.0 done
+#11 unpacking to docker.io/library/adel-hb-flask-demo:1.0
+#11 unpacking to docker.io/library/adel-hb-flask-demo:1.0 0.7s done
+#11 DONE 1.3s
+
+$ docker images adel-hb-flask-demo
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+adel-hb-flask-demo:1.0   beeb0a37e7df        234MB         51.6MB        
+
+$ docker image inspect adel-hb-flask-demo:1.0 --format 'Id: {{.Id}}
+Created: {{.Created}}
+Architecture: {{.Architecture}}/{{.Os}}
+Size: {{.Size}}
+WorkingDir: {{.Config.WorkingDir}}
+ExposedPorts: {{json .Config.ExposedPorts}}
+Cmd: {{json .Config.Cmd}}
+Layers: {{len .RootFS.Layers}}'
+Id: sha256:beeb0a37e7df3f5000b524b921132ce96863d43b1c44a7800ad99b609393b85b
+Created: 2026-12-01T12:36:36.356677189+01:00
+Architecture: arm64/linux
+Size: 234265753
+WorkingDir: /app
+ExposedPorts: {"5000/tcp":{}}
+Cmd: ["python","app.py"]
+Layers: 8
+

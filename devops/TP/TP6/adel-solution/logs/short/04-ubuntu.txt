@@ -1,0 +1,25 @@
+$ printf 'cat /etc/os-release
+exit
+' | docker run -i --name adel-hb-ubuntu ubuntu bash
+Unable to find image 'ubuntu:latest' locally
+latest: Pulling from library/ubuntu
+Digest: sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
+Status: Downloaded newer image for ubuntu:latest
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+
+$ docker ps -a --filter name=adel-hb-ubuntu
+CONTAINER ID   IMAGE     COMMAND   CREATED                  STATUS                              PORTS     NAMES
+ec275b68d69c   ubuntu    "bash"    Less than a second ago   Exited (0) Less than a second ago             adel-hb-ubun
+

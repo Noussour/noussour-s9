@@ -1,0 +1,13 @@
+$ docker compose -p adel-hb down
+time="2026-12-01T12:37:55+01:00" level=warning msg="Warning: No resource found to remove for project \"adel-hb\"."
+
+$ docker rm -f adel-hb-volume-test2
+adel-hb-volume-test2
+
+$ docker volume rm adel-hb-lab-data
+adel-hb-lab-data
+
+$ docker rm adel-hb-hello adel-hb-ubuntu
+adel-hb-hello
+adel-hb-ubuntu
+

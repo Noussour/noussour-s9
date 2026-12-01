@@ -1,0 +1,14 @@
+$ docker images --filter reference='hello-world' --filter reference='ubuntu' --filter reference='adel-hb-*'
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+adel-hb-flask-demo:1.0   beeb0a37e7df        234MB         51.6MB        
+adel-hb-web:latest       d3394e94d8a7        238MB         52.4MB        
+hello-world:latest       1e4c05b897a7       18.5kB         10.3kB   U    
+ubuntu:latest            d66b366dac61        179MB         44.9MB        
+
+$ docker ps --filter name=adel-hb
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker ps -a --filter name=adel-hb
+CONTAINER ID   IMAGE         COMMAND    CREATED        STATUS                              PORTS     NAMES
+567d32a217b2   hello-world   "/hello"   1 second ago   Exited (0) Less than a second ago             adel-hb-hello
+

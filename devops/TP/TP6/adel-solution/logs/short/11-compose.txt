@@ -1,0 +1,104 @@
+$ docker compose -p adel-hb up --build -d
+ Image adel-hb-web Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 632B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 193B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 1.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.1s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 503B done
+#6 DONE 0.1s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt .
+#8 DONE 0.1s
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 DONE 22.7s
+
+#10 [5/5] COPY app.py .
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.5s done
+#11 exporting manifest sha256:22b413ec5dd7204765948e42fb262f6dce75749902a33a697016c2068a4f3347
+#11 exporting manifest sha256:22b413ec5dd7204765948e42fb262f6dce75749902a33a697016c2068a4f3347 0.0s done
+#11 exporting config sha256:8bd5a05d06066f605b61dcadb0be0e5c13dda7efdde78caa392ed3c6ad86f28f done
+#11 exporting attestation manifest sha256:3d5efc952889b16a3998b0e4830d41a33a31b58f807be04969b1ab789f8f8f45 0.0s done
+#11 exporting manifest list sha256:d3394e94d8a7d3d19dbc6126ffe7cc1a4dfb9030662714694a2336c1c429b205 done
+#11 naming to docker.io/library/adel-hb-web:latest done
+#11 unpacking to docker.io/library/adel-hb-web:latest 0.1s done
+#11 DONE 0.6s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image adel-hb-web Built
+ Network adel-hb_default Creating
+ Network adel-hb_default Creating
+ Network adel-hb_default Created
+ Network adel-hb_default Created
+ Container adel-hb-redis-1 Creating
+ Container adel-hb-redis-1 Created
+ Container adel-hb-web-1 Creating
+ Container adel-hb-web-1 Created
+ Container adel-hb-redis-1 Starting
+ Container adel-hb-redis-1 Started
+ Container adel-hb-web-1 Starting
+ Container adel-hb-web-1 Started
+
+$ docker compose -p adel-hb ps
+NAME              IMAGE            COMMAND                  SERVICE   CREATED                  STATUS                 
+adel-hb-redis-1   redis:7-alpine   "docker-entrypoint.s…"   redis     1 second ago             Up Less than a second  
+adel-hb-web-1     adel-hb-web      "python app.py"          web       Less than a second ago   Up Less than a second  
+
+$ sleep 2; docker compose -p adel-hb logs
+redis-1  | 1:C 01 Dec 2026 11:37:42.373 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1  | 1:C 01 Dec 2026 11:37:42.373 * Redis version=7.4.9, bits=64, commit=00000000, modified=0, pid=1, just start
+redis-1  | 1:C 01 Dec 2026 11:37:42.373 # Warning: no config file specified, using the default config. In order to spe
+redis-1  | 1:M 01 Dec 2026 11:37:42.373 * monotonic clock: POSIX clock_gettime
+redis-1  | 1:M 01 Dec 2026 11:37:42.374 * Running mode=standalone, port=6379.
+redis-1  | 1:M 01 Dec 2026 11:37:42.374 * Server initialized
+redis-1  | 1:M 01 Dec 2026 11:37:42.374 * Ready to accept connections tcp
+web-1    |  * Serving Flask app 'app'
+web-1    |  * Debug mode: off
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI serv
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://192.168.158.3:5000
+web-1    | Press CTRL+C to quit
+
+$ for i in 1 2 3 4; do curl -s http://localhost:5050; echo; done
+Hello Adel HB! This page has been visited 1 times.
+Hello Adel HB! This page has been visited 2 times.
+Hello Adel HB! This page has been visited 3 times.
+Hello Adel HB! This page has been visited 4 times.
+
+$ docker compose -p adel-hb down
+ Container adel-hb-web-1 Stopping
+ Container adel-hb-web-1 Stopped
+ Container adel-hb-web-1 Removing
+ Container adel-hb-web-1 Removed
+ Container adel-hb-redis-1 Stopping
+ Container adel-hb-redis-1 Stopped
+ Container adel-hb-redis-1 Removing
+ Container adel-hb-redis-1 Removed
+ Network adel-hb_default Removing
+ Network adel-hb_default Removed
+
