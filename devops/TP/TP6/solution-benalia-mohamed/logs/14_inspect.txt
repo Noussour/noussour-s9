@@ -1,8 +1,8 @@
 $ docker inspect mohamed-benalia-flask-web
 [
     {
-        "Id": "2b7deea795e836541baf7daa1298a3ee0fda11f7deba45c5c3cf243e3fdf0c69",
-        "Created": "2026-12-01T11:38:44.781435667Z",
+        "Id": "43cab0d36d59d8c026cd026c165d1b0b0648753878dec7e769f8aecca90c261b",
+        "Created": "2026-12-01T13:11:06.55949046Z",
         "Path": "python",
         "Args": [
             "app.py"
@@ -14,17 +14,17 @@ $ docker inspect mohamed-benalia-flask-web
             "Restarting": false,
             "OOMKilled": false,
             "Dead": false,
-            "Pid": 3274204,
+            "Pid": 17219,
             "ExitCode": 0,
             "Error": "",
-            "StartedAt": "2026-12-01T11:38:45.081563396Z",
+            "StartedAt": "2026-12-01T13:11:12.507952462Z",
             "FinishedAt": "0001-01-01T00:00:00Z"
         },
-        "Image": "sha256:a8b38d270577f9bd682a76896b27566c30899bd6729139fb4f3a5e54bc12eb2b",
-        "ResolvConfPath": "/var/lib/docker/containers/2b7deea795e836541baf7daa1298a3ee0fda11f7deba45c5c3cf243e3fdf0c69/resolv.conf",
-        "HostnamePath": "/var/lib/docker/containers/2b7deea795e836541baf7daa1298a3ee0fda11f7deba45c5c3cf243e3fdf0c69/hostname",
-        "HostsPath": "/var/lib/docker/containers/2b7deea795e836541baf7daa1298a3ee0fda11f7deba45c5c3cf243e3fdf0c69/hosts",
-        "LogPath": "/var/lib/docker/containers/2b7deea795e836541baf7daa1298a3ee0fda11f7deba45c5c3cf243e3fdf0c69/2b7deea795e836541baf7daa1298a3ee0fda11f7deba45c5c3cf243e3fdf0c69-json.log",
+        "Image": "sha256:730588a4d5e461a9992d754843903c5f844ad564785213572a06edbc30330404",
+        "ResolvConfPath": "/var/lib/docker/containers/43cab0d36d59d8c026cd026c165d1b0b0648753878dec7e769f8aecca90c261b/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/43cab0d36d59d8c026cd026c165d1b0b0648753878dec7e769f8aecca90c261b/hostname",
+        "HostsPath": "/var/lib/docker/containers/43cab0d36d59d8c026cd026c165d1b0b0648753878dec7e769f8aecca90c261b/hosts",
+        "LogPath": "/var/lib/docker/containers/43cab0d36d59d8c026cd026c165d1b0b0648753878dec7e769f8aecca90c261b/43cab0d36d59d8c026cd026c165d1b0b0648753878dec7e769f8aecca90c261b-json.log",
         "Name": "/mohamed-benalia-flask-web",
         "RestartCount": 0,
         "Driver": "overlayfs",
@@ -38,17 +38,14 @@ $ docker inspect mohamed-benalia-flask-web
             "ContainerIDFile": "",
             "LogConfig": {
                 "Type": "json-file",
-                "Config": {
-                    "max-file": "5",
-                    "max-size": "20m"
-                }
+                "Config": {}
             },
             "NetworkMode": "bridge",
             "PortBindings": {
                 "5000/tcp": [
                     {
                         "HostIp": "",
-                        "HostPort": "5050"
+                        "HostPort": "5000"
                     }
                 ]
             },
@@ -65,8 +62,8 @@ $ docker inspect mohamed-benalia-flask-web
             ],
             "CapAdd": null,
             "CapDrop": null,
-            "CgroupnsMode": "private",
-            "Dns": null,
+            "CgroupnsMode": "host",
+            "Dns": [],
             "DnsOptions": [],
             "DnsSearch": [],
             "ExtraHosts": null,
@@ -82,7 +79,7 @@ $ docker inspect mohamed-benalia-flask-web
             "SecurityOpt": null,
             "UTSMode": "",
             "UsernsMode": "",
-            "ShmSize": 4195352576,
+            "ShmSize": 67108864,
             "Runtime": "runc",
             "Isolation": "",
             "CpuShares": 0,
@@ -107,26 +104,25 @@ $ docker inspect mohamed-benalia-flask-web
             "MemoryReservation": 0,
             "MemorySwap": 0,
             "MemorySwappiness": null,
-            "OomKillDisable": null,
+            "OomKillDisable": false,
             "PidsLimit": null,
-            "Ulimits": null,
+            "Ulimits": [],
             "CpuCount": 0,
             "CpuPercent": 0,
             "IOMaximumIOps": 0,
             "IOMaximumBandwidth": 0,
             "MaskedPaths": [
-                "/proc/acpi",
                 "/proc/asound",
-                "/proc/interrupts",
+                "/proc/acpi",
                 "/proc/kcore",
                 "/proc/keys",
                 "/proc/latency_stats",
-                "/proc/sched_debug",
-                "/proc/scsi",
                 "/proc/timer_list",
                 "/proc/timer_stats",
-                "/sys/devices/virtual/powercap",
-                "/sys/firmware"
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap"
             ],
             "ReadonlyPaths": [
                 "/proc/bus",
@@ -136,16 +132,13 @@ $ docker inspect mohamed-benalia-flask-web
                 "/proc/sysrq-trigger"
             ]
         },
-        "Storage": {
-            "RootFS": {
-                "Snapshot": {
-                    "Name": "overlayfs"
-                }
-            }
+        "GraphDriver": {
+            "Data": null,
+            "Name": "overlayfs"
         },
         "Mounts": [],
         "Config": {
-            "Hostname": "2b7deea795e8",
+            "Hostname": "43cab0d36d59",
             "Domainname": "",
             "User": "",
             "AttachStdin": false,
@@ -173,51 +166,53 @@ $ docker inspect mohamed-benalia-flask-web
             "Volumes": null,
             "WorkingDir": "/app",
             "Entrypoint": null,
+            "OnBuild": null,
             "Labels": {}
         },
         "NetworkSettings": {
-            "SandboxID": "50a9a1f9afb97687bb6f8f636c96d149b9fd17dfaa58ea202b2bca818b55c229",
-            "SandboxKey": "/var/run/docker/netns/50a9a1f9afb9",
+            "Bridge": "",
+            "SandboxID": "a4e358167e4f03522e05331b220bd80f4a0b115a95cff2f1ded3b2a600a74805",
+            "SandboxKey": "/var/run/docker/netns/a4e358167e4f",
             "Ports": {
                 "5000/tcp": [
                     {
                         "HostIp": "0.0.0.0",
-                        "HostPort": "5050"
-                    },
-                    {
-                        "HostIp": "::",
-                        "HostPort": "5050"
+                        "HostPort": "5000"
                     }
                 ]
             },
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "47a76f346f66b25d9968695dd4007dee240160dd3f50a6d34a024607de972a49",
+            "Gateway": "172.17.0.1",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "172.17.0.2",
+            "IPPrefixLen": 16,
+            "IPv6Gateway": "",
+            "MacAddress": "02:42:ac:11:00:02",
             "Networks": {
                 "bridge": {
                     "IPAMConfig": null,
                     "Links": null,
                     "Aliases": null,
+                    "MacAddress": "02:42:ac:11:00:02",
                     "DriverOpts": null,
-                    "GwPriority": 0,
-                    "NetworkID": "fdad326a6bd608ac5b6b9edb25f12a00ab076552cdb0b17967e4373a501cd47b",
-                    "EndpointID": "d3308971df668cfd56cb9d9bc09f9d27b68439657ced1bc460031ed15867dd6f",
-                    "Gateway": "192.168.215.1",
-                    "IPAddress": "192.168.215.3",
-                    "MacAddress": "9a:00:9f:f8:b3:36",
-                    "IPPrefixLen": 24,
+                    "NetworkID": "89961c76238fc81836e444a97896715ea083cffb9d7a2d9973fd089cb4ae6864",
+                    "EndpointID": "47a76f346f66b25d9968695dd4007dee240160dd3f50a6d34a024607de972a49",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    "IPPrefixLen": 16,
                     "IPv6Gateway": "",
                     "GlobalIPv6Address": "",
                     "GlobalIPv6PrefixLen": 0,
                     "DNSNames": null
                 }
             }
-        },
-        "ImageManifestDescriptor": {
-            "mediaType": "application/vnd.oci.image.manifest.v1+json",
-            "digest": "sha256:45d37031cf8714d113ca055a9f11f937b7ceb359b9ee26b027c1c9e7f1d63549",
-            "size": 1810,
-            "platform": {
-                "architecture": "arm64",
-                "os": "linux"
-            }
         }
     }
 ]
+

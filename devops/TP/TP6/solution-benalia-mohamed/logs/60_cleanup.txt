@@ -1,12 +1,19 @@
+$ docker compose -p mohamed-benalia down
+time="2026-12-01T14:12:44+01:00" level=warning msg="Warning: No resource found to remove for project \"mohamed-benalia\"."
+
 $ docker rm -f mohamed-benalia-volume-test2
 mohamed-benalia-volume-test2
+
 $ docker volume rm mohamed-benalia-lab-data
 mohamed-benalia-lab-data
-$ docker rm mohamed-benalia-hello mohamed-benalia-ubuntu
+
+$ docker rm -f mohamed-benalia-hello mohamed-benalia-ubuntu
 mohamed-benalia-hello
 mohamed-benalia-ubuntu
 
 $ docker ps -a --filter name=mohamed-benalia
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
 $ docker volume ls --filter name=mohamed-benalia
 DRIVER    VOLUME NAME
+

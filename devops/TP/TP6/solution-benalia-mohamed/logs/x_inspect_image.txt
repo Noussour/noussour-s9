@@ -1,22 +1,10 @@
 $ docker image inspect mohamed-benalia-flask-demo:1.0   (excerpt)
-{
-  "Id": "sha256:a8b38d270577f9bd682a76896b27566c30899bd6729139fb4f3a5e54bc12eb2b",
-  "RepoTags": [
-    "mohamed-benalia-flask-demo:1.0"
-  ],
-  "Created": "2026-12-01T12:38:43.217214819+01:00",
-  "Architecture": "arm64",
-  "Os": "linux",
-  "Size": 234265869,
-  "Config": {
-    "ExposedPorts": {
-      "5000/tcp": {}
-    },
-    "WorkingDir": "/app",
-    "Cmd": [
-      "python",
-      "app.py"
-    ]
-  },
-  "Layers": 8
-}
+{"Id": "sha256:730588a4d5e461a9992d754843903c5f844ad564785213572a06edbc30330404",
+"RepoTags": ["mohamed-benalia-flask-demo:1.0"],
+"Created": "2026-12-01T12:53:08.83824337Z",
+"Os/Architecture": "linux/amd64",
+"Size": 51353822,
+"Config.ExposedPorts": {"5000/tcp":{}},
+"Config.WorkingDir": "/app",
+"Config.Cmd": ["python","app.py"],
+"RootFS.Layers": 8 layers}

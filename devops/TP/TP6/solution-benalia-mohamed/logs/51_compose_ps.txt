@@ -1,4 +1,5 @@
 $ docker compose -p mohamed-benalia ps
-NAME                      IMAGE                 COMMAND                  SERVICE   CREATED         STATUS         PORTS
-mohamed-benalia-redis-1   redis:7-alpine        "docker-entrypoint.s…"   redis     4 seconds ago   Up 3 seconds   6379/tcp
-mohamed-benalia-web-1     mohamed-benalia-web   "python app.py"          web       4 seconds ago   Up 3 seconds   0.0.0.0:5050->5000/tcp, [::]:5050->5000/tcp
+NAME                      IMAGE                 COMMAND                  SERVICE   CREATED          STATUS         PORTS
+mohamed-benalia-redis-1   redis:7-alpine        "docker-entrypoint.s…"   redis     13 seconds ago   Up 5 seconds   6379/tcp
+mohamed-benalia-web-1     mohamed-benalia-web   "python app.py"          web       7 seconds ago    Up 5 seconds   0.0.0.0:5000->5000/tcp
+

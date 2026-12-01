@@ -1,4 +1,6 @@
 $ docker rm -f mohamed-benalia-web-nginx
 mohamed-benalia-web-nginx
+
 $ docker network rm mohamed-benalia-app-net
 mohamed-benalia-app-net
+

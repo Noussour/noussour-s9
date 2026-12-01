@@ -1,41 +1,44 @@
 $ docker network create mohamed-benalia-app-net
-de67345d3383d90ded4b76119d196188f71f25b0796bb62d82ec76daef2fc3cd
+b31774973a681fb24eedf472201c781ff90f96aa6cb312784b4b467ef6f242e5
 
 $ docker run -d --name mohamed-benalia-web-nginx --network mohamed-benalia-app-net nginx:alpine
-c59ece88023a9a7b96dccd31af756a00739efa1236486d32f54c7bf7accd5a29
+e990a190dc4e1c12e5a19f9f0d1fec6f325003fc90bbe771b5bf1574ed616611
 
 $ docker run --rm --network mohamed-benalia-app-net busybox ping -c 4 mohamed-benalia-web-nginx
-PING mohamed-benalia-web-nginx (192.168.156.2): 56 data bytes
-64 bytes from 192.168.156.2: seq=0 ttl=64 time=0.130 ms
-64 bytes from 192.168.156.2: seq=1 ttl=64 time=0.236 ms
-64 bytes from 192.168.156.2: seq=2 ttl=64 time=0.133 ms
-64 bytes from 192.168.156.2: seq=3 ttl=64 time=0.822 ms
+PING mohamed-benalia-web-nginx (172.19.0.2): 56 data bytes
+64 bytes from 172.19.0.2: seq=0 ttl=64 time=3.014 ms
+64 bytes from 172.19.0.2: seq=1 ttl=64 time=0.144 ms
+64 bytes from 172.19.0.2: seq=2 ttl=64 time=0.082 ms
+64 bytes from 172.19.0.2: seq=3 ttl=64 time=0.150 ms
 
 --- mohamed-benalia-web-nginx ping statistics ---
 4 packets transmitted, 4 packets received, 0% packet loss
-round-trip min/avg/max = 0.130/0.330/0.822 ms
+round-trip min/avg/max = 0.082/0.847/3.014 ms
 
-$ docker network ls --filter name=mohamed-benalia
+$ docker network ls
 NETWORK ID     NAME                      DRIVER    SCOPE
-de67345d3383   mohamed-benalia-app-net   bridge    local
+89961c76238f   bridge                    bridge    local
+1d0400f97905   host                      host      local
+b31774973a68   mohamed-benalia-app-net   bridge    local
+7ffa05f1d2a6   none                      null      local
+82d29514eb80   twenty-dev_default        bridge    local
 
 $ docker network inspect mohamed-benalia-app-net
 [
     {
         "Name": "mohamed-benalia-app-net",
-        "Id": "de67345d3383d90ded4b76119d196188f71f25b0796bb62d82ec76daef2fc3cd",
-        "Created": "2026-12-01T12:39:04.982252797+01:00",
+        "Id": "b31774973a681fb24eedf472201c781ff90f96aa6cb312784b4b467ef6f242e5",
+        "Created": "2026-12-01T13:11:55.909007916Z",
         "Scope": "local",
         "Driver": "bridge",
-        "EnableIPv4": true,
         "EnableIPv6": false,
         "IPAM": {
             "Driver": "default",
             "Options": {},
             "Config": [
                 {
-                    "Subnet": "192.168.156.0/24",
-                    "Gateway": "192.168.156.1"
+                    "Subnet": "172.19.0.0/16",
+                    "Gateway": "172.19.0.1"
                 }
             ]
         },
@@ -46,26 +49,17 @@ $ docker network inspect mohamed-benalia-app-net
             "Network": ""
         },
         "ConfigOnly": false,
-        "Options": {},
-        "Labels": {},
         "Containers": {
-            "c59ece88023a9a7b96dccd31af756a00739efa1236486d32f54c7bf7accd5a29": {
+            "e990a190dc4e1c12e5a19f9f0d1fec6f325003fc90bbe771b5bf1574ed616611": {
                 "Name": "mohamed-benalia-web-nginx",
-                "EndpointID": "bc524042279e6c02c0d10cb1bd7c4353f7f4f230f6ca6d8cc5a165b195d5af22",
-                "MacAddress": "ca:d6:e8:4f:3b:32",
-                "IPv4Address": "192.168.156.2/24",
+                "EndpointID": "7a893a106e82f9f28300fa3663c157290644416ef64b5497cab441e63f8007dd",
+                "MacAddress": "02:42:ac:13:00:02",
+                "IPv4Address": "172.19.0.2/16",
                 "IPv6Address": ""
             }
         },
-        "Status": {
-            "IPAM": {
-                "Subnets": {
-                    "192.168.156.0/24": {
-                        "IPsInUse": 4,
-                        "DynamicIPsAvailable": 252
-                    }
-                }
-            }
-        }
+        "Options": {},
+        "Labels": {}
     }
 ]
+

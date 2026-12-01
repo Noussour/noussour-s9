@@ -1,3 +1,4 @@
-$ docker ps --filter name=mohamed-benalia
-CONTAINER ID   IMAGE                            COMMAND           CREATED         STATUS         PORTS                                         NAMES
-2b7deea795e8   mohamed-benalia-flask-demo:1.0   "python app.py"   5 seconds ago   Up 4 seconds   0.0.0.0:5050->5000/tcp, [::]:5050->5000/tcp   mohamed-benalia-flask-web
+$ docker ps --filter name=mohamed-benalia-flask-web
+CONTAINER ID   IMAGE                            COMMAND           CREATED          STATUS         PORTS                    NAMES
+43cab0d36d59   mohamed-benalia-flask-demo:1.0   "python app.py"   13 seconds ago   Up 6 seconds   0.0.0.0:5000->5000/tcp   mohamed-benalia-flask-web
+

@@ -1,19 +1,31 @@
 $ docker image inspect mohamed-benalia-flask-demo:1.0
 [
     {
-        "Id": "sha256:a8b38d270577f9bd682a76896b27566c30899bd6729139fb4f3a5e54bc12eb2b",
+        "Id": "sha256:730588a4d5e461a9992d754843903c5f844ad564785213572a06edbc30330404",
         "RepoTags": [
             "mohamed-benalia-flask-demo:1.0"
         ],
         "RepoDigests": [
-            "mohamed-benalia-flask-demo@sha256:a8b38d270577f9bd682a76896b27566c30899bd6729139fb4f3a5e54bc12eb2b"
+            "mohamed-benalia-flask-demo@sha256:730588a4d5e461a9992d754843903c5f844ad564785213572a06edbc30330404"
         ],
+        "Parent": "",
         "Comment": "buildkit.dockerfile.v0",
-        "Created": "2026-12-01T12:38:43.217214819+01:00",
+        "Created": "2026-12-01T12:53:08.83824337Z",
+        "DockerVersion": "27.3.1",
+        "Author": "",
         "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
             "ExposedPorts": {
                 "5000/tcp": {}
             },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
             "Env": [
                 "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
                 "LANG=C.UTF-8",
@@ -25,40 +37,37 @@ $ docker image inspect mohamed-benalia-flask-demo:1.0
                 "python",
                 "app.py"
             ],
+            "ArgsEscaped": true,
+            "Image": "",
+            "Volumes": null,
             "WorkingDir": "/app",
-            "ArgsEscaped": true
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": null
         },
-        "Architecture": "arm64",
+        "Architecture": "amd64",
         "Os": "linux",
-        "Size": 234265869,
+        "Size": 51353822,
+        "GraphDriver": {
+            "Data": null,
+            "Name": "overlayfs"
+        },
         "RootFS": {
             "Type": "layers",
             "Layers": [
-                "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
-                "sha256:30e24370bf4c5fd76b71f017774caebeb6ee43d12e588bd62325feb4686ff75f",
-                "sha256:6a5fbbeadeda9d5e6e5238e8778ad65ea97b1388bae94969d2b7a6000d62ab98",
-                "sha256:8e36782ef9f175e957e1df5e3efc99b0d82bdf73109e5b0181e1fa5b1b9bd0b1",
-                "sha256:d2607c76c61625f8b36c1d360a692cf38aae7e8c3f26f4151c63a60fbf82a7a7",
-                "sha256:4e9048d5ac5f645c73e13491d507ed15dcb642930f2ed49143c94b05e89f325f",
-                "sha256:4abd2b92f75ee7ec89d2544ce37ceba4bdf82554614758c6a827689a8165f9b3",
-                "sha256:17f53b6e3c02fed301e023816a6fd92536554d063747d1a3dfbc6e6b2175e227"
+                "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+                "sha256:87580868fddd35ea220200fd8291dc6fad807c2e7d6c40fa57a40b8baf227210",
+                "sha256:091c101662453e73d920ee66262c81c9d836f405b278a5d8d310490f89bd9244",
+                "sha256:7d3798b9daa6a3964ae34738ee9b899d0c086fcb4f6538efd2a874187ae33423",
+                "sha256:d7c83e1fbf36c351d51ba0d666acf8996a18d9900ed5c29451f2209312359f83",
+                "sha256:db8cd847423b813fd8b9f4f0db66168269bf0a4782e850fe718e5a604a37a271",
+                "sha256:a9d7ba0795694dded489b7562704eea2c0aa7086a5cef496fe40ab69478b432d",
+                "sha256:ecb1b1a901dc05ff448c437088217a055bd5e1256e782177c38aeb459dc9e88f"
             ]
         },
         "Metadata": {
-            "LastTagTime": "2026-12-01T11:38:44.063739043Z"
-        },
-        "Descriptor": {
-            "mediaType": "application/vnd.oci.image.index.v1+json",
-            "digest": "sha256:a8b38d270577f9bd682a76896b27566c30899bd6729139fb4f3a5e54bc12eb2b",
-            "size": 856
-        },
-        "Identity": {
-            "Build": [
-                {
-                    "Ref": "69ec8b87fvsk6qcqji2hdcvy0",
-                    "CreatedAt": "2026-12-01T12:38:44.285844996+01:00"
-                }
-            ]
+            "LastTagTime": "2026-12-01T13:10:56.227833435Z"
         }
     }
 ]
+

@@ -1,4 +1,4 @@
-$ for i in 1 2 3 4 5; do curl http://localhost:5050/; echo; done
+$ for i in 1 2 3 4 5; do curl -s http://localhost:5000/; echo; done
 Hello Mohamed Benalia! This page has been visited 1 times.
 Hello Mohamed Benalia! This page has been visited 2 times.
 Hello Mohamed Benalia! This page has been visited 3 times.

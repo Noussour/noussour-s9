@@ -4,7 +4,7 @@ services:
     environment:
       STUDENT_NAME: "Mohamed Benalia"
     ports:
-      - "5050:5000"
+      - "5000:5000"
     depends_on:
       - redis
 

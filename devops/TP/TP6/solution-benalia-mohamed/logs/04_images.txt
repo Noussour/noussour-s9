@@ -1,7 +1,11 @@
-$ docker images hello-world
-IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
-hello-world:latest   1e4c05b897a7       18.5kB         10.3kB   U    
+$ docker images
+REPOSITORY    TAG         IMAGE ID       CREATED        SIZE
+python        3.11-slim   7032841967d0   7 days ago     187MB
+nginx         alpine      7fc0fb4af7bf   7 days ago     102MB
+redis         7-alpine    7f7d30b7fdd0   3 weeks ago    58MB
+busybox       latest      a46257e06c82   6 months ago   6.81MB
+redis         7           3e0669e42d4f   7 months ago   173MB
+postgres      16          71e27bf60b70   7 months ago   636MB
+hello-world   latest      1e4c05b897a7   8 months ago   20.4kB
+ubuntu        latest      d66b366dac61   56 years ago   159MB
 
-$ docker images ubuntu
-IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
-ubuntu:latest   d66b366dac61        179MB         44.9MB        

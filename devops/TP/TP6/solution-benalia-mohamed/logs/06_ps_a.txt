@@ -1,3 +1,4 @@
 $ docker ps -a --filter name=mohamed-benalia
-CONTAINER ID   IMAGE         COMMAND    CREATED                  STATUS                              PORTS     NAMES
-060bdc3d290d   hello-world   "/hello"   Less than a second ago   Exited (0) Less than a second ago             mohamed-benalia-hello
+CONTAINER ID   IMAGE         COMMAND    CREATED         STATUS                     PORTS     NAMES
+92c66ea3d12a   hello-world   "/hello"   6 seconds ago   Exited (0) 4 seconds ago             mohamed-benalia-hello
+

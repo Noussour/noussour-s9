@@ -1,12 +1,12 @@
 $ docker compose -p mohamed-benalia up --build -d
-#11 naming to docker.io/library/mohamed-benalia-web:latest done
- Network mohamed-benalia_default Creating 
- Network mohamed-benalia_default Created 
- Container mohamed-benalia-redis-1 Creating 
- Container mohamed-benalia-redis-1 Created 
- Container mohamed-benalia-web-1 Creating 
- Container mohamed-benalia-web-1 Created 
- Container mohamed-benalia-redis-1 Starting 
- Container mohamed-benalia-redis-1 Started 
- Container mohamed-benalia-web-1 Starting 
- Container mohamed-benalia-web-1 Started 
+#10 naming to docker.io/library/mohamed-benalia-web:latest 0.0s done
+ Network mohamed-benalia_default  Creating
+ Network mohamed-benalia_default  Created
+ Container mohamed-benalia-redis-1  Creating
+ Container mohamed-benalia-redis-1  Created
+ Container mohamed-benalia-web-1  Creating
+ Container mohamed-benalia-web-1  Created
+ Container mohamed-benalia-redis-1  Starting
+ Container mohamed-benalia-redis-1  Started
+ Container mohamed-benalia-web-1  Starting
+ Container mohamed-benalia-web-1  Started

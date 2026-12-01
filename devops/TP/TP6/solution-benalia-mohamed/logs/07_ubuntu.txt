@@ -1,4 +1,4 @@
-$ docker run -it --name mohamed-benalia-ubuntu ubuntu bash
+$ docker run -i --name mohamed-benalia-ubuntu ubuntu bash
 root@container:/# cat /etc/os-release
 PRETTY_NAME="Ubuntu 26.04.1 LTS"
 NAME="Ubuntu"
@@ -16,5 +16,6 @@ LOGO=ubuntu-logo
 root@container:/# exit
 
 $ docker ps -a --filter name=mohamed-benalia-ubuntu
-CONTAINER ID   IMAGE     COMMAND                  CREATED        STATUS                              PORTS     NAMES
-ec4970727626   ubuntu    "bash -c 'cat /etc/o…"   1 second ago   Exited (0) Less than a second ago             mohamed-benalia-ubuntu
+CONTAINER ID   IMAGE     COMMAND   CREATED         STATUS                    PORTS     NAMES
+6b84d79a4759   ubuntu    "bash"    3 seconds ago   Exited (0) 1 second ago             mohamed-benalia-ubuntu
+

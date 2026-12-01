@@ -6,12 +6,12 @@
 
 ## Environment and notes
 
-- **Environment:** macOS (Apple Silicon, arm64), Docker Engine 29.8.2 (OrbStack context), Docker Compose v5.5.0.
-  Every image, container, volume, network and Compose project uses the identifier `mohamed-benalia`.
-- **Port 5000:** on macOS, the AirPlay Receiver service (`ControlCenter`) listens on TCP port 5000, so
-  `-p 5000:5000` cannot bind. The host port was changed to **5050** (`-p 5050:5000`, and `"5050:5000"` in
-  Compose). The container still listens on port 5000; only the host side of the mapping changes. Port 5001
-  (Task 5, step 9) was used as written.
+- **Environment:** our system: Windows 11 with Docker Desktop (WSL 2 backend), Docker Engine 27.3.1
+  (linux/amd64) and Docker Compose v2.29.7. Every image, container, volume, network and Compose project uses the
+  identifier `mohamed-benalia`. Ports 5000 and 5001 were free, so every port mapping was used as written.
+- **Interactive steps:** the commands typed inside the Ubuntu containers (Task 2 and Task 6) were sent to the
+  container's standard input, so the captures show `docker run -i` and the typed lines after a
+  `root@container:/#` prompt.
 - **Listings:** the Docker host also runs unrelated projects. To keep captures readable, listings are
   filtered with `--filter name=mohamed-benalia` (or by image name).
 
@@ -50,7 +50,7 @@ with code 0, so the container stops right away. `docker ps -a` shows it as `Exit
 1. **Isolation level:** a VM virtualizes hardware and runs a full guest OS with its own kernel on a
    hypervisor. A container shares the host kernel and is isolated with namespaces and cgroups.
 2. **Weight and speed:** VM images are gigabytes and boot in tens of seconds. Container images are megabytes
-   (`hello-world` is 18.5 kB) and start in under a second, so many more fit on one host.
+   (`hello-world` is 20.4 kB) and start in under a second, so many more fit on one host.
 @end
 
 ### Task 2: Exploring Images and Containers
@@ -116,12 +116,10 @@ it, and by default Docker looks for the `Dockerfile` there. Here it is the curre
 
 ### Task 5: Running, Inspecting, and Managing the Container
 
-`-d` runs the container in the background, `--name` names it, `-p 5050:5000` maps host port 5050 to container
+`-d` runs the container in the background, `--name` names it, `-p 5000:5000` maps host port 5000 to container
 port 5000, and `-e` sets an environment variable.
 
 @term logs/11_run.txt | Running the container in detached mode and querying it
-@shot screenshots/task5_home.png | http://localhost:5050/ | Browser: the page shows the student name
-@shot screenshots/task5_info.png | http://localhost:5050/info | Browser: `/info` without `APP_ENV`
 @term logs/12_ps.txt | `docker ps`: container status, port mapping, name
 @term logs/13_logs.txt | `docker logs`: Flask startup and the HTTP requests received
 @term logs/x_inspect_cont.txt | `docker inspect` (excerpt)
@@ -130,7 +128,7 @@ What each command reveals:
 
 | Command | What it reveals |
 |---|---|
-| `docker ps` | Running containers with ID, image, command, uptime, port mapping (`0.0.0.0:5050->5000/tcp`) and name. |
+| `docker ps` | Running containers with ID, image, command, uptime, port mapping (`0.0.0.0:5000->5000/tcp`) and name. |
 | `docker logs` | The container's stdout/stderr: here the Flask startup messages and one access-log line per request. |
 | `docker inspect` | Full JSON configuration and state: image, state and start time, environment variables (`STUDENT_NAME=Mohamed Benalia`), internal IP address on the bridge network, port bindings, mounts, and so on. |
 
@@ -141,7 +139,6 @@ hence `Exited (137)`). The stopped container stays in `docker ps -a`. `docker st
 container with the same configuration. `docker rm -f` stops and deletes it.
 
 @term logs/20_env.txt | Running with `APP_ENV=development` on port 5001
-@shot screenshots/task5_env_info.png | http://localhost:5001/info | Browser: `/info` now shows `development`
 
 @qa Explain how the environment variable changes the application's response.
 The `/info` route returns `os.getenv('APP_ENV', 'not specified')`. Without `-e APP_ENV`, the variable does not
@@ -176,14 +173,14 @@ the same data.
 
 @qa What is a bridge network?
 A bridge network is a software switch (a Linux bridge) on the Docker host. Containers attached to it get an IP
-address on a private subnet (here `192.168.156.0/24`) and can talk to each other directly. Traffic to the
+address on a private subnet (here `172.19.0.0/16`) and can talk to each other directly. Traffic to the
 outside goes through NAT on the host, and only ports published with `-p` are reachable from outside.
 @end
 
 @qa How does the second container resolve the name mohamed-benalia-web-nginx?
 On user-defined networks, Docker runs an **embedded DNS server** (at `127.0.0.11` inside each container). It maps
 each container name (and network alias) to its IP on that network. The busybox container asked this DNS for
-`mohamed-benalia-web-nginx`, received `192.168.156.2`, and the ping succeeded (4/4 packets, 0% loss).
+`mohamed-benalia-web-nginx`, received `172.19.0.2`, and the ping succeeded (4/4 packets, 0% loss).
 @end
 
 @qa Why is a user-defined bridge network useful?
@@ -210,7 +207,6 @@ The `Dockerfile` is the same as in Task 4, without `EXPOSE`.
 @term logs/x_compose_up.txt | `docker compose up --build -d`
 @term logs/51_compose_ps.txt | Status of the services
 @term logs/53_compose_curl.txt | The visit counter increases at every request
-@shot screenshots/compose_visits.png | http://localhost:5050/ | Browser: student name and visit counter (6th visit)
 @term logs/52_compose_logs.txt | `docker compose logs`: Redis startup and Flask requests
 @term logs/54_compose_down.txt | `docker compose down` removes the containers and the network
 
@@ -222,7 +218,7 @@ Two: `web` (built from the local Dockerfile) and `redis` (from the `redis:7-alpi
 Compose creates a default network for the project (`mohamed-benalia_default`) and attaches both services to it.
 Each service is reachable by its **service name** through Docker's embedded DNS. The Flask app connects with
 `redis.Redis(host="redis", port=6379)`, so `redis` resolves to the Redis container. Port 6379 is not published
-on the host: only `web` is exposed (5050), and Redis stays internal.
+on the host: only `web` is exposed (5000), and Redis stays internal.
 @end
 
 @qa What is the role of depends_on?
@@ -273,7 +269,7 @@ This lab covered the full path from a single container to a multi-container appl
 - **Volumes** store data outside the container life cycle, so data survives when containers are removed or
   replaced.
 - **Networking:** user-defined bridge networks give isolation and name-based discovery through Docker's
-  embedded DNS. Port mapping (`-p`) is the only way in from the host, as the port 5000 conflict with macOS
-  AirPlay showed.
+  embedded DNS. Port mapping (`-p`) is the only way in from the host, which is why the pages
+  were reached through `localhost:5000` and `localhost:5001`.
 - **Docker Compose** describes a whole stack (services, build, environment, ports, dependencies) in one file
   and manages it with a few commands, which makes multi-container deployments reproducible.
