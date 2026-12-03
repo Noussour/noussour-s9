@@ -300,6 +300,38 @@ L'**hystérésis** emploie deux seuils :
 
 La mémoire de l'état est essentielle ; l'état initial doit être défini. Le système évite ainsi de basculer à chaque petite variation autour d'un unique seuil. L'anti-rebond stabilise l'interprétation d'un contact ; l'hystérésis stabilise une décision à seuil : les deux répondent à des situations différentes.
 
+## Cours 4 — Interruptions et interfaces de communication
+
+![Événement, NVIC, ISR courte et traitement](figures/embedded-interruptions.png)
+
+### Du polling à l'ISR
+
+En polling, le programme vérifie périodiquement un périphérique : cette approche reste simple et adaptée si le contrôle périodique est déjà nécessaire, mais peut occuper le CPU ou manquer un événement entre deux lectures. Une interruption signale plutôt un événement, par exemple front GPIO, fin de timer, réception UART ou conversion ADC. Le NVIC Cortex-M gère activation, priorité et état pending et permet la préemption suivant la configuration.
+
+```text
+Événement → drapeau / requête → vecteur → ISR courte → retour au programme
+                                         ↓
+                                 déposer un événement
+                                         ↓
+                                  traitement principal
+```
+
+La table des vecteurs associe les exceptions et interruptions à leurs handlers. La latence entre l'événement et le début de l'ISR est une contrainte temps réel ; une priorité ne rend pas la réponse instantanée. Garder l'ISR courte, prévisible et sans attente ni affichage long. Acquitter le drapeau si le périphérique le demande, enregistrer les données minimales ou publier un événement, puis laisser la boucle principale faire le traitement lourd. Une donnée partagée entre ISR et programme principal doit respecter les règles de concurrence du langage et du microcontrôleur.
+
+### UART, SPI et I²C
+
+La communication série transmet les bits l'un après l'autre, avec moins de fils qu'une liaison parallèle. UART est asynchrone : TX rejoint RX à l'autre extrémité, les lignes TX/RX sont croisées et la masse est commune. Les deux côtés doivent s'accorder sur le débit et le format (bits, parité et stop) ; les trames utilisent des bits de start/stop, sans horloge partagée.
+
+SPI est synchrone et emploie typiquement SCLK, MOSI, MISO et une sélection de périphérique (CS). Il permet des transferts rapides au prix de plus de broches. I²C partage SDA et SCL, avec adressage des périphériques et résistances de tirage ; il permet plusieurs composants sur deux lignes de signal.
+
+| Interface | Synchronisation | Lignes usuelles | Compromis |
+| --- | --- | --- | --- |
+| UART | Asynchrone | TX, RX, GND | Simple pour point à point ; format et débit configurés aux deux bouts |
+| SPI | Horloge partagée | SCLK, MOSI, MISO, CS | Rapide et simultané ; davantage de lignes |
+| I²C | Horloge partagée | SDA, SCL, GND | Plusieurs appareils adressés sur deux signaux |
+
+Le choix dépend du débit, de la distance, du nombre de périphériques, des broches, du câblage et de la robustesse. Ces interfaces de carte ne sont pas un réseau complet.
+
 ## Révision active — Cours
 
 1. **Pourquoi un résultat exact peut-il rester incorrect ?** Il arrive après l'échéance d'un système temps réel.

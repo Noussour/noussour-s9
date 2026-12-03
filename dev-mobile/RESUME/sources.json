@@ -1,8 +1,26 @@
 {
-  "date": "2026-11-24",
+  "date": "2026-12-03",
   "module": "dev-mobile",
   "pending": [],
   "documents": [
+    {
+      "module": "dev-mobile",
+      "source": "dev-mobile/COURS/chapitre 6 AdapterView.pdf",
+      "sha256": "fccdfac9955e51f78040e96fe7375fe9156b86f84b57980328c602ed1127b091",
+      "pages": 20
+    },
+    {
+      "module": "dev-mobile",
+      "source": "dev-mobile/COURS/chapitre 7 Interface XML.pdf",
+      "sha256": "ce68f4b74206a531f8e9ef6a61745fb114c2f1e1c5286062f1c97dc61f86f48f",
+      "pages": 24
+    },
+    {
+      "module": "dev-mobile",
+      "source": "dev-mobile/COURS/chapitre 8 8 Bases de données.pdf",
+      "sha256": "9cd9b235c3596be120799cee417f91254d962f9b7190b5281e85c4aaca341b26",
+      "pages": 39
+    },
     {
       "module": "dev-mobile",
       "source": "dev-mobile/COURS/Chapter2-Resolution-Density-Android.pdf",

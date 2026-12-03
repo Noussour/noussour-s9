@@ -587,6 +587,68 @@ def fig_devops_services():
     save(fig, 'devops', 'devops-modeles-service.png')
 
 
+def fig_mobile_persistence():
+    fig, ax = canvas(8.5, 3.7, (0, 17), (0, 7.2))
+    box(ax, 0.3, 2.7, 3.6, 1.6, 'Données de l’application', fc=SOFT_TEAL, fs=9)
+    options = [('Préférences\nclés-valeurs', 4.5), ('Fichiers\nprivés ou partagés', 8.4),
+               ('SQLite\ntables relationnelles', 12.3)]
+    for label, x in options:
+        box(ax, x, 2.7, 3.8, 1.6, label, fc=WHITE, ec=TEAL, fs=8.5)
+        arrow(ax, (3.9, 3.5), (x, 3.5), color=GREY)
+    txt(ax, 8.5, 6.4, 'Choisir selon structure · confidentialité · partage · volume', fs=10, weight='bold', color=TEAL)
+    txt(ax, 8.5, 1.45, 'Cache = temporaire       |       I/O hors du thread UI       |       fermer flux et curseurs', fs=8.2, color=GREY)
+    save(fig, 'dev-mobile', 'mobile-persistance.png')
+
+
+def fig_embedded_interrupt():
+    fig, ax = canvas(8.4, 3.4, (0, 17), (0, 6.5))
+    labels = [('Périphérique', 'bouton · timer\nUART · ADC'), ('NVIC', 'priorité\npending'),
+              ('ISR courte', 'acquitter\ndéposer événement'), ('Boucle principale', 'lire événement\ntraiter / répondre')]
+    xs = [0.3, 4.5, 8.5, 12.7]
+    for x, (title, detail) in zip(xs, labels):
+        box(ax, x, 2.35, 3.3, 1.7, title+'\n'+detail, fc=SOFT_TEAL if title!='ISR courte' else SOFT_AMBER, fs=8)
+    for a, b in zip(xs, xs[1:]): arrow(ax, (a+3.3,3.2),(b,3.2))
+    arrow(ax,(14.2,2.25),(2.0,2.15),color=GREY,rad=-0.18)
+    txt(ax,8.3,0.55,'Le travail long reste dans le programme principal.',fs=8.4,color=GREY,style='italic')
+    save(fig, 'embedded', 'embedded-interruptions.png')
+
+
+def fig_devops_git():
+    fig, ax = canvas(8.6, 3.4, (0, 17.2), (0, 6.5))
+    names=['Working tree','Staging area','Local repository','Remote repository']
+    cmds=['git diff','git add','git commit','git push']
+    xs=[0.2,4.5,8.8,13.1]
+    for x,n,c in zip(xs,names,[SOFT_AMBER,SOFT_TEAL,SOFT_TEAL,SOFT_GREEN]): box(ax,x,2.8,3.4,1.2,n,fc=c,fs=8.5)
+    for i in range(3):
+        arrow(ax,(xs[i]+3.4,3.4),(xs[i+1],3.4))
+        txt(ax,(xs[i]+3.4+xs[i+1])/2,4.1,cmds[i+1],fs=8,color=TEAL,weight='bold')
+    txt(ax,8.5,5.7,'Inspecter · sélectionner · enregistrer · partager',fs=10,weight='bold',color=TEAL)
+    txt(ax,6.2,1.8,'diff',fs=8,color=GREY)
+    save(fig, 'devops', 'devops-git-zones.png')
+
+
+def fig_game_pipeline():
+    fig, ax = canvas(8.6, 3.6, (0, 17.2), (0, 7))
+    names=['Scène\nobjets + lumière','Caméra\nvue + projection','Renderer\nWebGL / GPU','Viewport\nimage affichée']
+    xs=[0.3,4.5,8.7,12.9]
+    for x,n in zip(xs,names): box(ax,x,3.0,3.5,1.5,n,fc=SOFT_TEAL,fs=8.5)
+    for i in range(3):arrow(ax,(xs[i]+3.5,3.75),(xs[i+1],3.75))
+    txt(ax,8.5,6.0,'WebGL rend la scène ; la boucle du jeu met à jour état et interactions.',fs=9.3,weight='bold',color=TEAL)
+    txt(ax,8.5,1.35,'Entrées → règles / physique / animation → nouvelle image',fs=8.4,color=GREY)
+    save(fig, 'game-dev', 'game-webgl-pipeline.png')
+
+
+def fig_security_des():
+    fig, ax = canvas(8.6, 3.6, (0, 17.2), (0, 7))
+    names=['Bloc clair\n64 bits','Séparation\nL₀ / R₀','16 rondes\nF + sous-clé','Bloc chiffré\n64 bits']
+    xs=[0.3,4.5,8.7,12.9]
+    for x,n in zip(xs,names):box(ax,x,3.0,3.5,1.5,n,fc=SOFT_TEAL,fs=8.4)
+    for i in range(3):arrow(ax,(xs[i]+3.5,3.75),(xs[i+1],3.75))
+    txt(ax,8.5,6.0,'DES : Feistel · 16 tours · clé effective 56 bits',fs=10,weight='bold',color=TEAL)
+    txt(ax,8.5,1.3,'Schéma de principe · DES est historique et sa clé est trop courte aujourd’hui.',fs=8.2,color=GREY)
+    save(fig, 'secu-log', 'secu-des.png')
+
+
 def main():
     print('Drawing figures...')
     for f in (fig_petri_franchissement, fig_petri_graphe, fig_petri_inhibiteur,
@@ -594,7 +656,8 @@ def main():
               fig_iot_couches, fig_iot_edge_fog_cloud, fig_iot_connectivite, fig_iot_noeud,
               fig_embedded_tp3, fig_embedded_pull, fig_embedded_pwm,
               fig_game_boucle, fig_game_spritesheet, fig_game_iso, fig_game_box2d,
-              fig_devops_hyperviseurs, fig_devops_services):
+              fig_devops_hyperviseurs, fig_devops_services, fig_mobile_persistence,
+              fig_embedded_interrupt, fig_devops_git, fig_game_pipeline, fig_security_des):
         f()
     print('done')
 

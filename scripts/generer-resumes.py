@@ -36,6 +36,7 @@ MODULES = [
     ('game-dev', 'Conception de jeux vidéo'),
     ('iot', 'Internet of Things'),
     ('methodes-formelles', 'Méthodes formelles pour le génie logiciel'),
+    ('secu-log', 'Sécurité Logicielle'),
 ]
 NAVY = colors.HexColor('#193650')
 TEAL = colors.HexColor('#087d85')
@@ -260,7 +261,7 @@ def build_module(module,label,revision_date=None,kind='cours'):
     return path/pdf_name
 
 
-INVENTORY_SUFFIXES = ['.pdf','.txt','.md']
+INVENTORY_SUFFIXES = ['.pdf','.txt','.md','.ppt','.pptx']
 SKIPPED_PREFIXES = ('resumer','solution-','fiche-revision','README','LINKS')
 EXTRA_SOURCES = {
     'cours': {'methodes-formelles': ['methodes-formelles/COURS/resumer.md']},

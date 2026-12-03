@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-24",
+  "date": "2026-12-03",
   "module": "devops",
   "pending": [],
   "documents": [
@@ -42,6 +42,12 @@
       "module": "devops",
       "source": "devops/TP/TP5_Git.pdf",
       "sha256": "07504a88789ae8fac64ac64c70f3a5b30f6e80aa71b1ec6cddfd8fdc556a21d8",
+      "pages": 6
+    },
+    {
+      "module": "devops",
+      "source": "devops/TP/TP6_Docker.pdf",
+      "sha256": "b269d1b3f8abe4e1a6c4b07050c745a383a96a242f3d281118cf4028d5dc1f47",
       "pages": 6
     }
   ]

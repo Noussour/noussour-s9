@@ -196,6 +196,26 @@ Points pièges : Box2D travaille en unités **MKS** (mètres, kilogrammes, secon
 
 Un `b2ContactListener` déclenche du code sur `BeginContact`, `EndContact`, `PreSolve`, `PostSolve` (score, son, changement de couleur), puis s'enregistre par `world.SetContactListener(listener)`. Exemples dans `COURS/Chapter3-Demo/`.
 
+## Chapitre 4 — WebGL et jeux 3D dans le navigateur
+
+![Pipeline scène, caméra et rendu](figures/game-webgl-pipeline.png)
+
+WebGL est une API JavaScript du navigateur, accessible via le contexte graphique d'un `canvas`, pour dessiner en utilisant le GPU. Un rendu bas niveau prépare les sommets dans des buffers, les transformations dans des matrices et le programme de dessin dans des shaders GLSL ES. Un mesh rassemble sommets et polygones ; matériaux, textures et lumières définissent son apparence.
+
+La caméra choisit le point de vue. La matrice de vue décrit la caméra dans la scène et la matrice de projection transforme le volume 3D vers le viewport 2D. La perspective réduit l'apparence des objets lointains ; la projection orthographique conserve leur taille. Les plans near et far bornent le frustum visible.
+
+Three.js est une bibliothèque de plus haut niveau au-dessus de WebGL : `Scene`, `Camera`, `Renderer`, `Geometry` et `Material` aident à organiser le rendu et masquent plusieurs tâches de bas niveau. Un jeu complète ce rendu par entrées, règles, animation, physique et interface. La boucle planifiée avec `requestAnimationFrame` recueille l'entrée, met à jour l'état, puis rend la scène. WebGL fait le rendu ; il ne simule pas la physique.
+
+Des modèles et animations peuvent être chargés depuis des formats comme GLTF/GLB, OBJ ou FBX selon les outils. Pour maintenir une cadence stable, réduire les géométries et textures inutiles, réutiliser les ressources, limiter les appels de rendu et ombres coûteuses, puis libérer les ressources inutilisées.
+
+## Chapitre 5 — Moteurs de jeu et Unity
+
+Un moteur regroupe des systèmes réutilisables pour le rendu, la physique, l'audio, l'animation, les entrées, le scripting et les ressources. Il évite de reconstruire toutes ces fonctions, tout en apportant ses propres outils et contraintes.
+
+Unity est un environnement de développement temps réel 2D/3D dont les scripts utilisent principalement C#. Un projet organise scènes, `GameObject`, composants, scripts et assets. L'éditeur sert à créer et configurer ; le runtime charge les scènes et exécute les comportements ; le build prépare l'application pour une plateforme cible.
+
+Le rendu comprend matériaux, textures, éclairage, caméras et pipelines (Built-in, URP, HDRP). En physique, un `Rigidbody` participe à la simulation, un `Collider` définit une forme de contact et un trigger détecte un chevauchement sans réponse physique. Les systèmes 2D et 3D sont distincts. Les scripts définissent les règles et réactions ; les systèmes d'animation, audio et effets complètent l'expérience.
+
 ## Révision active — Cours
 
 1. **Gameplay loop ou game loop ?** Motivation et progression pour la première ; mise à jour et rendu pour la seconde.

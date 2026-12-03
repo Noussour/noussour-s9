@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-03",
+  "module": "secu-log",
+  "pending": [],
+  "documents": [
+    {
+      "module": "secu-log",
+      "source": "secu-log/COURS/Lecture 1.ppt",
+      "sha256": "7ec8f8ad2a7dd3e1d2369e584001b37ce24daeed24a9317913037bcb23566eee"
+    },
+    {
+      "module": "secu-log",
+      "source": "secu-log/COURS/Lecture 2.pptx",
+      "sha256": "2d996754aa187e5c635e49fcb5bc394c5d4558a1c1de70b10e199063ee49ef15"
+    },
+    {
+      "module": "secu-log",
+      "source": "secu-log/COURS/Lecture 3.pptx",
+      "sha256": "97fc098e4da0b1361e38021923f045d9f659419213061428155a1ca7f0a9da6d"
+    },
+    {
+      "module": "secu-log",
+      "source": "secu-log/COURS/Lecture 4.ppt",
+      "sha256": "f6edb88e5cd6e2489d7115a4c28b06185998417587b3a6eb47fda05b156fb077"
+    }
+  ]
+}

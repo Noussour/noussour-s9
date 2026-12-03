@@ -203,6 +203,35 @@ Le développeur écrit des **fonctions** exécutées seulement en réponse à un
 
 Limite à connaître (TD1) : la latence de démarrage à froid ; la concurrence provisionnée garde des environnements prêts.
 
+## Chapitre 5 — DevOps et contrôle de version avec Git
+
+![Les quatre zones et le flux de Git](figures/devops-git-zones.png)
+
+### Culture, cycle et automatisation
+
+DevOps relie développement et exploitation par responsabilité partagée, automatisation, mesure et retour rapide. La chaîne présentée va de la planification au code, build, tests, release, déploiement, exploitation et surveillance. L'intégration continue (CI) automatise l'intégration fréquente, le build et les vérifications. La livraison continue maintient une version prête au déploiement ; le déploiement continu automatise aussi la mise en production. Ces notions sont liées mais distinctes.
+
+IaC décrit l'infrastructure dans des fichiers versionnés. La surveillance recueille métriques et journaux et soutient alertes et investigation. DevSecOps intègre les vérifications de sécurité tout au long du cycle : analyse statique, dépendances, secrets, images et contrôle d'accès. L'automatisation ne remplace pas la revue des changements ni la protection des secrets.
+
+### Git : objets, zones et historique
+
+Git est un système distribué de contrôle de version ; GitHub est une plateforme d'hébergement et de collaboration. Chaque clone possède l'historique local et un dépôt distant sert de point partagé. Les objets Git comprennent les blobs (contenu), les trees (arborescence) et les commits (snapshot, parent et métadonnées) ; des références comme les branches donnent des noms mobiles à des commits.
+
+```text
+Répertoire de travail → index (staging) → dépôt local → dépôt distant
+         git diff          git add       git commit       git push
+```
+
+`git status` montre l'état des fichiers ; `git diff` compare répertoire et index ; `git diff --staged` compare index et dernier commit ; `git log --oneline` parcourt l'historique. Sélectionner avec `git add` des changements cohérents puis créer un commit au message précis. Un commit décrit un snapshot du projet, pas seulement un fichier.
+
+### Branches et collaboration
+
+Une branche est un pointeur vers un commit. Elle isole une fonctionnalité ou correction avant l'intégration par `git merge`. Un conflit apparaît lorsque Git ne peut pas choisir entre changements concurrents : éditer les marqueurs, vérifier le résultat, ajouter les fichiers résolus puis achever la fusion.
+
+`git fetch` télécharge les données distantes sans intégrer ; `git pull` récupère puis intègre dans la branche active ; `git push` publie les commits locaux. Vérifier l'état et la branche avant intégration ou publication. `git revert` crée un commit qui inverse un précédent ; `git restore` peut abandonner des changements locaux ; `git reset --hard` peut détruire du travail non commité.
+
+Les pull requests offrent un espace de revue avant fusion. Vérifier l'objectif, les tests, les effets et les conflits. Les chiffres comparatifs de fréquence de déploiement affichés dans les diapositives sont des statistiques datées, pas une garantie pour chaque équipe.
+
 ## Révision active — Cours
 
 1. **Une VM suffit-elle à faire un cloud ?** Non, considérer aussi les caractéristiques de service.

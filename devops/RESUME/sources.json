@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-24",
+  "date": "2026-12-03",
   "module": "devops",
   "pending": [],
   "documents": [
@@ -26,6 +26,12 @@
       "source": "devops/COURS/Chapter4-Cloud-Applications.pdf",
       "sha256": "92cba35dace233dc23ae18e6594e07aaed900c3e9fcefb2959ec1ee1a728d68b",
       "pages": 58
+    },
+    {
+      "module": "devops",
+      "source": "devops/COURS/Chapter5-version-control.pdf",
+      "sha256": "5a0ae7db2689ff4329f20ff33cfcbdd93fc5faf2833e23ef470c64e2381e36c8",
+      "pages": 85
     }
   ]
 }

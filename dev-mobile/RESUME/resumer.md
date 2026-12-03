@@ -335,6 +335,34 @@ Centrer un bouton avec ConstraintLayout : quatre contraintes, `Top_toTopOf`, `Bo
 
 **GridLayout ou TableLayout ?** GridLayout place explicitement chaque composant (ligne et colonne) et gère rowSpan et columnSpan ; TableLayout organise des lignes `TableRow` dont les composants se suivent, avec `layout_span`, et convient aux formulaires.
 
+## Chapitre 6 — AdapterView, ListView et Spinner
+
+Un `AdapterView` affiche une collection sous forme de vues. L'adaptateur fait le lien entre source (tableau, liste d'objets) et lignes visibles : il fournit la taille, l'élément à une position et la vue à afficher. Un `ListView` est vide tant qu'aucun adaptateur n'est associé. Pour des chaînes, `ArrayAdapter<String>` réutilise une ligne standard. Pour des objets tels qu'un contact, un adaptateur personnalisé associe chaque objet à un layout de ligne ; `getView(position, convertView, parent)` construit ou réutilise cette vue.
+
+Après modification de la collection, `notifyDataSetChanged()` actualise l'affichage. Un `OnItemClickListener` fournit la position choisie : on s'en sert pour retrouver l'objet dans la collection, sans la prendre pour un identifiant métier permanent. `Spinner` est une sélection compacte qui utilise aussi un adaptateur et peut définir séparément la vue sélectionnée et les lignes déroulées.
+
+## Chapitre 7 — Layouts et vues graphiques
+
+Une interface est un arbre de `View` et de `ViewGroup`. `LinearLayout`, `FrameLayout`, `GridLayout`, `TableLayout`, `RelativeLayout` et `ConstraintLayout` organisent les enfants selon des règles différentes. `setContentView(R.layout.activity_main)` charge le layout ; `findViewById(R.id...)` récupère une vue après le chargement. `@+id/...` crée un identifiant ; `@id/...` fait référence à un identifiant déjà défini.
+
+Les vues peuvent être déclarées en XML, construites en Java ou gonflées avec `LayoutInflater`. Ce dernier transforme un fichier de layout en arbre de vues, utile notamment pour chaque ligne d'une liste. Le support illustre `TextView`, `EditText`, `ImageView`, `Button` et `Toast`, ainsi que les listeners de clic. Garder `dp` pour les dimensions et `sp` pour le texte : le support ancien emploie parfois `px`, à éviter dans une interface multi-écrans.
+
+## Chapitre 8 — Persistance et SQLite
+
+![Choisir une persistance selon les données](figures/mobile-persistance.png)
+
+### Choisir la persistance
+
+Choisir selon structure, confidentialité, volume, partage et durée de vie : fichiers privés de l'application, fichiers partagés, préférences clé-valeur ou base relationnelle SQLite. Le cache est temporaire et peut être supprimé par le système ; ne pas y placer la seule copie d'une donnée durable.
+
+Les fichiers internes sont privés à l'application et ne nécessitent pas de permission de stockage. Les méthodes d'ouverture retournent des flux : lire ou écrire, gérer les erreurs et fermer le flux (ou employer `try-with-resources`). Le mode append ajoute au fichier existant. Les modes de partage interapplications montrés dans les anciennes diapositives ne sont plus une méthode moderne de partage ; privilégier les mécanismes de stockage partagé et les URI contrôlées. Les permissions de stockage externe et leur portée ont évolué avec Android.
+
+### Base relationnelle
+
+SQLite stocke des données structurées dans des tables. Le support présente `SQLiteOpenHelper`, ses méthodes `onCreate` et `onUpgrade`, puis les accès lecture et écriture. Définir colonnes et contraintes : `PRIMARY KEY`, `NOT NULL`, `CHECK`, `DEFAULT`. `ContentValues` associe colonnes et valeurs pour `insert` ou `update`.
+
+Les requêtes de sélection renvoient un `Cursor` : vérifier les résultats, le parcourir, lire chaque colonne avec le type adapté et fermer le curseur. Les mises à jour et suppressions ont besoin d'une condition précise. Ne pas concaténer l'entrée utilisateur dans une requête SQL ; utiliser des paramètres de sélection. Stocker de gros médias comme fichiers et garder leur référence en base peut éviter de gonfler la base. Les opérations d'entrée-sortie ne doivent pas bloquer l'interface. Le chapitre décrit SQLite directement ; Room est mentionné comme couche de persistance au niveau applicatif.
+
 ## Révision active — Cours
 
 1. **Pourquoi éviter px pour les dimensions d'une interface ?** La taille apparente varierait trop avec la densité ; utiliser dp.

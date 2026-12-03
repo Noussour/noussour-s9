@@ -1,8 +1,20 @@
 {
-  "date": "2026-11-24",
+  "date": "2026-12-03",
   "module": "game-dev",
   "pending": [],
   "documents": [
+    {
+      "module": "game-dev",
+      "source": "game-dev/COURS/Chapter 4_ WebGL in 3D Games.pdf",
+      "sha256": "21e04318bf459dba81e25c970586e682f8773ff24861c64c028a3b27252f149a",
+      "pages": 52
+    },
+    {
+      "module": "game-dev",
+      "source": "game-dev/COURS/Chapter 5_ Applications_ The Game Engine Unity (1).pdf",
+      "sha256": "af731f3331d1d6c2e62ed0d841e86c2e62a7784174e8684c8cc3f90d79771542",
+      "pages": 24
+    },
     {
       "module": "game-dev",
       "source": "game-dev/COURS/Chapter1-Game-Design-Development.pdf",

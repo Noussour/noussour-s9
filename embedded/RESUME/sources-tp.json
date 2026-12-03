@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-24",
+  "date": "2026-12-03",
   "module": "embedded",
   "pending": [],
   "documents": [
@@ -20,6 +20,11 @@
       "source": "embedded/TP/TP3_USB_Captures.pdf",
       "sha256": "06d90eb14209a07be768a4065ca045400f7e16a657863ccc0adadbdc52d47574",
       "pages": 9
+    },
+    {
+      "module": "embedded",
+      "source": "embedded/TP/TP4_capteurs.pptx",
+      "sha256": "c143c00ad83be36a8949868a4eefdee61aadacdd84cc3fa627395d28f164f6c6"
     }
   ]
 }

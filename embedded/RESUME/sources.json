@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-24",
+  "date": "2026-12-03",
   "module": "embedded",
   "pending": [],
   "documents": [
@@ -26,6 +26,12 @@
       "source": "embedded/COURS/Course3-Embedded-IO.pdf",
       "sha256": "2497fada1041adfc27d355316cc7a679d0b85d5ed5ff3518bd15c30cc4eacfa2",
       "pages": 55
+    },
+    {
+      "module": "embedded",
+      "source": "embedded/COURS/course4-intrupts.pdf",
+      "sha256": "f47984bdc4d1b17fd5b63269f0ea5f7f02e24a547aab4fa547c31796865f8334",
+      "pages": 70
     }
   ]
 }

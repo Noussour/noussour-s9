@@ -34,14 +34,13 @@ Each module folder follows the same layout:
 | Conception de jeux vidéo | [resumer.pdf](game-dev/RESUME/resumer.pdf) | [resumer-tp.pdf](game-dev/RESUME/resumer-tp.pdf) |
 | Internet of Things | [resumer.pdf](iot/RESUME/resumer.pdf) | [resumer-tp.pdf](iot/RESUME/resumer-tp.pdf) |
 | Méthodes formelles pour GL | [resumer.pdf](methodes-formelles/RESUME/resumer.pdf) | [resumer-tp.pdf](methodes-formelles/RESUME/resumer-tp.pdf) |
+| Sécurité Logicielle | [resumer.pdf](secu-log/RESUME/resumer.pdf) | [resumer-tp.pdf](secu-log/RESUME/resumer-tp.pdf) |
 
 Les résumés individuels sont rangés dans le dossier `RESUME` de chaque module : un résumé des cours et un résumé séparé des TD et TP, avec des schémas explicatifs dans `RESUME/figures/`.
-Sécurité Logicielle reste en attente des supports de cours.
-
 Chaque dossier contient aussi les versions Markdown modifiables et les listes des
 sources (`sources.json`, `sources-tp.json`). Pour redessiner les schémas puis régénérer
 les PDF : `python scripts/figures-resumes.py` puis `python scripts/generer-resumes.py`
 (Python, ReportLab, PyMuPDF et polices DejaVu ou Arial/Consolas nécessaires).
 
 Pour actualiser certains modules avec une nouvelle date :
-`python scripts/generer-resumes.py --modules embedded dev-mobile devops iot --date 2026-11-07`.
+`python scripts/generer-resumes.py --date 2026-12-03`.

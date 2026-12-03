@@ -1,6 +1,8 @@
-# Sécurité Logicielle — Résumé en attente
+# Sécurité Logicielle — Révision
 
-Aucun support de cours, TD ou TP n'est actuellement présent dans ce module.
-Conformément au choix exprimé le 4 novembre 2026, le résumé sera rédigé à partir
-des supports de cours lorsqu'ils seront disponibles. Aucune fiche générale
-externe n'a été substituée au cours.
+| Contenu | PDF | Version modifiable | Sources |
+| --- | --- | --- | --- |
+| Cours | [Lire](resumer.pdf) | [Markdown](resumer.md) | [Inventaire](sources.json) |
+| TD et TP | [Lire](resumer-tp.pdf) | [Markdown](resumer-tp.md) | [Inventaire](sources-tp.json) |
+
+Édition du 3 décembre 2026. Les présentations PowerPoint sont conservées dans `../COURS/`.
