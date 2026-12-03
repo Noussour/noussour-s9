@@ -30,8 +30,19 @@
     },
     {
       "module": "methodes-formelles",
+      "source": "methodes-formelles/COURS/Chapitre-06/cours.md",
+      "sha256": "39435c314927fe87703c0fdf4225a46306e93367162247519d0bf9fb056696a9"
+    },
+    {
+      "module": "methodes-formelles",
       "source": "methodes-formelles/COURS/resumer.md",
-      "sha256": "f596d25fe890218f638006e8ed7f9486b4eedc12b66f37a70ce58add95723fc7"
+      "sha256": "24e131a1aa7bf2dc472f481392d8a5e6f7252828acf6e8378beeba1d3f3590b0"
+    },
+    {
+      "module": "methodes-formelles",
+      "source": "methodes-formelles/COURS/Chapitre-06/diapositives-captures.pdf",
+      "sha256": "242c579ab30c2deb91edebae6bd025d7232292ca1498dcc55f21caa77e51d025",
+      "pages": 102
     }
   ]
 }

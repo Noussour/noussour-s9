@@ -47,5 +47,20 @@
     "source_text_sha256": "c591876cd1ed5e04c27216a02df73e69e62490fb49f7f9e5e3efd053514e0a1c",
     "figures": 62,
     "capture_pdf": "../Chapitre-05/diapositives-captures.pdf"
+  },
+  {
+    "chapter": 6,
+    "title": "Logiques temporelles & Technique de Model-Checking",
+    "page_count": 102,
+    "transcript": "../Chapitre-06/cours.md",
+    "source_url": "https://classroom.google.com/c/ODg4NjEyMTk1OTQx",
+    "source_document": "Chapitre 06 Logiques temporelles & Technique de Model-Checking.pdf",
+    "captured_on": "2026-12-03",
+    "cover_title": "Chapter 5: Logiques temporelles & Technique de Model-Checking",
+    "numbering_note": "Classroom filename says Chapitre 06; cover says Chapter 5.",
+    "source_text_file": "../Chapitre-06/texte-source.json",
+    "source_text_sha256": "fcb63f66c55754aa9dcf9fc7772d8c342106e4c0e0f08a9d2f7207d8d4a2f002",
+    "figures": 102,
+    "capture_pdf": "../Chapitre-06/diapositives-captures.pdf"
   }
 ]

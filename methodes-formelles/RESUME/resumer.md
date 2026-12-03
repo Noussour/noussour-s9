@@ -447,9 +447,66 @@ Exemple temporel : une place est réservée provisoirement dix minutes ; sans co
 
 **À retenir :** un RdP est un graphe biparti de places et transitions ; le marquage donne l'état ; une transition se franchit si toutes ses places d'entrée sont assez marquées ; `C = Post - Pre` et `M' = M0 + C·S` donnent l'évolution ; le graphe de marquages sert à tester accessibilité, bornitude, blocage et vivacité ; l'arc inhibiteur apporte le test à zéro.
 
+## Chapitre 6 — Logiques temporelles et model-checking
+
+Le chapitre prolonge les modèles de transitions et les réseaux de Petri : ces modèles décrivent les états et les évolutions possibles ; une logique temporelle exprime ce qui doit être vrai au fil de ces évolutions. Le model-checker vérifie automatiquement une formule sur le modèle fini. Le cours et les captures sont dans [la transcription du chapitre 6](../COURS/Chapitre-06/cours.md) et [son PDF de diapositives capturées](../COURS/Chapitre-06/diapositives-captures.pdf). Le fichier Classroom porte « Chapitre 06 », mais sa couverture affiche « Chapter 5 ».
+
+### LTL : propriétés sur les traces
+
+LTL (Linear Temporal Logic) parle du déroulement d’une exécution, représenté comme une suite d’états. Les opérateurs usuels sont :
+
+| Opérateur | Sens | Lecture |
+| --- | --- | --- |
+| `X φ` | prochain | `φ` sera vraie à l’état suivant |
+| `F φ` | éventuellement | `φ` sera vraie maintenant ou plus tard |
+| `G φ` | toujours | `φ` reste vraie à chaque état à partir d’ici |
+| `φ U ψ` | jusqu’à (fort) | `φ` reste vraie jusqu’à ce que `ψ` le devienne, et `ψ` doit finir par arriver |
+
+`G ¬doubleReservation` exprime une propriété de sûreté : aucun état ne comporte de double attribution. `F confirmation` exprime une progression attendue sur la trace. `GF p` signifie que `p` revient infiniment souvent ; `FG p` signifie qu’à partir d’un moment `p` reste toujours vraie. En model-checking standard, la propriété LTL doit tenir sur toutes les traces qui partent des états initiaux, même si la formule elle-même est évaluée trace par trace.
+
+### CTL : propriétés sur les chemins possibles
+
+CTL (Computation Tree Logic) raisonne sur l’arbre de toutes les évolutions et inclut un quantificateur de chemin dans chaque opérateur temporel. Les notations habituelles `A` et `E` correspondent à `∀` et `∃` dans le support : `A` = tous les chemins ; `E` = au moins un chemin. Les paires standard sont `AX`, `EX`, `AF`, `EF`, `AG`, `EG`, `A[φ U ψ]` et `E[φ U ψ]`.
+
+- `EF confirmation` : il existe un chemin où une confirmation arrive ; c’est une possibilité.
+- `AF confirmation` : sur tout chemin, une confirmation finit par arriver ; c’est une garantie de progression.
+- `AG ¬doubleReservation` : sur tous les chemins, à tout instant, aucune double réservation ne survient.
+
+Dans une formule CTL, le quantificateur et l’opérateur temporel vont ensemble : écrire `AF p`, par exemple, et non `A F p` comme deux modalités indépendantes. L’opérateur `U` est fort : le but à droite doit finalement être atteint.
+
+![Comparaison des raisonnements LTL et CTL](figures/logiques-temporelles-ltl-ctl.png)
+
+### Modèle de Kripke et démarche de vérification
+
+Un modèle de Kripke peut se noter `K = (S, I, R, AP, L)` : états `S`, états initiaux `I`, relation de transition `R`, propositions atomiques `AP`, et étiquetage `L` qui indique les propositions vraies dans chaque état. Les diapositives écrivent parfois `s₀` pour les états initiaux ; `I ⊆ S` évite de confondre un ensemble d’états initiaux et un état unique. Pour les sémantiques à chemins infinis, on rend les états terminaux totaux, souvent en ajoutant une boucle sur eux.
+
+1. Construire le modèle de transition, en fixant l’abstraction et les règles de priorité.
+2. Écrire précisément les propositions atomiques et la propriété LTL ou CTL.
+3. Exécuter le vérificateur sur le modèle.
+4. Lire le résultat : satisfaction, ou contre-exemple indiquant un chemin fautif.
+5. Corriger le modèle ou le système, puis vérifier à nouveau.
+
+La vérification porte sur le modèle et ses hypothèses. Elle ne prouve pas automatiquement que le modèle correspond fidèlement au programme réel. La taille de l’espace d’états peut aussi croître fortement ; les abstractions, symétries et réductions doivent préserver la propriété visée.
+
+### Exemple : annulation et file d’attente
+
+Une place est attribuée à U1 et U2 attend. Après annulation de U1, la propriété visée peut s’écrire `G((AnnulationU1 ∧ AttenteU2) → F ConfirmationU2)`. La formule exprime une progression après chaque événement déclencheur. Mais si une transition de confirmation est seulement activable, un ordonnanceur peut ne jamais la choisir : la garantie exige les hypothèses d’équité adaptées et un modèle qui inclut réellement ces hypothèses.
+
+La priorité est une exigence distincte. Si U3 peut arriver pendant l’attente de U2, le modèle doit représenter l’ordre de la file et la règle de sélection ; on vérifie alors aussi qu’un nouvel arrivant ne dépasse pas la demande prioritaire. Une propriété de sûreté « pas de double réservation » ne suffit pas à prouver cette priorité ni la progression.
+
+### Algorithmes et coût
+
+Pour CTL, l’algorithme d’étiquetage calcule, pour chaque sous-formule `φ`, l’ensemble `[φ]` des états où elle est vraie. `EX φ` se calcule par les prédécesseurs ayant au moins un successeur dans `[φ]`, tandis que `AX φ` exige que tous les successeurs y appartiennent. Les opérateurs `EU` et `EG` se calculent comme points fixes respectivement minimal et maximal. Sur un graphe explicite, le coût usuel est polynomial, souvent exprimé en `O(|R| · |φ|)`.
+
+La vérification LTL s’appuie souvent sur des automates et des recherches de cycles ; un comportement infini témoin peut se présenter comme un préfixe fini suivi d’une boucle (lasso). La complexité combinée de LTL est PSPACE-complète ; celle de CTL est P-complète. Cela ne signifie pas que CTL est toujours plus rapide en pratique : l’explosion du nombre d’états peut dominer dans les deux cas.
+
+La satisfaisabilité demande s’il existe un modèle qui satisfait la formule ; la validité demande si tous les modèles la satisfont ; le model-checking demande si un modèle donné satisfait la formule. Un contre-exemple est un chemin du modèle qui révèle précisément l’échec, utile pour retrouver la transition ou l’hypothèse fautive.
+
+**À retenir :** LTL décrit des contraintes sur les traces ; CTL distingue explicitement tous les chemins et certains chemins. `G` et `AG` servent souvent à la sûreté, `F` et `AF` à la progression universelle, tandis que `EF` ne dit qu’une possibilité. Les délais physiques nécessitent des modèles temporisés ou une logique métrique : les opérateurs de base comptent des étapes, pas des secondes.
+
 ## Synthèse générale et méthode de révision
 
-Les cinq chapitres suivent une même progression : **définir ce qui est correct → choisir un formalisme → exprimer une propriété → vérifier cette propriété**.
+Les six chapitres suivent une même progression : **définir ce qui est correct → choisir un formalisme → exprimer une propriété → vérifier cette propriété**.
 
 Pour un exercice :
 

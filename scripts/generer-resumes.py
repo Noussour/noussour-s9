@@ -264,7 +264,7 @@ def build_module(module,label,revision_date=None,kind='cours'):
 INVENTORY_SUFFIXES = ['.pdf','.txt','.md','.ppt','.pptx']
 SKIPPED_PREFIXES = ('resumer','solution-','fiche-revision','README','LINKS')
 EXTRA_SOURCES = {
-    'cours': {'methodes-formelles': ['methodes-formelles/COURS/resumer.md']},
+    'cours': {'methodes-formelles': ['methodes-formelles/COURS/resumer.md', 'methodes-formelles/COURS/Chapitre-06/diapositives-captures.pdf']},
     'tp': {'game-dev': ['game-dev/TP/test/Test/test.pdf']},
 }
 

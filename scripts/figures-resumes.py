@@ -649,6 +649,36 @@ def fig_security_des():
     save(fig, 'secu-log', 'secu-des.png')
 
 
+def fig_temporal_logic():
+    fig, ax = canvas(12, 5.6, (0, 24), (0, 11))
+    txt(ax, 12, 10.3, 'Même système de transitions : deux façons de poser une question temporelle', fs=11, weight='bold', color=TEAL)
+    # A branching execution tree.
+    pts = {'s0':(4,7.7),'s1':(2.2,5.8),'s2':(5.8,5.8),'s3':(1.2,3.7),'s4':(3.2,3.7),'s5':(5,3.7),'s6':(7,3.7)}
+    for u,v in [('s0','s1'),('s0','s2'),('s1','s3'),('s1','s4'),('s2','s5'),('s2','s6')]: arrow(ax,pts[u],pts[v],color=GREY)
+    for name,(x,y) in pts.items():
+        fc=SOFT_GREEN if name in ('s4','s6') else (SOFT_RED if name=='s5' else PALE)
+        ax.add_patch(Circle((x,y),.32,fc=fc,ec=NAVY,lw=1.4,zorder=4))
+        txt(ax,x,y,name,fs=7.5,weight='bold')
+    txt(ax,4,8.5,'Arbre des exécutions',fs=9,weight='bold')
+    txt(ax,4,2.4,'CTL : quantifie les chemins dans la formule',fs=8.5,color=TEAL,weight='bold')
+    txt(ax,4,1.7,'AF confirmé : tout chemin finit par confirmer',fs=7.7)
+    txt(ax,4,1.15,'EF confirmé : il existe un chemin qui confirme',fs=7.7)
+    # Linear trace illustrating LTL.
+    xs=[11,13,15,17,19]
+    for i,x in enumerate(xs):
+        fc=SOFT_GREEN if i==4 else PALE
+        ax.add_patch(Circle((x,6.6),.35,fc=fc,ec=NAVY,lw=1.4,zorder=4))
+        txt(ax,x,6.6,['départ','attente','annulation','place libre','confirmé'][i],fs=6.7)
+        if i<len(xs)-1: arrow(ax,(x+.38,6.6),(xs[i+1]-.38,6.6),color=GREY)
+    txt(ax,15,8.5,'Une trace d’exécution',fs=9,weight='bold')
+    txt(ax,15,5.5,'LTL : formule sur une trace ; en vérification standard,',fs=8.2,color=TEAL,weight='bold')
+    txt(ax,15,4.9,'le vérificateur contrôle toutes les traces initiales',fs=8.2,color=TEAL,weight='bold')
+    txt(ax,15,3.5,'G(trigger → F confirmation)',fs=10,weight='bold')
+    txt(ax,15,2.7,'Toute annulation pertinente est suivie d’une confirmation',fs=7.4)
+    txt(ax,12,.45,'F = éventuellement   ·   G = toujours   ·   X = prochain état   ·   U = jusqu’à (fort)',fs=8,color=GREY)
+    save(fig, 'methodes-formelles', 'logiques-temporelles-ltl-ctl.png')
+
+
 def main():
     print('Drawing figures...')
     for f in (fig_petri_franchissement, fig_petri_graphe, fig_petri_inhibiteur,
@@ -657,7 +687,8 @@ def main():
               fig_embedded_tp3, fig_embedded_pull, fig_embedded_pwm,
               fig_game_boucle, fig_game_spritesheet, fig_game_iso, fig_game_box2d,
               fig_devops_hyperviseurs, fig_devops_services, fig_mobile_persistence,
-              fig_embedded_interrupt, fig_devops_git, fig_game_pipeline, fig_security_des):
+              fig_embedded_interrupt, fig_devops_git, fig_game_pipeline, fig_security_des,
+              fig_temporal_logic):
         f()
     print('done')
 
