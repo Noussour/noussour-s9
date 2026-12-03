@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">SmartCampus</string>
+
+    <!-- Page d'accueil -->
+    <string name="header_app">SMART CAMPUS</string>
+    <string name="bonjour">Bonjour, %1$s 👋</string>
+    <string name="bonjour_defaut">Bonjour, Ahmed 👋</string>
+    <string name="bienvenue">Bienvenue dans votre espace étudiant</string>
+    <string name="photo_profil">Photo de profil</string>
+    <string name="mon_profil">Mon profil</string>
+    <string name="nom_defaut">Ahmed Benali</string>
+    <string name="formation_defaut">Ingenieur 2 Informatique – Soft</string>
+    <string name="formation">%1$s %2$s</string>
+    <string name="matricule">Matricule : %1$s</string>
+    <string name="matricule_defaut">Matricule : 2026-1045</string>
+    <string name="email_defaut">ahmed@campus.dz</string>
+    <string name="modifier_profil">Modifier mon profil</string>
+    <string name="mon_activite">Mon activité</string>
+    <string name="stat_cours">Cours</string>
+    <string name="stat_moyenne">Moyenne</string>
+    <string name="stat_absences">Absences</string>
+    <string name="val_cours">06</string>
+    <string name="val_moyenne">15.5</string>
+    <string name="val_absences">02</string>
+    <string name="mes_cours">Mes cours</string>
+    <string name="robotique">🤖\nRobotique</string>
+    <string name="ia">🧠\nIntelligence Artificielle</string>
+    <string name="reseaux">🌐\nRéseaux</string>
+    <string name="cloud">☁️\nCloud Computing</string>
+    <string name="mobile">📱\nDéveloppement mobile</string>
+    <string name="securite">🔒\nSécurité logicielle</string>
+    <string name="consulter_notes">Consulter mes notes →</string>
+
+    <!-- Modification du profil -->
+    <string name="choisir_photo">Choisir une photo</string>
+    <string name="infos_perso">Informations personnelles</string>
+    <string name="hint_nom">Nom et prénom</string>
+    <string name="hint_matricule">Matricule</string>
+    <string name="hint_email">Adresse e-mail</string>
+    <string name="specialite">Spécialité</string>
+    <string name="sp_info">Informatique</string>
+    <string name="sp_reseaux">Réseaux et systèmes</string>
+    <string name="sp_ia">Intelligence artificielle</string>
+    <string name="sp_dev">Développement logiciel</string>
+    <string name="niveau">Niveau</string>
+    <string name="nv_licence">Licence</string>
+    <string name="nv_master">Master 2</string>
+    <string name="enregistrer">Enregistrer</string>
+</resources>

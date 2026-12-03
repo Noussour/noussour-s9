@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- A. Photo de profil -->
+        <ImageView
+            android:id="@+id/imgEditProfile"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="@string/photo_profil"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/profile" />
+
+        <Button
+            android:id="@+id/btnChoisirImage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:text="@string/choisir_photo" />
+
+        <!-- B. Informations personnelles -->
+        <TextView
+            style="@style/TitreSection"
+            android:text="@string/infos_perso" />
+
+        <EditText
+            android:id="@+id/edtNom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="name"
+            android:hint="@string/hint_nom"
+            android:inputType="textPersonName|textCapWords"
+            android:minHeight="48dp" />
+
+        <EditText
+            android:id="@+id/edtMatricule"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:hint="@string/hint_matricule"
+            android:inputType="text"
+            android:minHeight="48dp" />
+
+        <EditText
+            android:id="@+id/edtEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="emailAddress"
+            android:hint="@string/hint_email"
+            android:inputType="textEmailAddress"
+            android:minHeight="48dp" />
+
+        <!-- C. Choix de la spécialité -->
+        <TextView
+            style="@style/TitreSection"
+            android:text="@string/specialite" />
+
+        <RadioGroup
+            android:id="@+id/rgSpecialite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/rbInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sp_info" />
+
+            <RadioButton
+                android:id="@+id/rbReseaux"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sp_reseaux" />
+
+            <RadioButton
+                android:id="@+id/rbIA"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sp_ia" />
+
+            <RadioButton
+                android:id="@+id/rbDev"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sp_dev" />
+        </RadioGroup>
+
+        <!-- D. Choix du niveau -->
+        <TextView
+            style="@style/TitreSection"
+            android:text="@string/niveau" />
+
+        <RadioGroup
+            android:id="@+id/rgNiveau"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/rbLicence"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/nv_licence" />
+
+            <RadioButton
+                android:id="@+id/rbMaster"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/nv_master" />
+        </RadioGroup>
+
+        <!-- E. Enregistrement -->
+        <Button
+            android:id="@+id/btnEnregistrer"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/enregistrer"
+            android:textSize="16sp" />
+    </LinearLayout>
+</ScrollView>

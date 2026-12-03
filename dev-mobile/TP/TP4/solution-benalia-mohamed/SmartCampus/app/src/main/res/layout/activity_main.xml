@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Étape 4 : en-tête -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:background="@drawable/bg_header"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="80dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/header_app"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvBonjour"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="@string/bonjour_defaut"
+                    android:textColor="#FFFFFF"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/bienvenue"
+                    android:textColor="#E0E7FF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/imgHeader"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:layout_gravity="end|top"
+                android:contentDescription="@string/photo_profil"
+                android:scaleType="centerCrop"
+                android:src="@mipmap/profile" />
+        </FrameLayout>
+
+        <!-- Étape 5 : carte du profil étudiant -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mon_profil"
+                android:textColor="#1E1B4B"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <ImageView
+                    android:id="@+id/imgProfile"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_alignParentStart="true"
+                    android:contentDescription="@string/photo_profil"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/profile" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@id/imgProfile"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvNom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nom_defaut"
+                        android:textColor="#1E1B4B"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFormation"
+                        style="@style/InfoProfil"
+                        android:text="@string/formation_defaut" />
+
+                    <TextView
+                        android:id="@+id/tvMatricule"
+                        style="@style/InfoProfil"
+                        android:text="@string/matricule_defaut" />
+
+                    <TextView
+                        android:id="@+id/tvEmail"
+                        style="@style/InfoProfil"
+                        android:text="@string/email_defaut" />
+                </LinearLayout>
+            </RelativeLayout>
+
+            <Button
+                android:id="@+id/btnModifierProfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#4F46E5"
+                android:text="@string/modifier_profil"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- Étape 6 : Mon activité -->
+        <TextView
+            style="@style/TitreSection"
+            android:text="@string/mon_activite" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="3">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp">
+
+                <TextView
+                    android:id="@+id/tvValCours"
+                    style="@style/StatValeur"
+                    android:text="@string/val_cours"
+                    android:textColor="#4F46E5" />
+
+                <TextView
+                    style="@style/StatTitre"
+                    android:text="@string/stat_cours" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp">
+
+                <TextView
+                    android:id="@+id/tvValMoyenne"
+                    style="@style/StatValeur"
+                    android:text="@string/val_moyenne"
+                    android:textColor="#16A34A" />
+
+                <TextView
+                    style="@style/StatTitre"
+                    android:text="@string/stat_moyenne" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp">
+
+                <TextView
+                    android:id="@+id/tvValAbsences"
+                    style="@style/StatValeur"
+                    android:text="@string/val_absences"
+                    android:textColor="#EA580C" />
+
+                <TextView
+                    style="@style/StatTitre"
+                    android:text="@string/stat_absences" />
+            </LinearLayout>
+        </GridLayout>
+
+        <!-- Étape 7 : Mes cours (les deux derniers boutons occupent deux colonnes) -->
+        <TextView
+            style="@style/TitreSection"
+            android:text="@string/mes_cours" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2">
+
+            <Button
+                android:id="@+id/btnRobotique"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_gravity="top"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:backgroundTint="#E0E7FF"
+                android:text="@string/robotique"
+                android:textColor="#3730A3" />
+
+            <Button
+                android:id="@+id/btnIA"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_gravity="top"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:backgroundTint="#DCFCE7"
+                android:text="@string/ia"
+                android:textColor="#166534" />
+
+            <Button
+                android:id="@+id/btnReseaux"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_gravity="top"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:backgroundTint="#FCE7F3"
+                android:text="@string/reseaux"
+                android:textColor="#9D174D" />
+
+            <Button
+                android:id="@+id/btnCloud"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_gravity="top"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:backgroundTint="#FEF3C7"
+                android:text="@string/cloud"
+                android:textColor="#92400E" />
+
+            <Button
+                android:id="@+id/btnMobile"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_gravity="top"
+                android:layout_columnSpan="2"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:backgroundTint="#CFFAFE"
+                android:text="@string/mobile"
+                android:textColor="#155E75" />
+
+            <Button
+                android:id="@+id/btnSecurite"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_gravity="top"
+                android:layout_columnSpan="2"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:backgroundTint="#FEE2E2"
+                android:text="@string/securite"
+                android:textColor="#991B1B" />
+        </GridLayout>
+
+        <!-- Étape 8 : consultation des notes -->
+        <Button
+            android:id="@+id/btnNotes"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#4F46E5"
+            android:text="@string/consulter_notes"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+    </LinearLayout>
+</ScrollView>
