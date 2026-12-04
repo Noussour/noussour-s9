@@ -1,0 +1,15 @@
+# Dependencies & package manager cache
+node_modules/
+.pnpm-store/
+
+# Slidev / Vite build & cache outputs
+dist/
+.slidev/
+.vite/
+.remote-assets/
+slides-export.pdf
+
+# Local editor / environment / logs
+*.local
+*.log
+.DS_Store
