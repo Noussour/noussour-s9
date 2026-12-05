@@ -1,0 +1,5 @@
+/* Fix @slidev/client Goto.vue autocomplete list leaking into view when closed */
+#slidev-goto-dialog.-top-20 {
+  opacity: 0;
+  pointer-events: none;
+}
