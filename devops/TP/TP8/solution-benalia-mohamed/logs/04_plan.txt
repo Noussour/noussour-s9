@@ -1,0 +1,56 @@
+$ terraform plan
+Terraform will perform the following actions:
+
+  # docker_container.flask will be created
+  + resource "docker_container" "flask" {
+      + env          = ["STUDENT_NAME=Mohamed Benalia"]
+      + id           = (known after apply)
+      + image        = (known after apply)
+      + name         = "tp8-flask"
+      + network_mode = "bridge"
+      # (... default container attributes ...)
+      + networks_advanced {
+          + aliases = []
+          + name    = "tp8-app-network"
+        }
+      + ports {
+          + external = 5050
+          + internal = 5000
+          + ip       = "0.0.0.0"
+          + protocol = "tcp"
+        }
+    }
+
+  # docker_container.redis will be created
+  + resource "docker_container" "redis" {
+      + id           = (known after apply)
+      + image        = "redis:7-alpine"
+      + name         = "tp8-redis"
+      + network_mode = "bridge"
+      # (... default container attributes ...)
+      + networks_advanced {
+          + aliases = ["redis"]
+          + name    = "tp8-app-network"
+        }
+    }
+
+  # docker_image.flask_image will be created
+  + resource "docker_image" "flask_image" {
+      + id       = (known after apply)
+      + image_id = (known after apply)
+      + name     = "flask-redis-iac:1.0"
+      + build {
+          + context    = ".."
+          + dockerfile = "Dockerfile"
+        }
+    }
+
+  # docker_network.app_network will be created
+  + resource "docker_network" "app_network" {
+      + driver = (known after apply)
+      + id     = (known after apply)
+      + name   = "tp8-app-network"
+      + scope  = (known after apply)
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.

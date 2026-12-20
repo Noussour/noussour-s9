@@ -1,0 +1,12 @@
+$ kubectl apply -f nginx-deployment.yaml      # replicas: 3
+deployment.apps/tp8-nginx configured
+
+$ kubectl get deployments
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+tp8-nginx   3/3     3            3           14m
+
+$ kubectl get pods
+NAME                        READY   STATUS    RESTARTS   AGE
+tp8-nginx-c6f997958-42qsd   1/1     Running   0          1s
+tp8-nginx-c6f997958-69c8l   1/1     Running   0          14m
+tp8-nginx-c6f997958-xxptz   1/1     Running   0          14m

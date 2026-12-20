@@ -1,0 +1,8 @@
+$ docker ps --filter name=tp8
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS         PORTS                    NAMES
+9abe497b0dc4   bc3de892fff6     "python app.py"          2 seconds ago   Up 2 seconds   0.0.0.0:5050->5000/tcp   tp8-flask
+3c3a00d82ab0   redis:7-alpine   "docker-entrypoint.s..."   8 seconds ago   Up 7 seconds   6379/tcp                 tp8-redis
+
+$ docker network ls --filter name=tp8
+NETWORK ID     NAME              DRIVER    SCOPE
+1cd8f0160b19   tp8-app-network   bridge    local

@@ -1,0 +1,17 @@
+$ terraform destroy
+Plan: 0 to add, 0 to change, 4 to destroy.
+docker_container.flask: Destroying... [id=7d79a7a63073052e0b6fa35b9ee811694d0dcdf4adc0d8f67a590cebe2ec8de8]
+docker_container.flask: Destruction complete after 0s
+docker_image.flask_image: Destroying... [id=sha256:bc3de892fff614d2ebbb35692b17123005baec95d4ff5188167b19884a68defd...]
+docker_container.redis: Destroying... [id=24489f18e47c293978fee03da00c3ea7f39843a5725e2817a55f33bbac4eff32]
+docker_container.redis: Destruction complete after 0s
+docker_network.app_network: Destroying... [id=1cd8f0160b1903420e715b5ceb305cfa767ea423475c8aa947a44dc023f99e7f]
+docker_image.flask_image: Destruction complete after 1s
+docker_network.app_network: Destruction complete after 2s
+Destroy complete! Resources: 4 destroyed.
+
+$ docker ps -a --filter name=tp8
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker network ls --filter name=tp8
+NETWORK ID   NAME      DRIVER    SCOPE

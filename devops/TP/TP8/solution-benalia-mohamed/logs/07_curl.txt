@@ -1,0 +1,6 @@
+$ curl http://localhost:5050
+Hello Mohamed Benalia! This page has been visited 1 times.
+$ curl http://localhost:5050
+Hello Mohamed Benalia! This page has been visited 2 times.
+$ curl http://localhost:5050
+Hello Mohamed Benalia! This page has been visited 3 times.

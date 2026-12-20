@@ -1,0 +1,11 @@
+$ find tp8-iac -maxdepth 2 -not -path '*/.terraform*' | sort
+tp8-iac
+tp8-iac/app.py
+tp8-iac/configure.yml
+tp8-iac/deployment
+tp8-iac/deployment/README.txt
+tp8-iac/Dockerfile
+tp8-iac/nginx-deployment.yaml
+tp8-iac/requirements.txt
+tp8-iac/terraform
+tp8-iac/terraform/main.tf

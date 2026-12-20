@@ -1,0 +1,11 @@
+$ kubectl delete -f nginx-deployment.yaml
+deployment.apps "tp8-nginx" deleted
+
+$ kubectl get deployments
+No resources found in default namespace.
+
+$ kubectl get pods
+NAME                        READY   STATUS        RESTARTS   AGE
+tp8-nginx-c6f997958-42qsd   1/1     Terminating   0          1s
+tp8-nginx-c6f997958-69c8l   1/1     Terminating   0          14m
+tp8-nginx-c6f997958-xxptz   1/1     Terminating   0          14m

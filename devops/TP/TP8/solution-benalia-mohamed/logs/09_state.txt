@@ -1,0 +1,41 @@
+$ ls -la
+-rw-r--r--  1  1260  .terraform.lock.hcl
+-rw-r--r--  1   825  main.tf
+-rw-r--r--  1 11408  terraform.tfstate
+drwxr-xr-x  3        .terraform
+
+$ terraform state list
+docker_container.flask
+docker_container.redis
+docker_image.flask_image
+docker_network.app_network
+
+$ terraform state show docker_container.flask
+# docker_container.flask:
+resource "docker_container" "flask" {
+    command      = ["python", "app.py"]
+    env          = ["STUDENT_NAME=Mohamed Benalia"]
+    hostname     = "9abe497b0dc4"
+    id           = "9abe497b0dc4cdbc954210af115496e3efbb99085ef5f548d2e6b9b6e5469f4e"
+    image        = "sha256:bc3de892fff614d2ebbb35692b17123005baec95d4ff5188167b19884a68defd"
+    name         = "tp8-flask"
+    network_data = [
+        {
+            gateway      = "192.168.163.1"
+            ip_address   = "192.168.163.3"
+            network_name = "tp8-app-network"
+        },
+    ]
+    working_dir  = "/app"
+    # (... remaining container attributes ...)
+    networks_advanced {
+        aliases = []
+        name    = "tp8-app-network"
+    }
+    ports {
+        external = 5050
+        internal = 5000
+        ip       = "0.0.0.0"
+        protocol = "tcp"
+    }
+}

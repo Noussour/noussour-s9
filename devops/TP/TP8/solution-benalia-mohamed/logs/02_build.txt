@@ -1,0 +1,19 @@
+$ docker build -t flask-redis-iac:1.0 .
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 206B 0.0s done
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 1.7s
+#4 [internal] load build context
+#4 transferring context: 63B done
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+#6 [3/5] COPY requirements.txt .                      CACHED
+#7 [4/5] RUN pip install --no-cache-dir -r requirements.txt   CACHED
+#8 [2/5] WORKDIR /app                                  CACHED
+#9 [5/5] COPY app.py .                                 CACHED
+#10 exporting to image
+#10 naming to docker.io/library/flask-redis-iac:1.0 done
+#10 DONE 0.1s
+
+$ docker images flask-redis-iac
+IMAGE                 ID             DISK USAGE   CONTENT SIZE
+flask-redis-iac:1.0   cc6c7eed2fd7   238MB        52.4MB

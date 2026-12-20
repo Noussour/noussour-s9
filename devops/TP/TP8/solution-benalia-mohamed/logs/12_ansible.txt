@@ -1,0 +1,19 @@
+$ ansible-playbook configure.yml
+
+PLAY [Prepare the application workspace] ***************************************
+
+TASK [Create deployment directory] *********************************************
+changed: [localhost]
+
+TASK [Create deployment information file] **************************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost : ok=2  changed=2  unreachable=0  failed=0  skipped=0  rescued=0  ignored=0
+
+$ ls -la deployment/
+-rw-r--r--  1  51  README.txt
+
+$ cat deployment/README.txt
+Flask and Redis deployment
+Managed as part of TP8.
