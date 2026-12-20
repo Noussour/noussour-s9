@@ -1,6 +1,6 @@
 # Internet of Things — Résumé des cours
 
-Mise à jour du 24 novembre 2026. Définitions, raisonnements et exemples des cours. Les exercices, commandes et comptes rendus pratiques sont réunis dans [le résumé TD/TP](resumer-tp.md).
+Mise à jour du 20 décembre 2026. Définitions, raisonnements et exemples des cours. Les exercices, commandes et comptes rendus pratiques sont réunis dans [le résumé TD/TP](resumer-tp.md).
 
 ## Chapitre 1 — Définition, objets et chaîne de valeur
 
@@ -333,6 +333,195 @@ Il n'existe pas d'algorithme universel. Facteurs à examiner :
 
 **À retenir :** le succès d'un projet IoT repose sur le meilleur compromis entre **portée radio, débit, consommation et sécurité**.
 
+## Chapitre 4 — Les composants d'un système IoT
+
+### Sept composants logiques
+
+Un système IoT est un ensemble d'objets physiques connectés, de composants logiciels et de services qui collectent, transmettent, stockent et utilisent des données de l'environnement : surveillance à distance, collecte automatique, analyse et décision, commande d'équipements. Le cours le décompose en sept responsabilités logiques, qui ne correspondent pas forcément à sept machines.
+
+| Composant | Responsabilité |
+| --- | --- |
+| Objets IoT | Mesurer et agir sur le monde physique |
+| Ressources | Exposer les fonctions d'un objet |
+| Contrôleur de services | Coordonner l'exécution des services |
+| Base de données | Stocker l'information |
+| Service web | Exposer données et opérations |
+| Composant d'analyse | Traiter les données et décider |
+| Applications IoT | Permettre l'interaction avec l'utilisateur |
+
+Fil rouge du cours, l'**irrigation intelligente** : un capteur d'humidité du sol mesure, les mesures partent vers un serveur, une application les analyse, une électrovanne peut s'ouvrir automatiquement.
+
+### Objets, ressources et contrôleur
+
+Un **objet IoT** réunit un capteur (mesure), un actionneur (action), un microcontrôleur (traitement) et un module de communication (émission et réception). Exemple : capteur d'humidité, ESP32, Wi-Fi, électrovanne.
+
+Une **ressource** est la représentation logicielle d'une fonction ou d'une donnée d'un objet : lire une mesure, modifier un paramètre, lire l'état d'un actionneur, envoyer une commande. La ressource `/soil/moisture` expose la valeur mesurée, par exemple en JSON avec `device_id`, `resource`, `value`, `unit` et `timestamp`.
+
+Le **contrôleur de services** reçoit les requêtes des applications, accède aux ressources des objets, distribue les données, coordonne les commandes et gère les interactions entre composants.
+
+### Base de données, service web, analyse, application
+
+| Type de base | Caractéristique | Exemples |
+| --- | --- | --- |
+| Relationnelle (SQL) | Données structurées en tables | PostgreSQL, MySQL |
+| NoSQL | Données souples, souvent semi-structurées | MongoDB |
+| Séries temporelles | Mesures indexées par date et heure | InfluxDB |
+
+Critères de choix : volume, vitesse d'écriture, fréquence et complexité des requêtes, gestion des séries temporelles.
+
+| REST | WebSocket |
+| --- | --- |
+| Ressources désignées par des URL | Canal bidirectionnel |
+| Méthodes HTTP GET, POST, PUT, DELETE | Échange en temps réel sans renvoyer de requêtes |
+| JSON, communication sans état | Adapté aux tableaux de bord temps réel |
+| Échanges requête et réponse | Communication continue et interactive |
+
+Exemples : `GET /api/fields/A1/moisture` renvoie la mesure ; `POST /api/irrigation` avec `field`, `action` et `duration` commande la vanne.
+
+Le **composant d'analyse** nettoie, agrège, filtre, calcule des statistiques, détecte des anomalies et des tendances, applique des règles (éventuellement un modèle d'IA), génère des alertes et envoie des commandes. Règle simple : humidité 28 % sous un seuil de 35 % donc irrigation. Les **applications** (web, mobile, tableau de bord) affichent mesures et historique, montrent l'état des équipements, envoient des commandes et reçoivent des alertes.
+
+## Chapitre 4 — Méthodologie de conception en dix étapes
+
+| Étape | Activité | Objectif |
+| --- | --- | --- |
+| 1 | Objectifs et exigences | Définir les besoins |
+| 2 | Modèle de processus | Acteurs et cas d'utilisation |
+| 3 | Modèle de domaine | Entités du système |
+| 4 | Modèle d'information | Structures de données |
+| 5 | Spécification des services | Opérations du système |
+| 6 | Composants IoT | Identifier les composants techniques |
+| 7 | Vue fonctionnelle | Organiser les blocs fonctionnels |
+| 8 | Vue opérationnelle | Choisir les technologies |
+| 9 | Intégration | Connecter et tester |
+| 10 | Développement de l'application | Construire l'application finale |
+
+Quatre phases : **exigences** (étapes 1 et 2), **modélisation** (3 à 5), **architecture** (6 à 8), **mise en œuvre** (9 et 10). Principe clé : ne pas choisir le matériel avant d'avoir compris le problème et défini les exigences.
+
+### Exigences, processus, domaine, information, services
+
+- **Exigences** : fonctionnelles (ce que le système doit faire, par exemple mesurer l'humidité), non fonctionnelles (la qualité, par exemple une autonomie d'un an), contraintes (budget, portée de 500 m) et sécurité (accès protégé par mot de passe).
+- **Modèle de processus** : acteurs, interactions, fonctions principales, représentés par un diagramme de cas d'utilisation UML. Exemple : l'agriculteur consulte l'humidité, lance l'irrigation, voit l'historique, reçoit des alertes ; le système détecte le sol sec et déclenche ou arrête l'irrigation.
+- **Modèle de domaine** : entité physique (sol, champ), entité virtuelle (sa représentation numérique), dispositif (capteur, ESP32, vanne), ressource et service (lire l'humidité, activer l'irrigation).
+- **Modèle d'information** : attributs, types, relations, formats, horodatage et unités. Une mesure contient `measurement_id` (entier), `field_id` (chaîne), `humidity` (décimal), `unit` (chaîne) et `timestamp` (date et heure).
+- **Spécification des services** : entrées, sorties et comportement attendu. Lire l'humidité (identifiant du champ vers valeur en %), commander la vanne (champ et durée vers confirmation), décider l'irrigation (mesure et seuil vers commande), générer une alerte (événement vers notification).
+
+### Composants, vues et réalisation
+
+| Composant | Choix dans l'exemple | Rôle |
+| --- | --- | --- |
+| Objet IoT | ESP32, capteur, vanne | Mesurer et commander |
+| Contrôleur | Serveur ou passerelle | Coordonner |
+| Base de données | SQL | Stocker les mesures |
+| Service web | API REST | Exposer les opérations |
+| Analyse | Règles Python | Décider quand irriguer |
+| Application | Tableau de bord web | Interaction |
+
+La **vue fonctionnelle** organise quatre groupes indépendamment des technologies : application (interface, tableau de bord, notifications), services et analyse (traitement, décision, API), communication (MQTT, HTTP, transmission), dispositifs et gestion (capteurs, actionneurs, gestion des appareils, sécurité). La **vue opérationnelle** choisit les technologies : ESP32, capteur capacitif d'humidité, électrovanne, Wi-Fi ou LoRaWAN, MQTT avec le courtier Mosquitto, serveur Python, base SQL, Django ou Flask. Wi-Fi convient si la couverture locale suffit ; LoRaWAN si les champs sont dispersés et demandent longue portée et faible consommation.
+
+**Intégration** : assembler l'ESP32 et le capteur, programmer la lecture, connecter au réseau, publier en MQTT, configurer le serveur pour recevoir, relier base et application. **Développement** : interface, backend (logique, API REST, base), tests (unitaires, d'intégration, de bout en bout) et déploiement (serveur, services, conteneurs Docker si utile). Tests de la chaîne : capteur, MQTT, serveur, base, application, actionneur.
+
+### Étude de cas : irrigation intelligente
+
+Problème : irrigation manuelle coûteuse en travail, consommation d'eau excessive, sol non surveillé en continu, décisions imprécises. Contraintes : grande portée, batterie limitée, coût faible, mesures fiables, maintenance simple. Exigences retenues : mesure toutes les 15 minutes, autonomie visée d'un an, portée jusqu'à 500 m, accès authentifié. Résultats attendus : moins de gaspillage, moins de travail manuel, surveillance continue, alertes en cas de panne, ajout facile de champs. Indicateurs : nombre de champs, humidité moyenne, consommation d'eau, nombre d'irrigations, disponibilité de la communication.
+
+## Chapitre 4 — Développer un système IoT en Python
+
+### Python dans l'architecture IoT
+
+Python sert à programmer des passerelles, lire et traiter des mesures, communiquer en MQTT et HTTP, développer des serveurs et des API, stocker et analyser les données. Ses atouts : simplicité, riche écosystème, multiplateforme, grande communauté. MicroPython est une version légère pour microcontrôleurs comme l'ESP32 et le Raspberry Pi Pico.
+
+| Critère | Python et MicroPython | C et C++ |
+| --- | --- | --- |
+| Rapidité de développement | Rapide | Plus lente |
+| Performance | Modérée | Élevée |
+| Mémoire | Consommation plus haute | Plus basse |
+| Usage | Prototypes, passerelles, serveurs | Appareils très contraints |
+
+| Couche | Outils |
+| --- | --- |
+| Objet | ESP32 avec MicroPython, `machine`, `gpiozero`, `dht` |
+| Communication | `paho-mqtt`, `requests` |
+| Serveur | Django, Flask, DRF |
+| Analyse | `pandas`, `matplotlib` |
+
+Préparer l'environnement : `python -m venv iot_env`, l'activer, puis `pip install paho-mqtt requests`.
+
+### Cartes et GPIO
+
+| Carte | Programmation | Connectivité | Usage |
+| --- | --- | --- | --- |
+| Raspberry Pi | Python | Wi-Fi, Ethernet, BLE | Passerelle, prototype |
+| ESP32 | MicroPython ou C++ | Wi-Fi, BLE | Capteur connecté |
+| Pico W | MicroPython ou C++ | Wi-Fi | Petits projets |
+| Arduino Uno | C et C++ | Pas de Wi-Fi intégré | Projets embarqués simples |
+
+Critères de choix : puissance de calcul, mémoire, interfaces, consommation, environnement de programmation, coût et disponibilité.
+
+Une broche **GPIO** est une interface programmable, en entrée (lire un capteur ou un bouton) ou en sortie (LED, relais). Une LED sur GPIO 17 clignote avec `gpiozero` (`LED(17)`, `on()`, `sleep(1)`, `off()`) ; elle se branche avec une résistance de 330 Ω. Le capteur DHT22 mesure température et humidité relative : broches VCC, DATA, GND, DATA sur GPIO 4 de l'ESP32, avec une résistance de rappel (pull-up) d'environ 10 kΩ si le module n'en a pas. En MicroPython : `dht.DHT22(machine.Pin(4))`, `measure()`, puis `temperature()` et `humidity()`.
+
+### Wi-Fi, MQTT et commandes
+
+En **mode station** (`network.STA_IF`), l'ESP32 se connecte à un routeur comme client : `active(True)`, `connect(ssid, mot_de_passe)`, attente avec `isconnected()`, puis `ifconfig()` donne adresse IP, masque, passerelle et DNS.
+
+**MQTT** est un protocole léger en publication et abonnement : éditeur, abonné, courtier (broker) et topic. Sur l'ESP32 (`umqtt.simple`) : `MQTTClient`, `connect()`, `json.dumps()` pour transformer un dictionnaire en JSON, `publish(topic, message)` vers un topic comme `farm/A1/humidity`. Sur un serveur, `paho-mqtt` fait de même avec `loop_start()` et `qos=1` (au moins une livraison).
+
+Un objet reçoit aussi des commandes : configurer GPIO 5 en sortie pour un relais, définir un `callback` qui met la valeur à 1 sur `ON` et à 0 sur `OFF`, se connecter, s'abonner au topic de commande et attendre avec `wait_msg()`.
+
+Cycle de vie d'un objet : **initialiser**, **mesurer**, **transmettre**, **dormir** pour économiser l'énergie, **répéter**. Bonnes pratiques : gérer les reconnexions Wi-Fi et courtier, traiter les erreurs avec `try` et `except` (lecture de capteur, coupures), limiter les transmissions et utiliser les modes veille, protéger les identifiants et utiliser des communications authentifiées et chiffrées si possible.
+
+## Chapitre 4 — Serveurs, cloud et études de cas
+
+### Serveur IoT et stockage
+
+Un serveur IoT reçoit, traite, stocke et distribue les données : objets, courtier MQTT (réception et distribution), service d'ingestion (validation et traitement), base de données, API REST et applications. Modèles de stockage cloud : objets pour les fichiers (images de caméra), SQL pour les enregistrements structurés (informations d'appareils), NoSQL pour les documents souples (configurations), séries temporelles pour les mesures datées (historique de température).
+
+| API ou protocole | Modèle | Usage |
+| --- | --- | --- |
+| REST et HTTP | Requête et réponse | Lire et écrire des ressources |
+| MQTT | Publication et abonnement | Transmission de mesures |
+| WebSocket | Bidirectionnel | Tableaux de bord temps réel |
+| WAMP | RPC et publication et abonnement | Opérations distantes et événements |
+
+### WAMP
+
+WAMP (Web Application Messaging Protocol) offre deux mécanismes, la publication et l'abonnement et les appels de procédure distants (RPC), au-dessus de WebSocket et autour d'un **routeur** central. Publication et abonnement : un abonné s'inscrit à un topic (`com.farm.soil.humidity`), un éditeur publie, le routeur distribue aux abonnés. RPC : le *callee* enregistre une procédure, le *caller* l'appelle (`open_irrigation_valve("A1", 10)`), le routeur transmet, le résultat revient. En Python, la bibliothèque Autobahn fournit `ApplicationSession`, `onJoin()`, `publish()` et `ApplicationRunner` avec un *realm*.
+
+### Plateformes cloud
+
+Une plateforme organise ses données en trois niveaux : **appareil** (identifiant, nom, identifiants d'API), **canal ou datastream** (nom, unité, étiquettes) et **point de données** (horodatage, valeur).
+
+| Plateforme | Particularité |
+| --- | --- |
+| ThingSpeak | Simple, collecte et graphiques intégrés, adaptée à l'enseignement |
+| AWS IoT Core | Connectivité gérée, MQTT, intégration AWS, passage à l'échelle |
+| Azure IoT Hub | Communication appareil vers cloud, gestion des appareils, Azure |
+| ThingsBoard | Open source, gestion d'appareils, tableaux de bord personnalisables |
+
+Avec ThingSpeak : créer un canal et ses champs, récupérer la clé d'API en écriture, puis `requests.get("https://api.thingspeak.com/update", params={"api_key": …, "field1": 22.5}, timeout=10)`. Une réponse de numéro d'entrée confirme la mise à jour ; `0` signifie que la mise à jour n'a pas été acceptée. Ne pas publier la clé d'API.
+
+### Django et REST
+
+Django est un framework web Python avec ORM, gestion de base, authentification, interface d'administration, routage et gabarits. Son architecture est **MVT** : Model (données), View (logique), Template (présentation). Cycle d'une requête : le navigateur envoie la requête HTTP, `urls.py` choisit le motif, la vue s'exécute, elle interroge le modèle si besoin, le template produit le HTML, Django renvoie la réponse. Une vue peut aussi renvoyer du JSON directement, utile pour une API REST.
+
+REST repose sur quatre principes : ressources identifiées par URL (`/api/measurements/`), méthodes HTTP (GET lire, POST créer, PUT modifier, DELETE supprimer), communication sans état et représentations en JSON. Un `POST /api/measurements/` avec `{"sensor": "A1", "value": 32.0}` renvoie `201 Created`.
+
+| Code | Sens |
+| --- | --- |
+| 200 | OK |
+| 201 | Créé |
+| 400 | Requête incorrecte |
+| 401 | Non autorisé |
+| 404 | Introuvable |
+| 500 | Erreur interne du serveur |
+
+### Cas 1 : station météo
+
+Chaîne : DHT22 mesure, ESP32 lit, MQTT transmet, Mosquitto distribue, un abonné Python (`paho-mqtt`) reçoit, Django traite et stocke, un tableau de bord affiche. Parcours d'une mesure : l'ESP32 lit le capteur, la convertit en JSON (`id`, `temperature`, `humidity`), la publie ; le courtier la reçoit ; l'abonné Python la reçoit, envoie un `POST` HTTP à Django ; Django la stocke et répond `201 Created`. L'abonné s'inscrit à un topic avec joker (`station/+/temperature`), décode le JSON avec `json.loads()`, poste avec `requests.post()` et boucle avec `loop_forever()`. Les graphiques sur 24 heures montrent les tendances, comparent des périodes et révèlent des mesures inhabituelles.
+
+### Cas 2 : éclairage commandé à distance
+
+Interface utilisateur, application Django, point d'accès REST, courtier MQTT, ESP32 et relais. Le clic sur ON envoie une requête à Django, qui la valide, publie `ON` sur `home/livingroom/light` ; le courtier la distribue, l'ESP32 la reçoit, active le relais et la lumière s'allume ; la réponse est `{"status":"success","light":"ON"}`. La vue Django n'accepte que POST (`@require_POST`), refuse tout état hors `ON` et `OFF` avec le code 400 et publie avec `publish.single(…)`.
+
 ## Révision active — Cours
 
 1. **Pourquoi le modèle à 5 couches est-il plus précis que celui à 3 couches ?** Il isole le traitement (stockage, analyse) et la couche métier (décision, valeur), que le modèle à 3 couches mélange dans l'application.
@@ -342,3 +531,8 @@ Il n'existe pas d'algorithme universel. Facteurs à examiner :
 5. **Pourquoi aucune technologie n'est-elle parfaite ?** Portée, débit et consommation se contredisent : le LPWAN a portée et économie mais un faible débit, le Wi-Fi a du débit mais une faible portée.
 6. **Différence entre CAPEX et OPEX ?** CAPEX : investissement initial (modules, passerelles, installation) ; OPEX : coûts d'exploitation (trafic, licences, maintenance).
 7. **Quels sont les cinq défis de déploiement ?** Compatibilité matérielle, gestion d'un grand parc, compromis débit et batterie, couverture multirégion et réglementations, dépendance au fournisseur.
+8. **Quels sont les sept composants logiques d'un système IoT ?** Objets, ressources, contrôleur de services, base de données, service web, composant d'analyse, applications ; ce sont des responsabilités, pas forcément sept machines.
+9. **Pourquoi ne pas choisir le matériel en premier ?** Le matériel découle des exigences : on comprend le problème, on modélise, puis on choisit les technologies.
+10. **REST ou WebSocket pour un tableau de bord qui doit se mettre à jour à chaque mesure ?** WebSocket : canal bidirectionnel sans nouvelles requêtes ; REST convient aux échanges requête et réponse.
+11. **Que fait MQTT dans l'exemple de la station météo ?** Il transporte la mesure de l'ESP32 au courtier, qui la distribue à l'abonné Python, lequel la transmet à l'API Django.
+12. **Que signifie `qos=1` ?** Livraison au moins une fois, donc un doublon est possible.

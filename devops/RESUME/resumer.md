@@ -1,6 +1,6 @@
 # DevOps et Cloud Computing — Résumé des cours
 
-Mise à jour du 24 novembre 2026. Définitions, raisonnements et exemples des cours. Les exercices, commandes et comptes rendus pratiques sont réunis dans [le résumé TD/TP](resumer-tp.md).
+Mise à jour du 20 décembre 2026. Définitions, raisonnements et exemples des cours. Les exercices, commandes et comptes rendus pratiques sont réunis dans [le résumé TD/TP](resumer-tp.md).
 
 ## Chapitre 1 — Principes de virtualisation
 
@@ -232,6 +232,141 @@ Une branche est un pointeur vers un commit. Elle isole une fonctionnalité ou co
 
 Les pull requests offrent un espace de revue avant fusion. Vérifier l'objectif, les tests, les effets et les conflits. Les chiffres comparatifs de fréquence de déploiement affichés dans les diapositives sont des statistiques datées, pas une garantie pour chaque équipe.
 
+## Chapitre 8 — Infrastructure as Code
+
+### Pourquoi décrire l'infrastructure par du code
+
+À la main, un administrateur crée le serveur, installe Python et Flask, règle le réseau et la sécurité puis déploie l'application : c'est lent, difficile à reproduire et source d'erreurs. L'**Infrastructure as Code (IaC)** décrit au contraire l'infrastructure (machines virtuelles, réseaux, stockage, bases de données) dans des fichiers lisibles par une machine, versionnés avec Git. On gagne en automatisation, cohérence entre environnements, rapidité, réutilisation, traçabilité des changements et passage à l'échelle.
+
+| Approche manuelle | Infrastructure as Code |
+| --- | --- |
+| Configuration à la main, longue | Configuration définie dans le code, répétable |
+| Plus d'erreurs humaines | Plus de cohérence |
+| Difficile à reproduire | Facile à reproduire |
+| Changements difficiles à suivre | Changements versionnés |
+
+### Déclaratif ou impératif
+
+Une description **déclarative** dit *ce qui est voulu* (« trois machines virtuelles ») ; l'outil calcule les opérations pour atteindre cet état final. Une description **impérative** dit *comment faire*, étape par étape (créer la machine, installer l'OS, installer et démarrer le serveur web), comme un script shell. Terraform est l'exemple déclaratif du cours, les scripts shell l'exemple impératif.
+
+| Outil | Rôle principal | Langage |
+| --- | --- | --- |
+| Terraform | Créer et gérer l'infrastructure | HCL |
+| Ansible | Configurer les systèmes | YAML (playbooks) |
+| CloudFormation | Infrastructure AWS | YAML ou JSON |
+| Pulumi | Créer l'infrastructure | Langages de programmation (Python, TypeScript, Go) |
+
+### Terraform
+
+Terraform, outil open source de HashiCorp, décrit les ressources en HCL dans des fichiers `.tf` : `main.tf` (ressources), `variables.tf` (entrées), `outputs.tf` (sorties), `providers.tf` (fournisseurs). Ses composants sont la configuration, le **core** (compare l'état voulu à l'état connu et déduit les changements), les **providers** (plugins vers AWS, Azure, Google Cloud, Docker, etc.), les **resources** et le **fichier d'état**.
+
+```hcl
+resource "local_file" "example" {
+  filename = "hello.txt"
+  content  = "Hello from Terraform!"
+}
+```
+
+`resource` déclare une ressource, `local_file` est son type, `example` son nom dans la configuration. Une `variable` avec valeur par défaut rend la configuration réutilisable, et un `output` affiche une information après l'application.
+
+Flux de travail standard :
+
+| Étape | Commande | Effet |
+| --- | --- | --- |
+| Écrire | — | Décrire l'infrastructure voulue |
+| Initialiser | `terraform init` | Télécharge les providers |
+| Valider | `terraform validate` | Vérifie la syntaxe et la structure |
+| Planifier | `terraform plan` | Montre les changements prévus |
+| Appliquer | `terraform apply` | Exécute les changements |
+| Détruire | `terraform destroy` | Supprime les ressources gérées, selon le provider |
+
+Le fichier d'état, par défaut `terraform.tfstate`, associe chaque ressource de la configuration à un objet réel et permet de calculer ce qui a changé. Il peut contenir des informations sensibles : ne pas le publier, envisager un stockage distant sécurisé et le manipuler avec précaution.
+
+### Ansible
+
+Après Terraform, les serveurs existent mais ne sont pas forcément prêts : il faut installer les paquets, configurer les services, préparer l'environnement. Ansible automatise ces tâches (paquets, utilisateurs, services, fichiers, démarrage et arrêt) avec des **playbooks** YAML. Ses éléments : le **nœud de contrôle** (où Ansible s'exécute), les **nœuds gérés**, l'**inventaire** (liste des hôtes), les **playbooks** et les **modules** qui font le travail.
+
+```yaml
+- name: Configure Web Server
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.package: { name: nginx, state: present }
+    - name: Start Nginx
+      ansible.builtin.service: { name: nginx, state: started, enabled: true }
+```
+
+`hosts` désigne les machines visées, `become` demande une élévation de privilèges, et les modules décrivent un état (« installé », « démarré ») plutôt qu'une commande.
+
+| Terraform | Ansible |
+| --- | --- |
+| Provisionne l'infrastructure | Gère la configuration |
+| Crée des ressources | Configure des systèmes existants |
+| HCL, providers | YAML, modules |
+| Suit l'état de l'infrastructure | Exécute des tâches de configuration |
+| Exemple : créer une VM | Exemple : installer Nginx |
+
+Les deux se complètent : Terraform crée les machines, Ansible les configure.
+
+### Avantages, difficultés et bonnes pratiques
+
+Avantages : automatisation, déploiement rapide, cohérence, réutilisation, traçabilité, mise à l'échelle, meilleure collaboration. Difficultés : apprentissage des outils, une erreur de configuration peut toucher plusieurs ressources, la gestion de l'état se complique, les secrets sont à protéger, les changements demandent des tests, certaines ressources exigent une intervention manuelle.
+
+Bonnes pratiques : configuration dans Git, variables plutôt que valeurs en dur, validation avant application, relecture du plan, protection des secrets et de l'état, modules réutilisables, tests, contrôle d'accès et approbation, éviter de détruire inutilement des ressources de production.
+
+## Chapitre 8 — Automatisation et orchestration
+
+### Automatisation et CI/CD
+
+L'automatisation exécute sans intervention manuelle des tâches répétitives : tester le code, construire les images Docker, les publier dans un registre, déployer, surveiller. La gestion de configuration maintient les systèmes dans un état voulu et cohérent (logiciels, fichiers de configuration, utilisateurs et droits, services).
+
+La CI intègre automatiquement les changements de code et lance les tests. La livraison continue prépare un logiciel validé, prêt à être publié. Le déploiement continu publie automatiquement les changements validés en production.
+
+L'IaC peut passer par le même pipeline : un développeur modifie les fichiers Terraform, les pousse sur Git, le pipeline démarre, Terraform valide puis génère un plan, le plan est relu et approuvé, puis Terraform applique les changements. On obtient des changements contrôlés et des environnements cohérents.
+
+| Automatisation | Orchestration |
+| --- | --- |
+| Exécute des tâches automatiquement | Coordonne plusieurs tâches ou ressources |
+| Porte sur des opérations ou des flux isolés | Porte sur la coordination d'ensemble |
+| Exemple : construire une image Docker | Exemple : gérer plusieurs conteneurs applicatifs |
+
+### Orchestration de conteneurs et Kubernetes
+
+Quand une application a besoin de nombreux conteneurs, les démarrer à la main, relancer ceux qui tombent ou les multiplier devient ingérable. L'orchestration déploie, met à l'échelle, redémarre, fait communiquer les services et maintient l'**état voulu**.
+
+Kubernetes (K8s) est une plateforme open source d'orchestration. Son architecture a deux parties : le **plan de contrôle** (API Server, Scheduler, Controller Manager) qui décide de l'état voulu, et les **nœuds de travail** (Kubelet, runtime de conteneurs) qui exécutent les charges.
+
+| Concept | Rôle |
+| --- | --- |
+| Cluster | Ensemble de machines gérées par Kubernetes |
+| Node | Une machine du cluster |
+| Pod | Plus petite unité déployable, un ou plusieurs conteneurs |
+| Deployment | Définit et maintient le nombre voulu de réplicas |
+| Service | Accès stable à un ensemble de Pods |
+
+Un Deployment avec `replicas: 3` demande trois Pods de l'application ; si l'un échoue, Kubernetes en crée un autre pour revenir à l'état voulu.
+
+| Docker Compose | Kubernetes |
+| --- | --- |
+| Gère une application multi-conteneurs | Orchestre des applications conteneurisées |
+| Souvent sur un seul hôte Docker | Conçu pour la gestion en cluster |
+| Configuration simple | Architecture plus avancée |
+| Développement et petits déploiements | Déploiements plus grands et distribués |
+
+### Tout relier
+
+Chaque famille d'outils répond à une question : l'IaC prépare l'environnement (Terraform crée l'infrastructure, Ansible configure les systèmes), l'automatisation construit et livre l'application (CI/CD, par exemple GitHub Actions), l'orchestration gère l'application en fonctionnement (Kubernetes : déploiement, mise à l'échelle, reprise).
+
+| Concept | Question | Outil d'exemple |
+| --- | --- | --- |
+| Infrastructure as Code | Comment créer l'infrastructure par le code ? | Terraform |
+| Gestion de configuration | Comment configurer les systèmes ? | Ansible |
+| Automatisation | Comment exécuter des tâches automatiquement ? | GitHub Actions |
+| Orchestration de conteneurs | Comment gérer de nombreux conteneurs ? | Kubernetes |
+
+Cas du cours : une application Flask avec Redis sur deux machines virtuelles, un réseau, un stockage et un serveur web. Terraform crée les machines, le réseau et le stockage ; Ansible installe et configure les logiciels ; Docker empaquette et exécute l'application ; le CI/CD automatise build, tests et déploiement. Le résultat est un déploiement automatisé et reproductible.
+
 ## Révision active — Cours
 
 1. **Une VM suffit-elle à faire un cloud ?** Non, considérer aussi les caractéristiques de service.
@@ -242,3 +377,8 @@ Les pull requests offrent un espace de revue avant fusion. Vérifier l'objectif,
 7. **Une sauvegarde garantit-elle la continuité immédiate après une panne ?** Non : elle doit être distinguée de la redondance et du basculement.
 8. **REST implique-t-il JSON ?** Non, c'est un style architectural ; plusieurs représentations sont possibles.
 9. **Un service de notification en panne bloque-t-il toujours le paiement ?** Cela dépend des dépendances et de la gestion des erreurs.
+10. **Quelle différence entre déclaratif et impératif ?** Le déclaratif décrit l'état voulu et laisse l'outil trouver les opérations ; l'impératif donne la suite d'opérations à exécuter.
+11. **Terraform peut-il remplacer Ansible ?** Ils ont des rôles différents : Terraform provisionne l'infrastructure, Ansible configure les systèmes. Ils se combinent.
+12. **Pourquoi ne pas publier `terraform.tfstate` ?** Il décrit l'infrastructure gérée et peut contenir des valeurs sensibles.
+13. **Quelle différence entre automatisation et orchestration ?** L'une exécute des tâches, l'autre coordonne plusieurs tâches ou conteneurs vers un état voulu.
+14. **Que fait Kubernetes si un Pod du Deployment tombe ?** Il en crée un autre pour retrouver le nombre de réplicas demandé.

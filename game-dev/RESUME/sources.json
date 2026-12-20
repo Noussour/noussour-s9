@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-20",
   "module": "game-dev",
   "pending": [],
   "documents": [
@@ -32,6 +32,48 @@
       "source": "game-dev/COURS/Chapter3-Physics-Collisions.pdf",
       "sha256": "f5b5715a87f8426b99f3475c077e334c63752998d29c66970c7e525c5acc1656",
       "pages": 61
+    },
+    {
+      "module": "game-dev",
+      "source": "game-dev/TP/TP5-unity/Unity-Guides/Unity_Guide_00.pdf",
+      "sha256": "066eb3a48c2af320dd2746721291aa9aa22cf9280f7b38c802fc55d052933682",
+      "pages": 7
+    },
+    {
+      "module": "game-dev",
+      "source": "game-dev/TP/TP5-unity/Unity-Guides/Unity_Guide_01.pdf",
+      "sha256": "9d09a8693849b168df9bec320d3634f61b148dde44f7083e335c1f6223c5de57",
+      "pages": 8
+    },
+    {
+      "module": "game-dev",
+      "source": "game-dev/TP/TP5-unity/Unity-Guides/Unity_Guide_02.pdf",
+      "sha256": "e702389df1090d4c65a0257674043797ee151f988693ac03af8655cea57f8b4d",
+      "pages": 4
+    },
+    {
+      "module": "game-dev",
+      "source": "game-dev/TP/TP5-unity/Unity-Guides/Unity_Guide_03.pdf",
+      "sha256": "04b62f35f6f34ca370e82c4e13c66180f572972e1a8550b8e717a0147b24d344",
+      "pages": 4
+    },
+    {
+      "module": "game-dev",
+      "source": "game-dev/TP/TP5-unity/Unity-Guides/Unity_Guide_04.pdf",
+      "sha256": "d89f49d3ed85d89c7da9f9380f589e0536fcb2bacd63d4e8b268702f8b7d0c87",
+      "pages": 5
+    },
+    {
+      "module": "game-dev",
+      "source": "game-dev/TP/TP5-unity/Unity-Guides/Unity_Guide_05.pdf",
+      "sha256": "3bb6262a5d5e559ed0effd567ee51ae422e0fca5ad68f13f565dfb4a897ec7be",
+      "pages": 8
+    },
+    {
+      "module": "game-dev",
+      "source": "game-dev/TP/TP5-unity/Unity-Guides/Unity_Guide_06.pdf",
+      "sha256": "6f615c3af8e9ea21b55692b708c84166edbfaf1f23311e1a7333eedf066fae80",
+      "pages": 8
     }
   ]
 }

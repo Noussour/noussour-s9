@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-20",
   "module": "dev-mobile",
   "pending": [],
   "documents": [
@@ -14,6 +14,23 @@
       "source": "dev-mobile/TD/TD1.pdf",
       "sha256": "2c4b140cdeb1af27cf42784b536e478f20f1cdd9f65804139158c6c1c15ea733",
       "pages": 3
+    },
+    {
+      "module": "dev-mobile",
+      "source": "dev-mobile/TP/tp-spinner-sport-interface.docx",
+      "sha256": "d19b176f142df4fa59c8792217f20391fdb9fc8d1857827e525bfff3b15de047"
+    },
+    {
+      "module": "dev-mobile",
+      "source": "dev-mobile/TP/tp-spinner-sport-layout.pdf",
+      "sha256": "00e753ddfd47aa8ae884edb0afe0089f9e0748910bc307fef9d5d52dea179fe6",
+      "pages": 8
+    },
+    {
+      "module": "dev-mobile",
+      "source": "dev-mobile/TP/tp-sqlite-database.pdf",
+      "sha256": "f90138f19f95a081974020c6d21c3f2a8c37a039a8bea40ef3599aa1c7430c56",
+      "pages": 5
     },
     {
       "module": "dev-mobile",

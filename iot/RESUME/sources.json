@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-20",
   "module": "iot",
   "pending": [],
   "documents": [
@@ -20,6 +20,12 @@
       "source": "iot/COURS/Chapter3-Architecture.pdf",
       "sha256": "32a6abb305e127ff55b5f8a3bc1543b2eac9826ad71070369145299dfee05475",
       "pages": 69
+    },
+    {
+      "module": "iot",
+      "source": "iot/COURS/Chapter4-IoT-Course-4.pdf",
+      "sha256": "f300c5024893e24d70158c1df572e6a7a0899e3a54c8c96e4e921e8245e1f33e",
+      "pages": 99
     },
     {
       "module": "iot",

@@ -1,6 +1,6 @@
 # Conception de jeux vidéo — Résumé des cours
 
-Mise à jour du 24 novembre 2026. Définitions, raisonnements et exemples des cours. Les exercices, commandes et comptes rendus pratiques sont réunis dans [le résumé TD/TP](resumer-tp.md).
+Mise à jour du 20 décembre 2026. Définitions, raisonnements et exemples des cours. Les exercices, commandes et comptes rendus pratiques sont réunis dans [le résumé TD/TP](resumer-tp.md).
 
 ## Chapitre 1 — Game design et expérience du joueur
 
@@ -216,6 +216,68 @@ Unity est un environnement de développement temps réel 2D/3D dont les scripts 
 
 Le rendu comprend matériaux, textures, éclairage, caméras et pipelines (Built-in, URP, HDRP). En physique, un `Rigidbody` participe à la simulation, un `Collider` définit une forme de contact et un trigger détecte un chevauchement sans réponse physique. Les systèmes 2D et 3D sont distincts. Les scripts définissent les règles et réactions ; les systèmes d'animation, audio et effets complètent l'expérience.
 
+## Chapitre 5 — Guides Unity 0 à 6
+
+Les sept guides du Dr Delloul accompagnent le chapitre 5 et les travaux pratiques d'Unity (PW). Ils avancent de l'éditeur aux effets spéciaux.
+
+### Guide 0 — Prise en main de l'éditeur
+
+Créer un projet dans **Unity Hub** (modèle 3D standard ou Universal 3D), puis enregistrer la scène (`MainScene`) dans un dossier `Scenes`. Fenêtres de l'éditeur :
+
+| Fenêtre | Rôle |
+| --- | --- |
+| Scene | Voir et modifier l'environnement |
+| Game | Prévisualiser avec la caméra du joueur |
+| Hierarchy | Lister les `GameObject` de la scène |
+| Inspector | Voir et modifier propriétés et composants |
+| Project | Parcourir fichiers et ressources |
+| Console | Erreurs, avertissements et messages |
+
+La vue Scène sert à éditer et se parcourt librement ; la vue Jeu montre ce que voit la caméra active. Navigation : clic droit maintenu et déplacement pour tourner, clic droit avec W, A, S, D, Q, E pour se déplacer, clic milieu pour faire glisser la vue, molette pour zoomer, `F` pour centrer sur l'objet sélectionné. Un `GameObject` est l'élément de base (personnage, caméra, lumière, sol, solide 3D). Tout objet a un composant `Transform` (position, rotation, échelle) manipulé par les outils Déplacer (W), Tourner (E) et Redimensionner (R). Un cube a aussi `Mesh Filter` (la géométrie) et `Mesh Renderer` (l'affichage : matériaux, ombres, visibilité). L'Inspector montre `Tag` (étiquette comme `Player`), `Layer` (groupes pour le rendu et le filtrage physique) et `Static` (objet considéré immobile pour l'éclairage et la navigation) ; la case à cocher active ou désactive l'objet.
+
+### Guide 1 — Importer des ressources
+
+Les ressources (modèles 3D FBX ou OBJ, images PNG, JPG, TGA, sons, polices) sont stockées dans `Assets/`, que l'on organise en dossiers (`Scenes`, `Models`, `Textures`, `Materials`). Sources citées : Unity Asset Store (via le Package Manager), Sketchfab, Poly Haven, CGTrader. Trois façons d'importer : glisser-déposer dans le dossier, menu `Assets > Import New Asset`, Package Manager pour l'Asset Store. Importer ne place pas l'objet dans le jeu : il faut le glisser dans la scène puis régler son Transform.
+
+Une **texture** est une image 2D qui donne couleurs et détails à une surface ; un **matériau** définit comment elle est rendue (shader, Base Map, Metallic, Smoothness). Créer un matériau (`Create > Material`), glisser l'image dans le champ Base Map, puis l'appliquer en le déposant sur l'objet ou dans le `Mesh Renderer` (Materials, Element 0). Les matériaux d'un modèle importé ne sont pas toujours assignés automatiquement ; certains modèles ont plusieurs parties et plusieurs emplacements de matériau à remplir.
+
+### Guide 2 — Terrain
+
+Créer un terrain avec `3D Object > Terrain`. Réglages : largeur, longueur, hauteur maximale, résolution de la carte de hauteur. Sculpter avec Paint Terrain (Raise or Lower Terrain), en jouant sur la taille, l'opacité et la forme du pinceau. Peindre des textures : Paint Texture, Edit Terrain Layers, Create Layer (herbe, sable, roche, terre, neige). Ajouter des arbres : Paint Trees, Edit Trees, Add Tree avec un prefab, puis peindre en réglant densité et variations de hauteur et de largeur (forêt dense, petit bosquet, zone ouverte).
+
+### Guide 3 — Physique et collisions
+
+Un **Rigidbody** soumet un objet à la physique (gravité, forces) : `Mass`, `Use Gravity`, `Is Kinematic` (la physique ne commande plus son mouvement) et `Constraints` (blocage d'axes de déplacement ou de rotation). Un **Collider** donne la forme de contact : Box, Sphere, Capsule, Mesh. Une collision bloque physiquement deux objets ; un **trigger** (`Is Trigger`) détecte l'entrée ou la sortie d'une zone sans blocage (entrer dans une porte, ramasser un objet).
+
+Exercice du guide : un cube avec Rigidbody et une sphère avec seulement un Collider, tous deux placés en hauteur. Seul le cube tombe : sans Rigidbody, la sphère n'est pas simulée par la physique et reste immobile. Les **matériaux physiques** (`Create > Physics Material`, déposés sur un Collider) règlent le frottement dynamique, le frottement statique et le rebond (`Bounciness`).
+
+### Guide 4 — Scripts C#
+
+Les scripts héritent de `MonoBehaviour`. `Start()` s'exécute une fois à l'initialisation, `Update()` à chaque image tant que le script est actif ; `Debug.Log()` écrit dans la Console. On crée un script dans `Assets/Scripts` puis on l'attache à un objet.
+
+Déplacement d'une capsule `Player` avec les touches fléchées : `PlayerMovement` lit `Keyboard.current` (nouveau système d'entrée, `UnityEngine.InputSystem`), construit un `Vector3 movement` et appelle `transform.Translate(movement * speed * Time.deltaTime)` ; multiplier par `Time.deltaTime` rend la vitesse indépendante du nombre d'images par seconde.
+
+Objet à ramasser : une sphère ou un cube nommé `Collectible` avec `Is Trigger` activé et le script `Collectible` qui, dans `OnTriggerEnter(Collider other)`, teste `other.CompareTag("Player")`, écrit un message et appelle `Destroy(gameObject)`. Le joueur doit avoir le tag `Player`, un Collider et un Rigidbody (en mode `Is Kinematic`) pour que le trigger se déclenche.
+
+### Guide 5 — Squelette et animations
+
+Le **rigging** crée le squelette d'un personnage 3D : un maillage visible (mesh), un squelette d'os hiérarchisés (tête, colonne, bras, jambes) et le **skinning**, qui relie le maillage aux os. Les animations sont des **Animation Clips** (idle, walk, run, jump). Importer un personnage FBX déjà riggé, régler le type d'animation du Rig sur **Humanoid** avec l'Avatar créé depuis ce modèle, activer `Loop Time` dans l'onglet Animation et valider avec Apply.
+
+Un **Animator Controller** (`AC_Player`) gère les états et leurs transitions : états Idle (par défaut) et Walk, paramètre flottant `Speed`, transition Idle vers Walk (`Has Exit Time` désactivé, condition `Speed > 0.1`) et Walk vers Idle (`Speed < 0.1`). Montage : un `GameObject` vide `Player` porte le script, le personnage est son enfant avec l'Animator et le contrôleur, `Apply Root Motion` est désactivé (le script déplace l'objet, l'Animator ne gère que l'animation). Le script cherche l'Animator avec `GetComponentInChildren<Animator>()`, déplace le joueur avec les touches W, A, S, D, l'oriente avec `Quaternion.LookRotation`, et envoie `animator.SetFloat("Speed", …)`.
+
+### Guide 6 — Effets spéciaux et particules
+
+Les effets (feu, fumée, pluie, étincelles, poussière, magie) rendent l'environnement plus crédible et donnent un retour visuel au joueur. Le **Particle System** (`Effects > Particle System`) gère un grand nombre de petites particules (position, couleur, transparence, taille, durée de vie, rotation, vitesse) via des modules :
+
+| Module | Rôle et paramètres |
+| --- | --- |
+| Main | `Duration`, `Looping`, `Start Lifetime`, `Start Speed`, `Start Size`, `Start Color`, `Gravity Modifier`, `Simulation Space` |
+| Emission | `Rate over Time`, `Rate over Distance`, `Bursts` |
+| Shape | Zone ou volume d'émission (cône par exemple) |
+| Color over Lifetime, Size over Lifetime | Évolution de la couleur (jaune, orange, rouge, transparence croissante) et de la taille (qui diminue) |
+
+Effet de feu : boucle activée, vitesse de départ 1, couleur orange, forme en cône, dégradé de couleur et taille décroissante. Avec une texture : importer le sprite de feu, créer un matériau avec le shader **Alpha Blended**, l'affecter dans le module Renderer, puis animer avec **Texture Sheet Animation** en mode Grid (nombre de colonnes et de lignes de la feuille de sprites, par exemple 5 par 5).
+
 ## Révision active — Cours
 
 1. **Gameplay loop ou game loop ?** Motivation et progression pour la première ; mise à jour et rendu pour la seconde.
@@ -223,3 +285,7 @@ Le rendu comprend matériaux, textures, éclairage, caméras et pipelines (Built
 3. **Pourquoi séparer grille visuelle et logique ?** Changer une texture ne doit pas modifier involontairement les règles du monde.
 4. **Pourquoi soustraire la caméra ?** Pour convertir une position du monde dans le repère de l'écran.
 6. **Que mesure le playtesting ?** La qualité de l'expérience et sa compréhension, en complément de la recherche de bugs.
+7. **Pourquoi la sphère sans Rigidbody ne tombe-t-elle pas ?** Un Collider seul définit une forme de contact mais ne soumet pas l'objet à la gravité.
+8. **Collision ou trigger ?** La collision bloque physiquement ; le trigger détecte un chevauchement sans blocage.
+9. **Pourquoi multiplier le déplacement par `Time.deltaTime` ?** Pour que la vitesse ne dépende pas du nombre d'images par seconde.
+10. **Quel paramètre pilote la transition entre Idle et Walk ?** Le paramètre flottant `Speed`, avec des seuils de 0,1 et `Has Exit Time` désactivé.

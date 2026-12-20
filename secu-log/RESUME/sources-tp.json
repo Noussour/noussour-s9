@@ -1,6 +1,22 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-20",
   "module": "secu-log",
   "pending": [],
-  "documents": []
+  "documents": [
+    {
+      "module": "secu-log",
+      "source": "secu-log/TP/Lab 3.docx",
+      "sha256": "76723f20da9cf778e2962af6b8fcc9296166c35f6112ed448cdd374a42e51e4a"
+    },
+    {
+      "module": "secu-log",
+      "source": "secu-log/TP/TP2/Lab 2.docx",
+      "sha256": "c7888a19bc189ad1f5f64778f34c5185809de0d0b41049bd0e3274bbda096316"
+    },
+    {
+      "module": "secu-log",
+      "source": "secu-log/TP/TP4/Lab 4.zip",
+      "sha256": "18f9c67a8b841debd392beb92b51639fcba4ecefed15109adc08f6cffaede78f"
+    }
+  ]
 }

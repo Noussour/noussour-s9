@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-20",
   "module": "iot",
   "pending": [],
   "documents": [
@@ -26,6 +26,18 @@
       "source": "iot/TD/TD3_IoT.pdf",
       "sha256": "ddee34c1b34f8f5aacaba75f6d529ea6ee1ea0cadb393f6d92f3ddd4d1b7fb3a",
       "pages": 5
+    },
+    {
+      "module": "iot",
+      "source": "iot/TD/TD4_IoT.pdf",
+      "sha256": "37403fd6a7122db87d16b6e61db8bb317ff616500214077ba917f0b0546022ca",
+      "pages": 4
+    },
+    {
+      "module": "iot",
+      "source": "iot/TP/Project1_IoT.pdf",
+      "sha256": "a4deb49c58a912e34cc48895b45fcc05ddc536826b14142af0e31031489eab75",
+      "pages": 4
     }
   ]
 }

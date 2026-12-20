@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-20",
   "module": "devops",
   "pending": [],
   "documents": [
@@ -49,6 +49,18 @@
       "source": "devops/TP/TP6_Docker.pdf",
       "sha256": "b269d1b3f8abe4e1a6c4b07050c745a383a96a242f3d281118cf4028d5dc1f47",
       "pages": 6
+    },
+    {
+      "module": "devops",
+      "source": "devops/TP/TP7_CICD.pdf",
+      "sha256": "540c70b07cfcc1b800516da2658101c0e1d1f8e4490c1a02b0e83eecb977801c",
+      "pages": 11
+    },
+    {
+      "module": "devops",
+      "source": "devops/TP/TP8_IaC.pdf",
+      "sha256": "cdad18b1fae8d9e24f60abc9ae5d4c20abe89932cd7619c8a16e7b7cd27f31c9",
+      "pages": 9
     }
   ]
 }

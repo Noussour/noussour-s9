@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-20",
   "module": "secu-log",
   "pending": [],
   "documents": [
@@ -22,6 +22,16 @@
       "module": "secu-log",
       "source": "secu-log/COURS/Lecture 4.ppt",
       "sha256": "f6edb88e5cd6e2489d7115a4c28b06185998417587b3a6eb47fda05b156fb077"
+    },
+    {
+      "module": "secu-log",
+      "source": "secu-log/COURS/Lecture 5.pptx",
+      "sha256": "d07de5a76d29e307c72b7a2eb31daa506670c7d3333070a87c7fd7b519c110c6"
+    },
+    {
+      "module": "secu-log",
+      "source": "secu-log/COURS/Lecture 6.pptx",
+      "sha256": "2a22ba8dde1247ec1e1630b08b7df62052a750e7070283a7841d2a3d7a9a656b"
     }
   ]
 }

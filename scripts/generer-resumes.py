@@ -261,11 +261,14 @@ def build_module(module,label,revision_date=None,kind='cours'):
     return path/pdf_name
 
 
-INVENTORY_SUFFIXES = ['.pdf','.txt','.md','.ppt','.pptx']
+INVENTORY_SUFFIXES = ['.pdf','.txt','.md','.ppt','.pptx','.docx']
 SKIPPED_PREFIXES = ('resumer','solution-','fiche-revision','README','LINKS')
 EXTRA_SOURCES = {
-    'cours': {'methodes-formelles': ['methodes-formelles/COURS/resumer.md', 'methodes-formelles/COURS/Chapitre-06/diapositives-captures.pdf']},
-    'tp': {'game-dev': ['game-dev/TP/test/Test/test.pdf']},
+    'cours': {'methodes-formelles': ['methodes-formelles/COURS/resumer.md', 'methodes-formelles/COURS/Chapitre-06/diapositives-captures.pdf'],
+              'game-dev': [f'game-dev/TP/TP5-unity/Unity-Guides/Unity_Guide_0{i}.pdf' for i in range(7)]},
+    'tp': {'game-dev': ['game-dev/TP/test/Test/test.pdf', 'game-dev/TP/TP5-unity/PW-1.pdf', 'game-dev/TP/TP5-unity/PW-2.pdf',
+                        'game-dev/TP/TP5-unity/PW-3.pdf', 'game-dev/TP/TP5-unity/PW-5.pdf', 'game-dev/TP/TP5-unity/PW-7.pdf'],
+           'secu-log': ['secu-log/TP/TP2/Lab 2.docx', 'secu-log/TP/TP4/Lab 4.zip']},
 }
 
 

@@ -1,6 +1,6 @@
 # Internet of Things — Résumé des TD et TP
 
-Mise à jour du 24 novembre 2026. Méthodes de résolution, étapes pratiques et pièges des travaux dirigés et pratiques. Le [résumé des cours](resumer.md) conserve les chapitres théoriques. Les ajouts pédagogiques sont distingués des observations présentes dans les supports.
+Mise à jour du 20 décembre 2026. Méthodes de résolution, étapes pratiques et pièges des travaux dirigés et pratiques. Le [résumé des cours](resumer.md) conserve les chapitres théoriques. Les ajouts pédagogiques sont distingués des observations présentes dans les supports.
 
 ## TD1 — Méthodes de réponse et fiche de calcul
 
@@ -250,3 +250,104 @@ Comportements attendus : **capteur muet** : alarme de supervision (aucune mesure
 3. **Quel est le rôle du courtier MQTT ?** Recevoir les messages publiés sur un topic et les distribuer aux abonnés, ce qui découple émetteurs et récepteurs.
 4. **Pourquoi un paquet IPv6 ne passe-t-il pas tel quel dans une trame IEEE 802.15.4 ?** 1280 octets de MTU contre 127 octets de trame ; 6LoWPAN fragmente et compresse les en-têtes.
 5. **Qu'est-ce que le vendor lock-in et comment le limiter ?** Dépendance à une plateforme propriétaire ; standards ouverts, couche d'abstraction, données exportables, architecture modulaire.
+
+## TD4 — Conception, middleware, sécurité et déploiement
+
+Le TD4 applique le chapitre 4 à sept situations. Les pistes ci-dessous sont des ajouts pédagogiques fondés sur le cours, à adapter à la correction de l'enseignante.
+
+### Exercice 1 — Hôpital intelligent
+
+- **Exigences** : fonctionnelles (mesurer les constantes vitales, transmettre, alerter, consulter l'historique) ; non fonctionnelles (disponibilité, faible latence de l'alerte, autonomie des capteurs portés, confidentialité) ; contraintes et sécurité à part.
+- **Composants et acteurs** : capteurs médicaux portés, passerelles sans fil, infrastructure de communication, plateforme cloud, application de suivi ; acteurs : personnel médical, patient, administrateur.
+- **Architecture** : capteurs, passerelle, réseau, cloud (ingestion, base, analyse, service web), application.
+- **Distinguer** : une exigence fonctionnelle dit ce que le système fait, une exigence non fonctionnelle dit avec quelle qualité, un service IoT est une opération offerte (lire une mesure, générer une alerte).
+- **Alerte sur fréquence cardiaque** : l'analyse compare la mesure au seuil, le service d'alerte génère l'événement, l'application ou la notification le livre. Pour un délai minimal, on peut détecter à la passerelle.
+
+### Exercice 2 — Ville intelligente
+
+- **Modèle fonctionnel ou modèle d'information** : le premier décrit les blocs et leurs interactions, le second décrit la structure des données échangées.
+- **Informations** : qualité de l'air (PM2.5, CO2), trafic, température, humidité, bruit, position et état des capteurs.
+- **Modèle d'un capteur de qualité de l'air** : `sensor_id` (chaîne), `location` (chaîne ou coordonnées), `pm25` (décimal), `co2` (décimal), `unit` (chaîne), `timestamp` (date et heure).
+- **Identification des appareils** : à grande échelle, elle permet d'attribuer chaque mesure, d'authentifier, de gérer le parc et de repérer un capteur défaillant.
+- **Donnée brute ou information** : une valeur de capteur seule est brute ; une moyenne horaire par quartier, comparée à un seuil, est une information exploitable.
+
+### Exercice 3 — Plateforme industrielle
+
+- **Étapes** : exigences, conception, développement, intégration, tests, déploiement, maintenance.
+- **Composants** : le firmware tourne sur l'appareil, le middleware connecte et traduit, le backend porte la logique et le stockage, le frontend affiche à l'utilisateur.
+- **API** : elles définissent comment les composants communiquent, sans connaître l'intérieur les uns des autres.
+- **REST ou WebSocket** : REST en requête et réponse, connexion courte, sans état, pas de poussée spontanée, usage de lecture et de commande ; WebSocket en canal persistant bidirectionnel, poussée immédiate, usage temps réel.
+- **Mises à jour continues** : WebSocket, car l'interrogation périodique ajoute de la latence et du trafic inutile.
+
+### Exercice 4 — Bâtiment intelligent et middleware
+
+- **Middleware** : couche intermédiaire qui masque l'hétérogénéité des appareils et offre des services communs.
+- **Utilité** : intégrer des technologies et des formats différents sans coupler chaque application à chaque appareil.
+- **Fonctions** : gestion des appareils (enregistrement, état, configuration), collecte de données, traduction de protocoles, gestion des services, stockage.
+- **Courtier MQTT** : il découple appareils et applications par des topics ; les émetteurs publient, les abonnés reçoivent.
+- **Comparaison** : la communication directe est simple mais crée un couplage fort et se multiplie avec les appareils ; le middleware ajoute une couche et un point à fiabiliser mais facilite l'évolution et l'intégration.
+
+### Exercice 5 — Usine intelligente et sécurité
+
+- **Menaces** : écoute et modification des messages, usurpation d'un appareil, capteur compromis, accès non autorisé, déni de service, firmware non fiable.
+- **Distinctions** : l'authentification vérifie l'identité, l'autorisation décide des droits, le chiffrement protège la confidentialité, l'intégrité garantit que la donnée n'a pas été modifiée.
+- **Identités uniques** : un identifiant et des identifiants propres à chaque appareil limitent l'impact d'une compromission et permettent la révocation.
+- **Protocoles sécurisés** : ils chiffrent et authentifient les échanges.
+- **Capteur compromis** : détection d'anomalies et de valeurs incohérentes, authentification des messages, isolement ou révocation de l'appareil.
+
+### Exercice 6 — Déploiement de 500 capteurs
+
+- **Défis** : volume de données, gestion du parc, hétérogénéité, fiabilité réseau, supervision, coût, sécurité.
+- **Mise à l'échelle** : la verticale renforce une machine, l'horizontale ajoute des machines.
+- **Stockage centralisé** : il devient un goulot d'étranglement et un point unique de défaillance quand le nombre d'appareils augmente.
+- **Équilibrage de charge** : il répartit les requêtes entre serveurs, ce qui améliore performance et disponibilité.
+- **Indicateurs** : latence, taux de livraison, disponibilité, débit, utilisation du processeur et de la mémoire.
+
+### Exercice 7 — Cloud seul ou edge et cloud
+
+| Critère | Solution A : tout au cloud | Solution B : edge puis cloud |
+| --- | --- | --- |
+| Temps de réponse | Plus long, dépend du réseau | Plus court, décision locale |
+| Bande passante | Forte | Réduite, filtrage local |
+| Fiabilité | Dépend de la connexion | Fonctionne même réseau coupé |
+| Stockage | Centralisé | Historique au cloud |
+| Calcul | Puissance importante | Local limité, analyse avancée au cloud |
+
+Pour détecter une panne de machine exigeant une action immédiate, la solution B est recommandée : la détection locale évite la latence et la dépendance au réseau. Indicateurs : latence, disponibilité, capacité de passage à l'échelle, consommation de ressources.
+
+## Projet de vacances — Intelligence edge et cloud
+
+Le projet compare par simulation, en Python, trois architectures de traitement avec la même charge et les mêmes conditions réseau : **cloud seul** (le cloud détecte les événements), **edge seul** (la passerelle décide localement) et **hybride** (l'edge filtre et détecte vite, puis envoie une sélection au cloud). La note porte sur la qualité de l'implémentation, de la méthode expérimentale et de l'analyse, pas sur le meilleur résultat.
+
+### Ce qu'il faut réaliser
+
+| Élément | Exigence |
+| --- | --- |
+| Simulateur d'appareils | 10, 50 ou 100 appareils, une mesure par seconde ; `device_id`, `message_id`, `timestamp`, température, humidité, lumière facultative ; même charge rejouée pour les trois architectures |
+| Messages | JSON publié en MQTT, structure de topics documentée (par exemple `iot/devices/{device_id}/telemetry`), QoS 1 pour les comparaisons |
+| Passerelle edge | Valide, filtre les mesures inutiles ou redondantes, applique une règle de seuil identique partout, peut tamponner pendant une coupure |
+| Cloud simulé | Service Python local, stockage SQLite ou CSV/JSON, sans cloud réel ni service payant |
+| Simulateur réseau | Délai, perte aléatoire, limite de débit et déconnexion qui modifient vraiment la livraison ; ne pas compter deux fois le délai |
+
+### Scénarios et mesures
+
+Chaque scénario est exécuté pour les trois architectures : 60 secondes après 10 secondes de préchauffage exclues, au moins 10 répétitions avec une graine aléatoire fixe publiée.
+
+| Scénario | Appareils | Réseau |
+| --- | --- | --- |
+| S1 base | 10 | 20 ms, 0 % de perte, 1 Mbit/s |
+| S2 moyen | 50 | idem |
+| S3 grand | 100 | idem |
+| S4 latence élevée | 100 | 200 ms |
+| S5 pertes | 100 | 5 % de perte |
+| S6 débit limité | 100 | 64 kbit/s |
+| S7 déconnexion | 100 | transmission coupée de t = 20 s à t = 50 s |
+
+Mesures : latence de bout en bout (instants de début et de fin à préciser), débit, taux de livraison, taux de perte (préciser le traitement des doublons), surcharge réseau en octets, processeur, mémoire et temps de reprise en S7. Pour chacune, donner méthode et unité, la moyenne et l'écart type sur les 10 répétitions et les résultats de chaque exécution en CSV. Ne pas prétendre mesurer l'énergie radio réelle : c'est une simulation logicielle.
+
+### Livrables et pièges
+
+- Rapport d'environ 15 à 20 pages (introduction, état de l'art, architecture, implémentation, méthodologie, résultats, discussion, limites, conclusion), schémas des trois architectures, code commenté, README avec commandes exactes, fichiers de configuration avec graines, CSV bruts et de synthèse, graphiques, démonstration courte.
+- Un seul ZIP par groupe, nommé `IoT_Project_GroupNAMES.zip`, déposé sur Google Classroom.
+- Piège : afficher des valeurs réseau sans modifier la livraison ne suffit pas. Autre piège : changer les paramètres d'un scénario entre groupes ; tout écart doit être expliqué et approuvé avant les expériences finales.
+
