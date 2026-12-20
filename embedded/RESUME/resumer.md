@@ -1,6 +1,6 @@
 # Logiciels embarqués — Résumé des cours
 
-Mise à jour du 24 novembre 2026. Définitions, raisonnements et exemples des cours. Les exercices, commandes et comptes rendus pratiques sont réunis dans [le résumé TD/TP](resumer-tp.md).
+Mise à jour du 20 décembre 2026. Définitions, raisonnements et exemples des cours. Les exercices, commandes et comptes rendus pratiques sont réunis dans [le résumé TD/TP](resumer-tp.md).
 
 ## Cours 1 — Systèmes embarqués, architecture et contraintes
 
@@ -332,6 +332,119 @@ SPI est synchrone et emploie typiquement SCLK, MOSI, MISO et une sélection de p
 
 Le choix dépend du débit, de la distance, du nombre de périphériques, des broches, du câblage et de la robustesse. Ces interfaces de carte ne sont pas un réseau complet.
 
+## Cours 5 — SPI et I²C : transactions complètes
+
+La communication série envoie les bits l'un après l'autre. Un **contrôleur** (ici le STM32) démarre et gère l'échange avec un **périphérique** (capteur, radio) par un **bus** de signaux, une **horloge** qui rythme les bits, des **commandes**, des **registres** (petites mémoires internes du périphérique) et des **données**. Le protocole fixe les règles de transport ; le logiciel décide de l'opération et le périphérique de la signification des octets.
+
+### SPI
+
+SPI est synchrone : le contrôleur fournit l'horloge. Il emploie quatre signaux : **MOSI** (contrôleur vers périphérique), **MISO** (périphérique vers contrôleur), **SCLK** (horloge) et **CS/CSN** (sélection, souvent active à l'état bas). Il est full duplex : pendant les huit cycles d'horloge d'un octet, le STM32 émet un octet et en reçoit un autre. SPI ne définit pas le sens de l'octet reçu, qui dépend du périphérique et de son état.
+
+| Mode | CPOL (niveau de repos de l'horloge) | CPHA (front d'échantillonnage) |
+| --- | --- | --- |
+| 0 | 0 | 0 |
+| 1 | 0 | 1 |
+| 2 | 1 | 0 |
+| 3 | 1 | 1 |
+
+Contrôleur et périphérique doivent employer des réglages compatibles. Une lecture type : CSN bas, envoi de la commande de lecture de registre, envoi d'un octet factice pour générer les impulsions d'horloge et récupérer la valeur, CSN haut. Pour lire `0x52`, le STM32 envoie `0xFF` (octet factice, ignoré par le périphérique) et reçoit sur MISO `01010010` = `0x52`. En HAL, `HAL_SPI_TransmitReceive(&hspi1, tx, rx, 1, 100)` échange un élément de données (un octet en mode 8 bits) avec un délai maximal de 100 ms.
+
+**Durée idéale** : `t = nombre de bits / fréquence d'horloge`, hors délais logiciels et temps de chip select.
+
+| Bits transférés | 1 MHz | 2 MHz | 4 MHz |
+| --- | --- | --- | --- |
+| 8 | 8 µs | 4 µs | 2 µs |
+| 16 | 16 µs | 8 µs | 4 µs |
+| 48 | 48 µs | 24 µs | 12 µs |
+
+### Exemple SPI : radio nRF24L01+
+
+L'émetteur-récepteur 2,4 GHz nRF24L01+ a deux interfaces : SPI entre le STM32 et la puce, et une liaison radio entre deux puces. SPI configure la radio et déplace des données vers ou depuis ses tampons ; il ne transporte pas le paquet dans l'air, et la durée SPI n'est pas la durée de transmission radio. Le registre STATUS revient pendant le premier octet de commande.
+
+| Commande | Valeur | Rôle |
+| --- | --- | --- |
+| `R_REGISTER` | `0x00` | Lire un registre |
+| `W_REGISTER` | `0x20` | Écrire un registre |
+| `R_RX_PAYLOAD` | `0x61` | Lire les données reçues |
+| `W_TX_PAYLOAD` | `0xA0` | Charger des données à émettre |
+| `FLUSH_TX` / `FLUSH_RX` | `0xE1` / `0xE2` | Vider les files d'émission et de réception (FIFO) |
+| `NOP` | `0xFF` | Aucune opération, permet de lire STATUS |
+
+L'octet de commande combine par OU binaire le code de commande et l'adresse du registre : lecture `0x00 | adresse`, écriture `0x20 | adresse`. Le registre CONFIG est à l'adresse `0x00`, donc lire CONFIG envoie `0x00` et l'écrire envoie `0x20`.
+
+**Lire CONFIG** (STATUS = `0x0E`, CONFIG = `0x0B`) : CSN bas, envoi de `0x00`, envoi de `0xFF` pour générer huit impulsions de plus, conservation du second octet reçu (`0x0B`), CSN haut. À 2 MHz, 16 cycles durent environ 8 µs. Décodage de `0x0B` = `00001011` :
+
+| Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Rôle | Réservé | Masque RX | Masque TX | Masque retries | CRC actif | Longueur CRC | Power up | Récepteur |
+| Valeur | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
+
+CRC activé sur un octet, radio sous tension, configurée en récepteur. **Écrire** `0x0B` dans CONFIG : CSN bas, `0x20`, `0x0B`, CSN haut. **Charger une charge utile** de cinq octets (`19 64 00 FA 2C`) avec `0xA0` : 1 octet de commande plus 5 de données = 6 octets = 48 cycles, soit 12 µs à 4 MHz ; la radio doit ensuite encore émettre.
+
+### I²C
+
+I²C est synchrone sur deux lignes, **SCL** (horloge) et **SDA** (données). Plusieurs périphériques partagent le bus et sont choisis par leur **adresse** ; les données passent par octets suivis d'un bit d'acquittement. Les sorties sont **open-drain** : un appareil tire la ligne vers le bas ou la libère, et une résistance de pull-up la ramène à l'état haut. Une transaction commence par **START** (SDA passe de haut à bas pendant que SCL est haut) et se termine par **STOP** (SDA passe de bas à haut pendant que SCL est haut).
+
+L'adresse standard est sur 7 bits, suivie d'un bit R/W (0 écriture, 1 lecture). Pour l'AHT20 à l'adresse `0x38` (`0111000`), l'octet envoyé vaut `0x70` en écriture et `0x71` en lecture. La HAL STM32 demande souvent l'adresse décalée d'un bit vers la gauche, ce qui explique `0x38` dans la fiche technique et `0x70` sur le bus.
+
+Après chaque groupe de huit bits, le récepteur répond par un bit : **ACK** (SDA tiré à 0 au neuvième cycle) ou **NACK** (SDA laissé à 1). En lecture, le contrôleur acquitte les octets qu'il veut encore recevoir et envoie NACK sur le dernier avant STOP.
+
+**Écrire un octet** (`0xAC` vers l'AHT20) : START, `0x70`, ACK, `0xAC`, ACK, STOP, soit 9 + 9 = 18 cycles, 180 µs à 100 kHz. Vitesses courantes : mode standard 100 kHz, rapide 400 kHz, rapide plus 1 MHz, haute vitesse 3,4 MHz, selon contrôleur, périphérique et câblage. Ces durées excluent START/STOP, le logiciel et l'éventuel étirement d'horloge.
+
+### Exemple I²C : capteur AHT20
+
+L'AHT20 mesure humidité relative et température et renvoie des valeurs numériques (adresse `0x38`, réponse de 7 octets). Commande de mesure : `AC 33 00`. La transaction compte 4 octets émis (adresse plus 3 de commande) : 4 × 9 = 36 cycles, soit 360 µs à 100 kHz. Après l'attente de fin de mesure, le STM32 lit 7 octets avec `0x71` : 9 + 7 × 9 = 72 cycles, soit 720 µs. Il acquitte les six premiers octets et envoie NACK sur le dernier, puis STOP.
+
+| Octet | Contenu |
+| --- | --- |
+| `data[0]` | État |
+| `data[1]`, `data[2]` | Humidité, bits 19 à 12 puis 11 à 4 |
+| `data[3]` | Humidité bits 3 à 0 puis température bits 19 à 16 |
+| `data[4]`, `data[5]` | Température bits 15 à 8 puis 7 à 0 |
+| `data[6]` | Somme de contrôle CRC |
+
+Les valeurs brutes sont des entiers de 20 bits convertis par les formules du constructeur en humidité (%RH) et température (°C). Il faut valider l'état et la somme de contrôle avant de faire confiance à la mesure.
+
+### Gestion des erreurs
+
+Une communication réelle peut perdre ou corrompre des données, dépasser un délai, viser une adresse invalide, présenter une mauvaise somme de contrôle, voir un périphérique se déconnecter ou déborder un tampon. Attendre sans fin gèle l'application si le périphérique est absent : chaque requête reçoit un **timeout** et un chemin d'erreur. Un **checksum** ou CRC détecte la corruption : l'émetteur le calcule, le récepteur le recalcule et compare ; en cas de différence, la donnée est invalide.
+
+## Cours 5 — Actionneurs : moteurs et pilotes
+
+Un **actionneur** convertit une commande électrique en action physique : moteur DC (rotation continue), servomoteur (position angulaire), moteur BLDC (rotation rapide), pas à pas, actionneur linéaire. Une broche GPIO fournit un signal logique, pas le courant d'un moteur : sans pilote, elle peut être endommagée, le moteur mal alimenté et le microcontrôleur perturbé par les courants. Le STM32 envoie des commandes au pilote, qui gère la puissance.
+
+### Moteur DC et L298N
+
+Le moteur DC se commande par la **direction** (polarité appliquée par le pilote) et la **vitesse** (rapport cyclique PWM, 0 % arrêt, 100 % commande maximale ; la vitesse réelle dépend aussi du moteur, de la charge et de l'alimentation). Le **L298N** est un double pont en H pour deux moteurs à balais : `ENA` active le moteur A et reçoit le PWM de vitesse, `IN1` et `IN2` donnent la direction, `OUT1`/`OUT2` vont au moteur, `VS` est l'alimentation moteur.
+
+| Broche STM32F411 (BlackPill) | L298N |
+| --- | --- |
+| PB6 (TIM4_CH1, PWM) | ENA |
+| PB12 (sortie GPIO) | IN1 |
+| PB13 (sortie GPIO) | IN2 |
+| GND | GND |
+
+Règles : relier les masses du STM32 et du pilote, ne jamais alimenter le moteur par une broche GPIO, utiliser une alimentation externe adaptée sur `VS`, retirer le cavalier ENA si l'on veut du PWM.
+
+| IN1 | IN2 | Moteur A |
+| --- | --- | --- |
+| LOW | LOW | Roue libre, désactivé |
+| HIGH | LOW | Sens 1 |
+| LOW | HIGH | Sens 2 |
+| HIGH | HIGH | Freinage |
+
+Le PWM se règle dans CubeMX (PB6 en TIM4_CH1) avec une cible de 20 kHz et `ARR = 9999`, puis la vitesse s'écrit dans le registre de comparaison du timer après démarrage du PWM. Remarque de vérification : la fréquence vaut `f_timer / ((PSC + 1)(ARR + 1))` ; avec 100 MHz et `ARR = 9999`, `PSC = 0` donne 10 kHz et non 20 kHz, et 20 kHz demanderait `ARR = 4999`. Le PSC de la diapositive est laissé à trouver ; le calcul se refait donc avec la formule.
+
+### Servomoteur
+
+Un servomoteur reçoit un signal qui fixe une position cible : environ 50 Hz, impulsion de 1 ms (une extrémité), 1,5 ms (centre) à 2 ms (l'autre extrémité). Fils usuels : masse, +5 V, signal PWM. Branchement : signal sur PB0 (TIM3_CH3), alimentation 5 V externe régulée (jamais la broche 3,3 V de la BlackPill), masses reliées. Avec une horloge timer de 100 MHz : `PSC = 99`, `ARR = 19999`, un tick de 1 µs et une période de 20 ms. La correspondance angle et impulsion est un exemple à calibrer selon la plage réelle du servo.
+
+### Moteur BLDC et ESC
+
+Un moteur sans balais (drones, robots, véhicules électriques, ventilateurs) commute électroniquement ; il exige un **variateur ESC**. Le STM32 génère la commande, l'ESC pilote les trois phases, le moteur tourne. L'ESC reçoit sa puissance de sa batterie, la masse de signal doit rejoindre celle du STM32, et la sortie BEC de l'ESC ne se branche à la BlackPill qu'après vérification de tension. Commande type en PWM de style servo : 1000 µs (gaz minimum), 1500 µs (intermédiaire), 2000 µs (gaz maximum) ; la plage, la séquence d'armement et la fréquence dépendent du micrologiciel de l'ESC. **PWM** est simple et convient aux projets d'initiation ; **DShot** est numérique, envoie une trame avec somme de contrôle et des valeurs de gaz définies, mais demande un timer et un DMA précis.
+
+Côté logiciel, il faut séparer la logique applicative du code propre au matériel (par exemple une couche pilote moteur appelée par l'application).
+
 ## Révision active — Cours
 
 1. **Pourquoi un résultat exact peut-il rester incorrect ?** Il arrive après l'échéance d'un système temps réel.
@@ -346,3 +459,10 @@ Le choix dépend du débit, de la distance, du nombre de périphériques, des br
 10. **Combien de codes pour 12 bits ?** 4096, numérotés 0 à 4095.
 11. **Pourquoi ajouter 1 à PSC et ARR ?** Le diviseur et le comptage représentés incluent zéro dans le mode étudié.
 12. **Pourquoi utiliser deux seuils pour le ventilateur ?** Conserver l'état dans une bande intermédiaire et éviter les commutations répétées.
+13. **Pourquoi envoyer `0xFF` pour lire un octet en SPI ?** Pour générer les huit impulsions d'horloge qui font sortir l'octet du périphérique.
+14. **Que valent les commandes de lecture et d'écriture du registre CONFIG du nRF24L01+ ?** `0x00` et `0x20`.
+15. **Pourquoi `0x38` devient-il `0x70` sur le bus I²C ?** L'adresse 7 bits est suivie du bit R/W : `0x38` décalé donne `0x70` en écriture et `0x71` en lecture.
+16. **Combien de cycles pour écrire `0xAC` à l'AHT20, et quelle durée à 100 kHz ?** 18 cycles, soit 180 µs.
+17. **Qui envoie le dernier NACK d'une lecture I²C ?** Le contrôleur, pour signaler la fin de la lecture avant STOP.
+18. **Pourquoi un pilote entre le STM32 et un moteur ?** Une broche GPIO ne fournit pas le courant du moteur et risque d'être endommagée.
+19. **Quelle largeur d'impulsion pour un servo centré ?** Environ 1,5 ms à 50 Hz.
