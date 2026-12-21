@@ -1,0 +1,28 @@
+$ cd original && python3 app.py
+--- Request: role=nurse, status=active, action=read ---
+<Response>
+    <Result>
+        <Decision>Deny</Decision>
+        <StatusMessage>Evaluated via: DefaultDeny</StatusMessage>
+    </Result>
+</Response>
+[APP ERROR]: 403 Forbidden - Access Denied by PEP.
+
+--- Request: role=nurse, status=active, action=write ---
+<Response>
+    <Result>
+        <Decision>Permit</Decision>
+        <StatusMessage>Evaluated via: AllowNurseWrite</StatusMessage>
+    </Result>
+</Response>
+[APP DATA]: Patient: Ali | Diagnosis: Mild Flu | Prescription: Rest & Fluids
+
+--- Request: role=doctor, status=suspended, action=read ---
+<Response>
+    <Result>
+        <Decision>Deny</Decision>
+        <StatusMessage>Blocked by rule: DenySuspended</StatusMessage>
+    </Result>
+</Response>
+[APP ERROR]: 403 Forbidden - Access Denied by PEP.
+

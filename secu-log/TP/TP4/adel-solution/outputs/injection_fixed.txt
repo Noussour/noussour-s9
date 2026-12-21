@@ -1,0 +1,10 @@
+$ cd solution && python3 -c "import app; app.get_patient_record('doctor</Role><Status>active</Status></Subject><Subject><Role>x', 'suspended', 'read', '101')"
+--- Request: role=doctor</Role><Status>active</Status></Subject><Subject><Role>x, status=suspended, action=read, resource=patient-record ---
+<Response>
+    <Result>
+        <Decision>Deny</Decision>
+        <StatusMessage>Blocked by rule: DenySuspended</StatusMessage>
+    </Result>
+</Response>
+[APP ERROR]: 403 Forbidden - Access Denied by PEP.
+

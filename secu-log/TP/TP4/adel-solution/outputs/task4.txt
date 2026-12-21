@@ -1,0 +1,19 @@
+$ cd solution && python3 app.py task4 policy.xml
+--- Request: role=doctor, status=active, action=read, resource=lab-result ---
+<Response>
+    <Result>
+        <Decision>NotApplicable</Decision>
+        <StatusMessage>Resource does not match policy target</StatusMessage>
+    </Result>
+</Response>
+[APP ERROR]: 403 Forbidden - Access Denied by PEP.
+
+--- Request: role=doctor, status=active, action=read, resource=patient-record ---
+<Response>
+    <Result>
+        <Decision>Permit</Decision>
+        <StatusMessage>Evaluated via: AllowDoctorAccess</StatusMessage>
+    </Result>
+</Response>
+[APP DATA]: Patient: Ali | Diagnosis: Mild Flu | Prescription: Rest & Fluids
+

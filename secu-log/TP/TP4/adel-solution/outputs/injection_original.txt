@@ -1,0 +1,10 @@
+$ cd original && python3 -c "import app; app.get_patient_record('doctor</Role><Status>active</Status></Subject><Subject><Role>x', 'suspended', 'read', '101')"
+--- Request: role=doctor</Role><Status>active</Status></Subject><Subject><Role>x, status=suspended, action=read ---
+<Response>
+    <Result>
+        <Decision>Permit</Decision>
+        <StatusMessage>Evaluated via: AllowDoctorAccess</StatusMessage>
+    </Result>
+</Response>
+[APP DATA]: Patient: Ali | Diagnosis: Mild Flu | Prescription: Rest & Fluids
+

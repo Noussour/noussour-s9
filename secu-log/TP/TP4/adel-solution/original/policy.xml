@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Policy PolicyId="MedicalRecordPolicy" RuleCombiningAlgId="deny-overrides">
+    <Target>
+        <Resource>patient-record</Resource>
+    </Target>
+
+    <!-- Rule 1: -->
+    <Rule RuleId="AllowDoctorAccess" Effect="Permit">
+        <Condition>
+            <SubjectRole>doctor</SubjectRole>
+            <AllowedActions>read,write</AllowedActions>
+        </Condition>
+    </Rule>
+
+    <!-- Rule 2 -->
+    <Rule RuleId="AllowNurseWrite" Effect="Permit">
+        <Condition>
+            <SubjectRole>nurse</SubjectRole>
+            <AllowedActions>write</AllowedActions>
+        </Condition>
+    </Rule>
+
+    <!-- Rule 3:  -->
+    <Rule RuleId="DenySuspended" Effect="Deny">
+        <Condition>
+            <AccountStatus>suspended</AccountStatus>
+        </Condition>
+    </Rule>
+</Policy>

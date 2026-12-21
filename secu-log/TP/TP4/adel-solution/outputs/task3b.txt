@@ -1,0 +1,19 @@
+$ cd solution && python3 app.py task3b policy_task3b.xml
+--- Request: role=doctor, status=active, action=read, resource=patient-record ---
+<Response>
+    <Result>
+        <Decision>Deny</Decision>
+        <StatusMessage>Blocked by rule: DenyDoctorAccess</StatusMessage>
+    </Result>
+</Response>
+[APP ERROR]: 403 Forbidden - Access Denied by PEP.
+
+--- Request: role=nurse, status=active, action=write, resource=patient-record ---
+<Response>
+    <Result>
+        <Decision>Permit</Decision>
+        <StatusMessage>Evaluated via: AllowNurseWrite</StatusMessage>
+    </Result>
+</Response>
+[APP DATA]: Patient: Ali | Diagnosis: Mild Flu | Prescription: Rest & Fluids
+

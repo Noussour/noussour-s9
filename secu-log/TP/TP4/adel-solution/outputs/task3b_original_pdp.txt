@@ -1,0 +1,7 @@
+$ cd original && python3 -c "from pdp import evaluate_request as e; print(e('../solution/policy_task3b.xml', REQ))"   # REQ = active doctor, read
+<Response>
+    <Result>
+        <Decision>Permit</Decision>
+        <StatusMessage>Evaluated via: AllowDoctorAccess</StatusMessage>
+    </Result>
+</Response>
