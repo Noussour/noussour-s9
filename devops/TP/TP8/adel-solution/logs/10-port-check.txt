@@ -1,0 +1,22 @@
+$ docker ps --filter name=^tp8-
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS          PORTS                    NAMES
+3247fab7ef99   e38f595c7b5b     "python app.py"          3 seconds ago    Up 3 seconds    0.0.0.0:8080->5000/tcp   tp8-flask
+5d0acea3b103   redis:7-alpine   "docker-entrypoint.s…"   14 seconds ago   Up 13 seconds   6379/tcp                 tp8-redis
+
+$ curl -s http://localhost:8080; echo
+Hello Adel HB! This page has been visited 4 times.
+
+$ curl -s http://localhost:5050 || echo 'port 5050: connection refused'
+port 5050: connection refused
+
+$ terraform plan
+docker_network.app_network: Refreshing state... [id=ac60bb54d4c1c85af903616cb4a0f3353194df7aa1cf2cc9ab7cfc0a0fcc6f02]
+docker_image.flask_image: Refreshing state... [id=sha256:e38f595c7b5bc687443b7333ea2a21f438064d49f5fc75e4d57bf83cb7983228flask-redis-iac:1.0]
+docker_container.redis: Refreshing state... [id=5d0acea3b1034c8ebb3be25f4ade01f5a94b5c1520f1f661233e15f607dc8226]
+docker_container.flask: Refreshing state... [id=3247fab7ef99581ca2f8ac7fe1de79a483933f965da62e346209c61e799b2c6c]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+

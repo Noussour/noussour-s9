@@ -1,0 +1,97 @@
+$ ls -A
+.gitignore
+.terraform
+.terraform.lock.hcl
+main.tf
+terraform.tfstate
+
+$ terraform state list
+docker_container.flask
+docker_container.redis
+docker_image.flask_image
+docker_network.app_network
+
+$ terraform state show docker_container.flask
+# docker_container.flask:
+resource "docker_container" "flask" {
+    attach                                      = false
+    bridge                                      = null
+    command                                     = [
+        "python",
+        "app.py",
+    ]
+    container_read_refresh_timeout_milliseconds = 15000
+    cpu_set                                     = null
+    cpu_shares                                  = 0
+    domainname                                  = null
+    entrypoint                                  = []
+    env                                         = [
+        "STUDENT_NAME=Adel HB",
+    ]
+    hostname                                    = "30aa601a78a9"
+    id                                          = "30aa601a78a9122b115a5a0a90147b04dff604243239e2a0bc30615ddda2e9c3"
+    image                                       = "sha256:e38f595c7b5bc687443b7333ea2a21f438064d49f5fc75e4d57bf83cb7983228"
+    init                                        = false
+    ipc_mode                                    = "private"
+    log_driver                                  = "json-file"
+    log_opts                                    = {
+        "max-file" = "5"
+        "max-size" = "20m"
+    }
+    logs                                        = false
+    max_retry_count                             = 0
+    memory                                      = 0
+    memory_reservation                          = 0
+    memory_swap                                 = 0
+    must_run                                    = true
+    name                                        = "tp8-flask"
+    network_data                                = [
+        {
+            gateway                   = "192.168.158.1"
+            global_ipv6_address       = null
+            global_ipv6_prefix_length = 0
+            ip_address                = "192.168.158.3"
+            ip_prefix_length          = 24
+            ipv6_gateway              = null
+            mac_address               = "72:64:02:3f:af:c8"
+            network_name              = "tp8-app-network"
+        },
+    ]
+    network_mode                                = "bridge"
+    pid_mode                                    = null
+    privileged                                  = false
+    publish_all_ports                           = false
+    read_only                                   = false
+    remove_volumes                              = true
+    restart                                     = "no"
+    rm                                          = false
+    runtime                                     = "runc"
+    security_opts                               = []
+    shm_size                                    = 8019
+    start                                       = true
+    stdin_open                                  = false
+    stop_signal                                 = null
+    stop_timeout                                = 0
+    tty                                         = false
+    user                                        = null
+    userns_mode                                 = null
+    wait                                        = false
+    wait_timeout                                = 60
+    working_dir                                 = "/app"
+
+    networks_advanced {
+        aliases      = []
+        ipv4_address = null
+        ipv6_address = null
+        mac_address  = null
+        name         = "tp8-app-network"
+    }
+
+    ports {
+        external = 5050
+        internal = 5000
+        ip       = "0.0.0.0"
+        protocol = "tcp"
+    }
+}
+

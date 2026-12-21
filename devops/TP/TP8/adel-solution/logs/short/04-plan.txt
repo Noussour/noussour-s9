@@ -1,0 +1,31 @@
+$ terraform plan
+    [...]
+  # docker_container.flask will be created
+    [...]
+          + "STUDENT_NAME=Adel HB",
+    [...]
+      + name                                        = "tp8-flask"
+    [...]
+          + name         = "tp8-app-network"
+    [...]
+          + external = 5050
+          + internal = 5000
+    [...]
+  # docker_container.redis will be created
+    [...]
+      + name                                        = "tp8-redis"
+    [...]
+          + aliases      = [
+              + "redis",
+    [...]
+          + name         = "tp8-app-network"
+    [...]
+  # docker_image.flask_image will be created
+    [...]
+      + name        = "flask-redis-iac:1.0"
+    [...]
+  # docker_network.app_network will be created
+    [...]
+      + name        = "tp8-app-network"
+    [...]
+Plan: 4 to add, 0 to change, 0 to destroy.

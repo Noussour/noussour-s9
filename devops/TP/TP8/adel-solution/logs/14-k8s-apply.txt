@@ -1,0 +1,17 @@
+$ kubectl apply -f nginx-deployment.yaml
+deployment.apps/tp8-nginx created
+
+$ kubectl rollout status deployment/tp8-nginx --timeout=150s
+Waiting for deployment "tp8-nginx" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "tp8-nginx" rollout to finish: 1 of 2 updated replicas are available...
+deployment "tp8-nginx" successfully rolled out
+
+$ kubectl get deployments
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+tp8-nginx   2/2     2            2           10s
+
+$ kubectl get pods
+NAME                         READY   STATUS    RESTARTS   AGE
+tp8-nginx-56fc787b78-nk4n9   1/1     Running   0          10s
+tp8-nginx-56fc787b78-t4v7g   1/1     Running   0          10s
+

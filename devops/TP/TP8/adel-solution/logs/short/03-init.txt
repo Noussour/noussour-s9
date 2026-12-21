@@ -1,0 +1,16 @@
+$ terraform init
+Initializing the backend...
+Initializing provider plugins...
+- Finding kreuzwerker/docker versions matching "~> 3.0"...
+- Installing kreuzwerker/docker v3.9.0...
+- Installed kreuzwerker/docker v3.9.0 (self-signed, key ID 0DCE698927DAF8EC)
+    [...]
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+    [...]
+Terraform has been successfully initialized!
+
+$ terraform fmt -check && echo formatted
+formatted
+
+$ terraform validate
+Success! The configuration is valid.

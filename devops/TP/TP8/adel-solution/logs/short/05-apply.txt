@@ -1,0 +1,16 @@
+$ terraform apply
+    [...]
+Plan: 4 to add, 0 to change, 0 to destroy.
+Do you want to perform these actions?
+    [...]
+  Only 'yes' will be accepted to approve.
+  Enter a value: yes
+docker_network.app_network: Creating...
+docker_image.flask_image: Creating...
+docker_network.app_network: Creation complete after 2s [id=ac60bb54d4c1...]
+docker_container.redis: Creating...
+docker_container.redis: Creation complete after 1s [id=5d0acea3b103...]
+docker_image.flask_image: Creation complete after 4s [id=sha256:e38f595c7b5b...]
+docker_container.flask: Creating...
+docker_container.flask: Creation complete after 1s [id=30aa601a78a9...]
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.

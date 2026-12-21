@@ -1,0 +1,137 @@
+$ docker build -t flask-redis-iac:1.0 .
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 206B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 3.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 503B done
+#5 DONE 0.1s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+#6 resolve docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf 0.0s done
+#6 DONE 0.2s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+#6 sha256:6db28b978f9a9c8962a334b27e2bd1b4a877fddbbbc3ae61034969a22954cd63 0B / 249B 0.2s
+#6 sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 0B / 14.42MB 0.2s
+#6 sha256:1f167416af96dbee846787871f8c2163ccf73c30db1828a5ec4024c0c9296120 0B / 1.23MB 0.2s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 0B / 30.28MB 0.2s
+#6 sha256:6db28b978f9a9c8962a334b27e2bd1b4a877fddbbbc3ae61034969a22954cd63 249B / 249B 0.4s done
+#6 sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 1.05MB / 14.42MB 1.4s
+#6 sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 2.10MB / 14.42MB 1.7s
+#6 sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 3.15MB / 14.42MB 1.8s
+#6 sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 5.24MB / 14.42MB 2.0s
+#6 sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 7.34MB / 14.42MB 2.1s
+#6 sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 8.39MB / 14.42MB 2.3s
+#6 sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 10.49MB / 14.42MB 2.4s
+#6 sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 12.58MB / 14.42MB 2.6s
+#6 sha256:1f167416af96dbee846787871f8c2163ccf73c30db1828a5ec4024c0c9296120 1.23MB / 1.23MB 2.7s done
+#6 sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 14.42MB / 14.42MB 2.7s done
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 2.10MB / 30.28MB 4.1s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 4.19MB / 30.28MB 6.2s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 6.29MB / 30.28MB 7.5s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 8.39MB / 30.28MB 9.3s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 10.49MB / 30.28MB 10.7s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 12.58MB / 30.28MB 11.4s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 14.68MB / 30.28MB 12.2s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 16.78MB / 30.28MB 12.9s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 18.87MB / 30.28MB 13.5s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 20.97MB / 30.28MB 14.0s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 23.07MB / 30.28MB 14.4s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 25.17MB / 30.28MB 14.7s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 27.26MB / 30.28MB 15.0s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 29.36MB / 30.28MB 15.3s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 30.28MB / 30.28MB 15.7s done
+#6 extracting sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed
+#6 extracting sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 0.7s done
+#6 DONE 16.7s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+#6 extracting sha256:1f167416af96dbee846787871f8c2163ccf73c30db1828a5ec4024c0c9296120 0.1s done
+#6 extracting sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97
+#6 extracting sha256:8a45e1b59f37394e0acb3267ad229dc950d84d9e9e0a44c8b23ef2a153142a97 0.2s done
+#6 DONE 16.9s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+#6 extracting sha256:6db28b978f9a9c8962a334b27e2bd1b4a877fddbbbc3ae61034969a22954cd63 0.0s done
+#6 DONE 17.0s
+
+#7 [2/5] WORKDIR /app
+#7 DONE 0.4s
+
+#8 [3/5] COPY requirements.txt .
+#8 DONE 0.1s
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 1.214 Collecting Flask==3.0.3 (from -r requirements.txt (line 1))
+#9 1.526   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#9 1.714 Collecting redis==5.0.8 (from -r requirements.txt (line 2))
+#9 1.786   Downloading redis-5.0.8-py3-none-any.whl.metadata (9.2 kB)
+#9 2.014 Collecting Werkzeug>=3.0.0 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 2.091   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#9 2.186 Collecting Jinja2>=3.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 2.258   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 2.501 Collecting itsdangerous>=2.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 2.596   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 2.710 Collecting click>=8.1.3 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 2.792   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 2.879 Collecting blinker>=1.6.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 2.951   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 3.145 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1))
+#9 3.228   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#9 3.307 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#9 3.489    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.7/101.7 kB 627.1 kB/s eta 0:00:00
+#9 3.570 Downloading redis-5.0.8-py3-none-any.whl (255 kB)
+#9 3.706    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 255.6/255.6 kB 2.1 MB/s eta 0:00:00
+#9 3.791 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 3.870 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 3.895    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 5.8 MB/s eta 0:00:00
+#9 3.979 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 4.051 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 4.130    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 1.7 MB/s eta 0:00:00
+#9 4.212 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#9 4.279    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 3.4 MB/s eta 0:00:00
+#9 4.357 Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
+#9 4.463 Installing collected packages: redis, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, Flask
+#9 4.695 Successfully installed Flask-3.0.3 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0 redis-5.0.8
+#9 4.696 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 5.146 
+#9 5.146 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#9 5.146 [notice] To update, run: pip install --upgrade pip
+#9 DONE 5.7s
+
+#10 [5/5] COPY app.py .
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.5s done
+#11 exporting manifest sha256:e38f595c7b5bc687443b7333ea2a21f438064d49f5fc75e4d57bf83cb7983228
+#11 exporting manifest sha256:e38f595c7b5bc687443b7333ea2a21f438064d49f5fc75e4d57bf83cb7983228 done
+#11 exporting config sha256:bfceb1d4a163ea31d46d671a4d7538705f9c0bec40f27acca087372243b0b3f6 done
+#11 exporting attestation manifest sha256:bbfb5187f9c60f49fce3fc1de7abd6294dc8bb72144de71e32f1aec3558f78c8 0.0s done
+#11 exporting manifest list sha256:6ee61ccdf48e2532a93c3bc7a41b6e9162d101b187e2ba3830d59563379d679f 0.0s done
+#11 naming to docker.io/library/flask-redis-iac:1.0 done
+#11 unpacking to docker.io/library/flask-redis-iac:1.0
+#11 unpacking to docker.io/library/flask-redis-iac:1.0 0.7s done
+#11 DONE 1.3s
+
+$ docker images flask-redis-iac
+IMAGE                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+flask-redis-iac:1.0   6ee61ccdf48e        238MB         52.4MB        
+

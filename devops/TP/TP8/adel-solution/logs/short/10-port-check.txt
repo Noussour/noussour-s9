@@ -1,0 +1,14 @@
+$ docker ps --filter name=^tp8-
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS          PORTS                    NAMES
+3247fab7ef99   e38f595c7b5b     "python app.py"          3 seconds ago    Up 3 seconds    0.0.0.0:8080->5000/tcp   tp8-flask
+5d0acea3b103   redis:7-alpine   "docker-entrypoint.s…"   14 seconds ago   Up 13 seconds   6379/tcp                 tp8-redis
+
+$ curl -s http://localhost:8080; echo
+Hello Adel HB! This page has been visited 4 times.
+
+$ curl -s http://localhost:5050 || echo 'port 5050: connection refused'
+port 5050: connection refused
+
+$ terraform plan
+    [...]
+No changes. Your infrastructure matches the configuration.

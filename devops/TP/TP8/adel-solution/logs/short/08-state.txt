@@ -1,0 +1,35 @@
+$ ls -A
+.gitignore
+.terraform
+.terraform.lock.hcl
+main.tf
+terraform.tfstate
+
+$ terraform state list
+docker_container.flask
+docker_container.redis
+docker_image.flask_image
+docker_network.app_network
+
+$ terraform state show docker_container.flask
+    [...]
+resource "docker_container" "flask" {
+    [...]
+        "STUDENT_NAME=Adel HB",
+    [...]
+    hostname                                    = "30aa601a78a9"
+    id                                          = "30aa601a78a9..."
+    image                                       = "sha256:e38f595c7b5b..."
+    [...]
+    name                                        = "tp8-flask"
+    [...]
+            ip_address                = "192.168.158.3"
+    [...]
+            network_name              = "tp8-app-network"
+    [...]
+    network_mode                                = "bridge"
+    [...]
+        external = 5050
+        internal = 5000
+    [...]
+}

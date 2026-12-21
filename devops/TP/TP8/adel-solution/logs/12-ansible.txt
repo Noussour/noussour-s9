@@ -1,0 +1,38 @@
+$ ansible-playbook configure.yml
+[WARNING]: No inventory was parsed, only implicit localhost is available
+
+PLAY [Prepare the application workspace] ***************************************
+
+TASK [Create deployment directory] *********************************************
+changed: [localhost]
+
+TASK [Create deployment information file] **************************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=2    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+$ ls -l deployment
+total 8
+-rw-r--r--@ 1 adelhb  staff  51 Dec 22 00:40 README.txt
+
+$ cat deployment/README.txt
+Flask and Redis deployment
+Managed as part of TP8.
+
+$ ansible-playbook configure.yml
+[WARNING]: No inventory was parsed, only implicit localhost is available
+
+PLAY [Prepare the application workspace] ***************************************
+
+TASK [Create deployment directory] *********************************************
+ok: [localhost]
+
+TASK [Create deployment information file] **************************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+

@@ -1,0 +1,10 @@
+$ find . -type f -not -path '*/.terraform/*' -not -name '*.tfstate*' | sort
+./Dockerfile
+./app.py
+./configure.yml
+./deployment/README.txt
+./nginx-deployment.yaml
+./requirements.txt
+./terraform/.gitignore
+./terraform/.terraform.lock.hcl
+./terraform/main.tf

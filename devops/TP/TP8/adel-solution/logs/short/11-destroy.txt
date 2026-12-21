@@ -1,0 +1,46 @@
+$ terraform destroy
+    [...]
+  # docker_container.flask will be destroyed
+    [...]
+  # docker_container.redis will be destroyed
+    [...]
+  # docker_image.flask_image will be destroyed
+    [...]
+  # docker_network.app_network will be destroyed
+    [...]
+Plan: 0 to add, 0 to change, 4 to destroy.
+Do you really want to destroy all resources?
+    [...]
+  There is no undo. Only 'yes' will be accepted to confirm.
+  Enter a value: yes
+docker_container.flask: Destroying... [id=3247fab7ef99...]
+docker_container.flask: Destruction complete after 0s
+docker_image.flask_image: Destroying... [id=sha256:e38f595c7b5b...]
+docker_container.redis: Destroying... [id=5d0acea3b103...]
+docker_container.redis: Destruction complete after 1s
+docker_network.app_network: Destroying... [id=ac60bb54d4c1...]
+docker_image.flask_image: Destruction complete after 1s
+docker_network.app_network: Destruction complete after 2s
+Destroy complete! Resources: 4 destroyed.
+
+$ docker ps -a --filter name=^tp8-
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker network ls --filter name=tp8
+NETWORK ID   NAME      DRIVER    SCOPE
+
+$ terraform state list
+
+$ ls .. .
+.:
+main.tf
+terraform.tfstate
+terraform.tfstate.backup
+..:
+Dockerfile
+app.py
+configure.yml
+deployment
+nginx-deployment.yaml
+requirements.txt
+terraform

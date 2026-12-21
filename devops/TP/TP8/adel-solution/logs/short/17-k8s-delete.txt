@@ -1,0 +1,8 @@
+$ kubectl delete -f nginx-deployment.yaml
+deployment.apps "tp8-nginx" deleted
+
+$ kubectl get deployments
+No resources found in default namespace.
+
+$ kubectl get pods
+No resources found in default namespace.

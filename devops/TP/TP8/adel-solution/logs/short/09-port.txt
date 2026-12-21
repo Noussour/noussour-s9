@@ -1,0 +1,28 @@
+$ grep -A 3 'ports {' main.tf
+  ports {
+    internal = 5000
+    external = 8080 # was 5050 (5000 is taken by the AirPlay Receiver on macOS)
+  }
+
+$ terraform plan
+    [...]
+  # docker_container.flask must be replaced
+    [...]
+          ~ external = 5050 -> 8080 # forces replacement
+    [...]
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+$ terraform apply
+    [...]
+  # docker_container.flask must be replaced
+    [...]
+          ~ external = 5050 -> 8080 # forces replacement
+    [...]
+Plan: 1 to add, 0 to change, 1 to destroy.
+    [...]
+  Enter a value: yes
+docker_container.flask: Destroying... [id=30aa601a78a9...]
+docker_container.flask: Destruction complete after 0s
+docker_container.flask: Creating...
+docker_container.flask: Creation complete after 0s [id=3247fab7ef99...]
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
