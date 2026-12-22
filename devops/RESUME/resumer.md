@@ -1,6 +1,6 @@
 # DevOps et Cloud Computing — Résumé des cours
 
-Mise à jour du 20 décembre 2026. Définitions, raisonnements et exemples des cours. Les exercices, commandes et comptes rendus pratiques sont réunis dans [le résumé TD/TP](resumer-tp.md).
+Mise à jour du 22 décembre 2026. Définitions, raisonnements et exemples des cours. Les exercices, commandes et comptes rendus pratiques sont réunis dans [le résumé TD/TP](resumer-tp.md).
 
 ## Chapitre 1 — Principes de virtualisation
 
@@ -232,6 +232,93 @@ Une branche est un pointeur vers un commit. Elle isole une fonctionnalité ou co
 
 Les pull requests offrent un espace de revue avant fusion. Vérifier l'objectif, les tests, les effets et les conflits. Les chiffres comparatifs de fréquence de déploiement affichés dans les diapositives sont des statistiques datées, pas une garantie pour chaque équipe.
 
+## Chapitre 7 — Intégration et livraison continues (CI/CD)
+
+La **CI/CD** automatise le chemin du code depuis le poste du développeur jusqu'à la production : construire, tester et livrer. Objectifs : supprimer les tâches répétitives, détecter les erreurs tôt, améliorer la qualité, réduire le temps de déploiement et livrer plus souvent et plus sûrement.
+
+| Pratique | But principal | Mise en production |
+| --- | --- | --- |
+| Intégration continue (CI) | Intégrer et tester souvent le code | Pas nécessairement |
+| Livraison continue (Delivery) | Préparer une version toujours déployable | Approbation humaine en général |
+| Déploiement continu (Deployment) | Publier automatiquement chaque changement validé | Automatique |
+
+En **CI**, les développeurs intègrent fréquemment leurs changements dans un dépôt partagé ; chaque intégration récupère le code, installe les dépendances, construit, teste et contrôle la qualité.
+
+### Le pipeline et ses déclencheurs
+
+Étapes : **Source** (récupérer le code), **Build** (compiler ou préparer), **Test**, **Package** (artefact déployable), **Release** (préparer le déploiement), **Deploy** (installer dans l'environnement cible), **Monitor** (observer performances et erreurs).
+
+Déclencheurs courants : push, pull request, fusion, planification (schedule) et lancement manuel.
+
+```yaml
+on:
+  push:
+    branches: [main]
+```
+
+| Outil | Usage visé | Prise en main |
+| --- | --- | --- |
+| GitHub Actions | Utilisateurs de GitHub, offre gratuite puis payante | Facile |
+| Jenkins | Installations sur mesure, libre et gratuit | Difficile |
+| GitLab CI/CD | Solution tout-en-un | Moyenne |
+| Azure DevOps | Écosystème Microsoft | Moyenne |
+| AWS CodePipeline | Écosystème AWS, paiement à l'usage | Moyenne |
+
+CircleCI est aussi cité.
+
+### GitHub Actions
+
+Un **workflow** est un processus automatisé, déclenché par un **événement**, composé de **jobs** ; chaque job enchaîne des **steps** sur un **runner** (la machine d'exécution) et peut réutiliser des **actions**. Les fichiers YAML sont dans `.github/workflows/`.
+
+```yaml
+name: Python CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest
+```
+
+`uses` appelle une action réutilisable, `run` exécute une commande shell.
+
+### Tests automatisés
+
+| Test | Vérifie |
+| --- | --- |
+| Unitaire | Une fonction ou un composant isolé ; rapide, exécuté en premier, un échec bloque le pipeline |
+| Intégration | Les échanges entre composants (base de données, API, services) |
+| Système ou bout en bout | L'application complète, des parcours utilisateur ; plus lent |
+| Régression | Que les fonctions existantes marchent encore après une modification |
+
+Le cours ajoute les analyses de sécurité (SonarQube par exemple) et les tests de charge. Automatiser le déploiement sans tests revient à déployer automatiquement du code peut-être cassé.
+
+### Docker, registre et surveillance
+
+Docker construit automatiquement les images, assure un environnement identique, empaquette l'application avec ses dépendances et rend les déploiements reproductibles. Un **registre de conteneurs** stocke et distribue les images : Docker Hub, GHCR, Amazon ECR, Azure ACR. La **surveillance continue** après déploiement détecte erreurs, problèmes de performance, consommation de ressources, indisponibilité et incidents de sécurité.
+
+| Bénéfices | Difficultés |
+| --- | --- |
+| Livraison plus rapide, erreurs détectées tôt, moins d'opérations manuelles, déploiements cohérents, meilleure collaboration | Configuration initiale, besoin de tests fiables, maintenance du pipeline, protection des secrets, coûts d'infrastructure |
+
+### Architecture complète et DevSecOps
+
+1. Un développeur modifie une application Flask et pousse le code sur GitHub.
+2. GitHub Actions lance le pipeline, construit et teste.
+3. En cas d'échec, le développeur est averti ; sinon une image Docker est créée et stockée dans un registre.
+4. L'image est déployée, puis la surveillance contrôle l'application.
+
+Le **DevSecOps** déplace la sécurité vers le début du pipeline : les contrôles s'exécutent automatiquement et une vulnérabilité détectée doit faire échouer le pipeline.
+
 ## Chapitre 8 — Infrastructure as Code
 
 ### Pourquoi décrire l'infrastructure par du code
@@ -382,3 +469,6 @@ Cas du cours : une application Flask avec Redis sur deux machines virtuelles, un
 12. **Pourquoi ne pas publier `terraform.tfstate` ?** Il décrit l'infrastructure gérée et peut contenir des valeurs sensibles.
 13. **Quelle différence entre automatisation et orchestration ?** L'une exécute des tâches, l'autre coordonne plusieurs tâches ou conteneurs vers un état voulu.
 14. **Que fait Kubernetes si un Pod du Deployment tombe ?** Il en crée un autre pour retrouver le nombre de réplicas demandé.
+15. **Livraison continue ou déploiement continu ?** La livraison garde une version prête et demande en général une approbation ; le déploiement publie automatiquement.
+16. **Workflow, job, step et runner ?** Le workflow contient des jobs, chaque job des steps, exécutés sur un runner.
+17. **Pourquoi les tests unitaires d'abord ?** Ils sont les plus rapides et bloquent tôt le pipeline en cas d'échec.

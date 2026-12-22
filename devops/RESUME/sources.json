@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "module": "devops",
   "pending": [],
   "documents": [
@@ -32,6 +32,12 @@
       "source": "devops/COURS/Chapter5-version-control.pdf",
       "sha256": "5a0ae7db2689ff4329f20ff33cfcbdd93fc5faf2833e23ef470c64e2381e36c8",
       "pages": 85
+    },
+    {
+      "module": "devops",
+      "source": "devops/COURS/Chapter7-cicd.pdf",
+      "sha256": "577b7bdeada3099872c82964c7030cafee931ef308403a0a5642e9537e303c97",
+      "pages": 36
     },
     {
       "module": "devops",

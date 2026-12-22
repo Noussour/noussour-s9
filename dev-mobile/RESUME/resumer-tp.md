@@ -1,6 +1,6 @@
 # Développement mobile — Résumé des TD et TP
 
-Mise à jour du 20 décembre 2026. Méthodes de résolution, étapes pratiques et pièges des travaux dirigés et pratiques. Le [résumé des cours](resumer.md) conserve les chapitres théoriques. Les ajouts pédagogiques sont distingués des observations présentes dans les supports.
+Mise à jour du 22 décembre 2026. Méthodes de résolution, étapes pratiques et pièges des travaux dirigés et pratiques. Le [résumé des cours](resumer.md) conserve les chapitres théoriques. Les ajouts pédagogiques sont distingués des observations présentes dans les supports.
 
 ## TD1 — Méthode de résolution des exercices
 
@@ -225,6 +225,26 @@ L'application **Quiz Sport** permet de choisir un sport et un niveau, de répond
 
 `getCheckedRadioButtonId()` renvoie `-1` quand rien n'est sélectionné. Les événements passent par `setOnClickListener()` et `OnCheckedChangeListener` (mise à jour de la progression à chaque réponse).
 
+## Projet — Application mobile à thème libre
+
+Groupe de **5 étudiants au maximum**, thème libre (éducation, santé, commerce, tourisme, transport, recrutement, sport, réseaux sociaux, finances, réservation…). Toutes les fonctionnalités suivantes sont obligatoires, quel que soit le thème.
+
+| Fonctionnalité | Contenu exigé |
+| --- | --- |
+| Comptes | Inscription, connexion et déconnexion, consultation et modification du profil et du mot de passe, suppression du compte, rôles selon le domaine |
+| Accès | Authentification, session, contrôle par rôle, fonctions réservées aux utilisateurs connectés, protection des informations personnelles |
+| CRUD | Au moins une entité principale : ajouter, lister, détailler, modifier, supprimer |
+| Formulaires | Inscription, connexion, profil, données ; champs adaptés, champs obligatoires, formats, messages d'erreur et de confirmation |
+| Recherche | Mot-clé, nom, catégorie, lieu, date ou autre critère adapté |
+| Filtrage et tri | Par catégorie ou type, statut si applicable, date ; tri selon un champ choisi |
+| Interface | Accueil ou démarrage, connexion et inscription, écran principal, navigation, listes et détails, formulaires, profil |
+
+**Technique** : base de données, séparation entre interface, logique métier et données, cohérence et validation des données, gestion des erreurs, navigation intuitive.
+
+**Livrables** : application fonctionnelle, code source organisé et documenté, structure et scripts de la base si applicable, présentation orale avec démonstration. Des écrans statiques ou une simple navigation ne suffisent pas ; les idées originales sont un avantage.
+
+Ordre de travail conseillé (ajout pédagogique) : modèle de données et rôles, puis comptes et session, CRUD, recherche et filtres, finitions d'interface et démonstration. Les TP SQLite et Smart Campus ci-dessus couvrent une partie des techniques utiles.
+
 ## Révision active — Pratique
 
 1. **Pourquoi compléter les logs du TP avec la documentation ?** Certaines transitions dépendent du scénario ; onDestroy n'est notamment pas garanti à la mort du processus.
@@ -236,3 +256,4 @@ L'application **Quiz Sport** permet de choisir un sport et un niveau, de répond
 7. **Pourquoi fermer le `Cursor` ?** Pour libérer les ressources une fois les lignes lues.
 8. **Que renvoie `getCheckedRadioButtonId()` sans réponse cochée ?** `-1`.
 9. **Quelle différence entre `View.GONE` et `View.INVISIBLE` ?** `GONE` retire le composant de la mise en page ; `INVISIBLE` le cache en gardant son emplacement.
+10. **Le projet peut-il se limiter à des écrans reliés ?** Non : il doit gérer réellement les données et les interactions.
